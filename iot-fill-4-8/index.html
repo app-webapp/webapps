@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>IoT概論 語句穴埋めドリル 第4〜8章</title>
+<meta name="description" content="IoT概論（第4〜8章）の語句を選ぶ穴埋め問題60問">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>/* Layout: 固定ヘッダーのタブ＋各ビュー。教科書は左に目次、右に本文。 */
+:root{
+ --bg:#f2f4f1;--surface:#ffffff;--surface-2:#e8ece7;--ink:#17231f;--muted:#5b6862;--line:#c7cfc9;
+ --accent:#1d6b55;--accent-soft:#d6eae2;--amber:#b5650a;--amber-soft:#fbead2;
+ --ok:#1f7a45;--ok-soft:#dcf1e3;--ng:#b3261e;--ng-soft:#f9dedb;
+ --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+ --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#111714;--surface:#19211d;--surface-2:#222c27;--ink:#e3ebe6;--muted:#9aa8a1;--line:#35423c;
+ --accent:#5cc4a1;--accent-soft:#1d3a30;--amber:#f2b052;--amber-soft:#3d2c12;
+ --ok:#6fd49a;--ok-soft:#183626;--ng:#ff8a7f;--ng-soft:#40201d;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#111714;--surface:#19211d;--surface-2:#222c27;--ink:#e3ebe6;--muted:#9aa8a1;--line:#35423c;
+ --accent:#5cc4a1;--accent-soft:#1d3a30;--amber:#f2b052;--amber-soft:#3d2c12;
+ --ok:#6fd49a;--ok-soft:#183626;--ng:#ff8a7f;--ng-soft:#40201d;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.brand b{font-size:18px;font-weight:900;letter-spacing:.02em}
+.brand span{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
+.tabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:10px}
+.tabs button{border:0;background:transparent;padding:6px 14px;border-radius:7px;font-weight:700;font-size:14px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.sync{font-size:11.5px;color:var(--muted);font-family:var(--f-mono)}
+main{max-width:1180px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.35}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+/* textbook */
+.book{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);max-height:calc(100vh - 100px);overflow:auto;font-size:13.5px;padding-right:6px}
+.toc h3{font-size:12px;margin:18px 0 6px;color:var(--muted);font-weight:700}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:4px 8px;border-radius:6px;line-height:1.45}
+.toc a:hover{background:var(--surface-2)}
+.toc a .n{font-family:var(--f-mono);font-size:11.5px;color:var(--accent);margin-right:6px}
+.chapter-head{border-top:3px solid var(--ink);padding-top:14px;margin:40px 0 8px}
+.chapter-head:first-child{margin-top:0}
+.chapter-head h2{font-size:26px;font-weight:900;margin:2px 0 0}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:18px 0;scroll-margin-top:90px}
+.sec>header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.sec>header .num{font-family:var(--f-mono);font-weight:600;color:var(--accent);font-size:15px}
+.sec>header h3{margin:0;font-size:20px;font-weight:900}
+.sec>header .pg{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.sec h4{font-size:16px;margin:22px 0 6px;padding-left:10px;border-left:4px solid var(--accent)}
+.sec p,.sec li{max-width:72ch}
+.sec ul,.sec ol{padding-left:1.4em}
+b.k{background:linear-gradient(transparent 62%,var(--accent-soft) 62%);font-weight:700}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;display:block;overflow-x:auto}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;vertical-align:top;text-align:left}
+table.t th{background:var(--surface-2);font-weight:700;white-space:nowrap}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+.note{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin-top:24px}
+/* figures */
+.fig{margin:14px 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.fig-scroll{overflow-x:auto}
+.fig-svg{display:block;width:100%;max-width:680px;min-width:520px;height:auto;margin:0 auto}
+.fig figcaption{text-align:center;font-size:12.5px;color:var(--muted);margin-top:6px;font-family:var(--f-mono)}
+.fg-box{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.fg-box.dark{fill:var(--ink);stroke:var(--ink)}
+.fg-box.accent{fill:var(--accent-soft);stroke:var(--accent)}
+.fg-box.soft{fill:var(--surface-2)}
+.fg-box.ghost{fill:none}
+.fg-box.dot{fill:var(--accent);stroke:none}.fg-box.dot2{fill:var(--amber);stroke:none}.fg-box.dot3{fill:var(--muted);stroke:none}.fg-box.dot4{fill:var(--ink);stroke:none}
+.fg-box.is-blank{fill:var(--amber-soft);stroke:var(--amber);stroke-dasharray:5 3;stroke-width:1.6}
+.fg-edge{fill:none;stroke:var(--line);stroke-width:1.2}
+.fg-grp{fill:none;stroke:var(--line);stroke-width:1.2}
+.fg-grp.dash-grp{stroke-dasharray:6 4;stroke:var(--muted)}
+.fg-grp.accent-grp{stroke:var(--accent);stroke-width:1.6}
+.fg-arr{fill:none;stroke:var(--muted);stroke-width:1.5}
+.fg-arr.dash{stroke-dasharray:5 4}
+.fg-path{fill:none;stroke:var(--muted);stroke-width:1.4}
+.fg-path.reg{stroke:var(--accent);stroke-width:2}
+.fg-path.solid{stroke:var(--ink);stroke-width:2}
+.fg-path.dashed{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.fg-path.thin{stroke:var(--line);stroke-width:1}
+.fg-path.area{fill:var(--accent-soft);stroke:none}
+.ah{fill:var(--muted)}
+.ft{fill:var(--ink)}.ft-sub{fill:var(--muted)}.ft-inv{fill:var(--bg);font-weight:700}.ft-grp{fill:var(--muted);font-weight:700}
+.ft-blank{fill:var(--amber);font-weight:900}
+svg text{font-family:var(--f-body)}
+/* practice */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.big{font-size:30px;font-weight:900;margin:4px 0 8px}
+.lede{color:var(--muted);max-width:60ch}
+.btn{border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;background:var(--accent);color:var(--surface)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--surface);color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat .v{font-family:var(--f-mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12px;color:var(--muted)}
+.hist{list-style:none;padding:0;margin:10px 0 0;font-size:13.5px}
+.hist li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 0;font-variant-numeric:tabular-nums}
+.hist .s{font-family:var(--f-mono)}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.qno{font-family:var(--f-mono);font-size:13px;background:var(--ink);color:var(--surface);padding:2px 8px;border-radius:6px}
+.qsec{font-size:12.5px;color:var(--muted)}
+.prog{flex:1;min-width:140px;height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.count{font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.qtext{font-size:17px;font-weight:700;margin:6px 0 12px;max-width:70ch}
+.choices{display:grid;gap:8px;margin-top:10px;padding:0;list-style:none}
+.choice{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.55}
+.choice:hover:not([disabled]){border-color:var(--accent)}
+.choice .mk{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-family:var(--f-mono);font-size:13px;font-weight:600}
+.choice[disabled]{cursor:default}
+.choice.correct{border-color:var(--ok);background:var(--ok-soft)}.choice.correct .mk{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.choice.wrong{border-color:var(--ng);background:var(--ng-soft)}.choice.wrong .mk{background:var(--ng);border-color:var(--ng);color:var(--surface)}
+.fb{margin-top:14px;border-radius:10px;padding:12px 16px;background:var(--bg);border-left:4px solid var(--muted)}
+.fb.ok{border-color:var(--ok)}.fb.ng{border-color:var(--ng)}
+.fb strong{display:block;margin-bottom:2px}
+.fb.ok strong{color:var(--ok)}.fb.ng strong{color:var(--ng)}
+.score-big{font-family:var(--f-mono);font-size:44px;font-weight:600;line-height:1}
+.score-big small{font-size:18px;color:var(--muted)}
+.seg{display:inline-flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:10px;margin:18px 0 10px}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:7px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink)}
+.rv{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--surface)}
+.rv.ok{border-left:5px solid var(--ok)}.rv.ng{border-left:5px solid var(--ng)}
+.rv .ans{font-size:14px;margin-top:6px;display:grid;gap:2px}
+.rv .ans .you{color:var(--ng)}.rv .ans .cor{color:var(--ok);font-weight:700}
+.rv .ex{font-size:13.5px;color:var(--muted);margin-top:6px}
+/* list */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+select{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.li{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:8px 0}
+.li summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;cursor:pointer}
+.li summary::-webkit-details-marker{display:none}
+.li .qn{font-family:var(--f-mono);font-size:12.5px;color:var(--accent);font-weight:600;white-space:nowrap}
+.li .qt{font-size:14.5px;line-height:1.55}
+.li .qt .figtag{font-size:11px;border:1px solid var(--amber);color:var(--amber);border-radius:4px;padding:0 5px;margin-right:6px;white-space:nowrap}
+.cnt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnt b{font-family:var(--f-mono);font-size:18px}
+.cnt span{display:block;font-size:11px;color:var(--muted)}
+.cnt.zero b{color:var(--muted)}
+.li .body{padding:0 16px 14px;border-top:1px dashed var(--line)}
+.li ol{margin:10px 0 0;padding-left:1.6em}
+.li ol li.cor{color:var(--ok);font-weight:700}
+.li .ex{font-size:13.5px;color:var(--muted);margin-top:8px}
+.empty{color:var(--muted);text-align:center;padding:30px}
+@media (max-width:860px){.book{grid-template-columns:1fr}.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface)}.hero-row{grid-template-columns:1fr}}
+@media (max-width:520px){.sec{padding:16px}.panel{padding:18px}.tabs button{padding:6px 10px}.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.li summary{grid-template-columns:minmax(0,1fr) auto}.li .qn{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+/* 共通：目次セレクト・図の拡大 */
+.book{display:block}
+.mtoc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:4;background:var(--bg);padding:8px 0;margin-bottom:4px}
+.mtoc select{width:100%;max-width:480px;font-size:15px;padding:10px 12px;border-radius:10px}
+.fig{position:relative}
+.fig .zoom{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font-size:11.5px;padding:3px 8px;color:var(--muted)}
+.fig{cursor:zoom-in}
+.zoomer{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) max(10px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(10px,env(safe-area-inset-left,0px))}
+.zoomer .zbar{display:flex;align-items:center;gap:10px;padding-bottom:8px}
+.zoomer .zbar span{font-size:12px;color:var(--muted);flex:1}
+.zoomer .zbody{flex:1;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;align-items:center}
+.zoomer .zbody svg{width:min(1100px,96vw);max-width:none;margin:auto;display:block}
+.actbar{margin-top:18px}
+.quitlink{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:12px 0 0}
+main{max-width:980px}
+
+@media (max-width:760px){
+/* ===== スマホ専用レイアウト：最大幅480pxの1カラム、下部タブバー ===== */
+html{-webkit-text-size-adjust:100%}
+body{font-size:15.5px;line-height:1.7;-webkit-tap-highlight-color:transparent}
+.top-in{max-width:480px;padding-block:8px;gap:8px}
+.brand{margin-right:auto}.brand b{font-size:16px}.brand span{display:none}
+.sync{font-size:10.5px}
+.top .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;border-radius:0;gap:0;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);justify-content:center}
+.top .tabs button{flex:1;max-width:160px;padding:10px 4px;font-size:13.5px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.top .tabs button::before{content:"";width:22px;height:3px;border-radius:2px;background:transparent}
+.top .tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+.top .tabs button[aria-selected="true"]::before{background:var(--accent)}
+main{max-width:480px;padding-block:14px calc(110px + env(safe-area-inset-bottom,0px))}
+/* 教科書 */
+.book{display:block}
+.mtoc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:4;background:var(--bg);padding:8px 0 8px;margin-bottom:4px}
+.mtoc select{width:100%;font-size:15px;padding:10px 12px;border-radius:10px}
+.chapter-head{margin:26px 0 4px}.chapter-head h2{font-size:21px}
+.sec{padding:14px 14px;border-radius:12px;margin:12px 0;scroll-margin-top:110px}
+.sec>header h3{font-size:17.5px}.sec>header .pg{margin-left:0;width:100%}
+.sec h4{font-size:15.5px;margin:18px 0 4px}
+.sec ul,.sec ol{padding-left:1.2em}
+table.t{font-size:13.5px}table.t th{white-space:normal}
+/* 図：幅に合わせて表示し、タップで拡大 */
+.fig{padding:8px;margin:12px 0;position:relative}
+.fig-scroll{overflow:visible}
+.fig-svg{min-width:0;max-width:100%}
+.fig figcaption{font-size:11px}
+.fig .zoom{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font-size:11.5px;padding:3px 8px;color:var(--muted)}
+.zoomer{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) max(10px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(10px,env(safe-area-inset-left,0px))}
+.zoomer .zbar{display:flex;align-items:center;gap:10px;padding-bottom:8px}
+.zoomer .zbar span{font-size:12px;color:var(--muted);flex:1}
+.zoomer .zbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;align-items:center}
+.zoomer .zbody svg{width:960px;max-width:none;min-width:960px;margin:auto;display:block}
+/* 演習 */
+.hero-row{grid-template-columns:1fr;gap:12px}
+.panel{padding:16px;border-radius:14px}
+.big{font-size:24px}
+.btn{padding:14px 18px;font-size:15.5px;border-radius:12px}
+.btn-row .btn{flex:1 1 100%}
+.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{padding:8px}.stat .v{font-size:19px}.stat .l{font-size:11px;line-height:1.4}
+.qhead{gap:8px}.qsec{font-size:11.5px;flex:1 1 60%}.prog{order:5;flex:1 1 100%}
+.qtext{font-size:16.5px;line-height:1.65}
+.choice{padding:13px 12px;font-size:15px;min-height:52px;border-radius:12px}
+.fb{font-size:14.5px}
+.actbar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;justify-content:center;padding:8px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,var(--bg) 35%)}
+.actbar .btn{width:100%;max-width:448px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.quitlink{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:12px 0 0}
+.score-big{font-size:38px}
+.seg{display:flex;width:100%}.seg button{flex:1;padding:9px 6px;font-size:13.5px}
+.rv{padding:12px}
+/* 一覧 */
+.toolbar{gap:8px}.toolbar>div:first-child{flex:1 1 100%}
+.toolbar label{flex:1 1 40%;margin-left:0!important;flex-direction:column;align-items:stretch;gap:2px}
+.toolbar select{width:100%;padding:9px 10px}
+.li summary{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 12px}
+.li .qn{grid-column:1/-1}
+.li .qt{font-size:14px}
+.cnt b{font-size:16px}
+.li .body{padding:0 12px 12px}
+
+
+.zoomer .zbody svg{width:960px;min-width:960px}
+}
+.blank{display:inline-block;min-width:4.2em;text-align:center;margin:0 3px;padding:0 6px;border-bottom:2px solid var(--amber);background:var(--amber-soft);color:var(--amber);font-weight:900;border-radius:4px 4px 0 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker>
+</defs></svg>
+<header class="top"><div class="top-in"><div class="brand"><b>IoT概論 語句穴埋めドリル</b><span>CH.4–8 / 60 Q</span></div>
+<div class="tabs" role="tablist"><button role="tab" data-v="quiz" aria-selected="true">問題演習</button><button role="tab" data-v="list" aria-selected="false">問題一覧</button></div>
+<span class="sync" id="sync"></span></div></header>
+<main id="main"></main>
+<script>/* ===== 図の描画エンジン ===== */
+const FIG = {};
+function B(id,x,y,w,h,label,cls){return {t:'box',id,x,y,w,h,label,cls:cls||''};}
+function C(id,x,y,w,h,label,cls){return {t:'cyl',id,x,y,w,h,label,cls:cls||''};}
+function O(id,cx,cy,r,label,cls){return {t:'circ',id,cx,cy,r,label,cls:cls||''};}
+function G(x,y,w,h,label,cls){return {t:'grp',x,y,w,h,label,cls:cls||''};}
+function A(pts,o){return Object.assign({t:'arr',pts},o||{});}
+function T(id,x,y,label,o){return Object.assign({t:'txt',id,x,y,label},o||{});}
+function P(d,cls){return {t:'path',d,cls:cls||''};}
+const KANA=['ア','イ','ウ','エ','オ','カ','キ','ク'];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function lines(x,cy,label,size,anchor,cls){
+  const ls=String(label).split('\n');const lh=size*1.3;const y0=cy-(ls.length-1)*lh/2;
+  return ls.map((l,i)=>`<text x="${x}" y="${(y0+i*lh).toFixed(1)}" font-size="${size}" text-anchor="${anchor||'middle'}" dominant-baseline="central" class="${cls||'ft'}">${esc(l)}</text>`).join('');
+}
+function renderFig(fid,blanks){
+  const f=FIG[fid];if(!f)return '';blanks=blanks||{};
+  let s=`<svg viewBox="0 0 ${f.w} ${f.h}" class="fig-svg" role="img" aria-label="${esc(f.title)}">`;
+  for(const it of f.items){
+    const bk=it.id&&blanks[it.id];
+    const lab=bk?`（${bk}）`:it.label;
+    const sz=it.size||13;
+    if(it.t==='grp'){
+      s+=`<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="8" class="fg-grp ${it.cls}"/>`;
+      if(it.label){const gb=it.gid&&blanks[it.gid];s+=`<text x="${it.x+10}" y="${it.y+16}" font-size="12" class="${gb?'ft-blank':'ft-grp'}">${esc(gb?`（${gb}）`:it.label)}</text>`;}
+    }else if(it.t==='box'){
+      s+=`<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="6" class="fg-box ${it.cls} ${bk?'is-blank':''}"/>`;
+      s+=lines(it.x+it.w/2,it.y+it.h/2,lab,sz,'middle',bk?'ft-blank':(it.cls.includes('dark')?'ft-inv':'ft'));
+    }else if(it.t==='cyl'){
+      const e=8;const{x,y,w,h}=it;
+      s+=`<path d="M${x} ${y+e} A${w/2} ${e} 0 0 1 ${x+w} ${y+e} V${y+h-e} A${w/2} ${e} 0 0 1 ${x} ${y+h-e} Z" class="fg-box ${it.cls} ${bk?'is-blank':''}"/><path d="M${x} ${y+e} A${w/2} ${e} 0 0 0 ${x+w} ${y+e}" class="fg-edge"/>`;
+      s+=lines(x+w/2,y+h/2+4,lab,sz,'middle',bk?'ft-blank':'ft');
+    }else if(it.t==='circ'){
+      s+=`<circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" class="fg-box ${it.cls} ${bk?'is-blank':''}"/>`;
+      if(lab)s+=lines(it.cx,it.cy,lab,sz,'middle',bk?'ft-blank':(it.cls.includes('dark')?'ft-inv':'ft'));
+    }else if(it.t==='arr'){
+      const d='M'+it.pts.map(p=>p.join(' ')).join(' L');
+      s+=`<path d="${d}" class="fg-arr ${it.dash?'dash':''} ${it.cls||''}" marker-end="${it.noend?'':'url(#ah)'}" ${it.both?'marker-start="url(#ahs)"':''}/>`;
+      if(it.label){const lb=it.lid&&blanks[it.lid];s+=lines(it.lx,it.ly,lb?`（${lb}）`:it.label,it.lsize||11.5,it.la||'middle',lb?'ft-blank':'ft-sub');}
+    }else if(it.t==='txt'){
+      s+=lines(it.x,it.y,lab,sz,it.anchor||'middle',bk?'ft-blank':(it.cls||'ft-sub'));
+    }else if(it.t==='path'){
+      s+=`<path d="${it.d}" class="fg-path ${it.cls}"/>`;
+    }
+  }
+  return s+'</svg>';
+}
+function figBlock(fid,blanks,caption){
+  const f=FIG[fid];
+  return `<figure class="fig"><div class="fig-scroll">${renderFig(fid,blanks)}</div><figcaption>${esc(caption||f.title)}</figcaption></figure>`;
+}
+
+
+/* ===== 第4章 ===== */
+FIG.f411={title:'図4-1-1 周波数による電波の特性',w:640,h:250,items:[
+ B('vlf',20,60,64,44,'VLF\n超長波','soft'),B('lf',88,60,64,44,'LF\n長波','soft'),B('mf',156,60,64,44,'MF\n中波','soft'),B('hf',224,60,64,44,'HF\n短波','soft'),
+ B('vhf',292,60,64,44,'VHF\n超短波'),B('uhf',360,60,72,44,'UHF\n極超短波','accent'),B('shf',436,60,80,44,'SHF\nマイクロ波'),B('ehf',520,60,100,44,'EHF\nミリ波'),
+ T('f1',52,40,'3kHz',{size:11}),T('f2',120,40,'30kHz',{size:11}),T('f3',188,40,'300kHz',{size:11}),T('f4',256,40,'3MHz',{size:11}),T('f5',324,40,'30MHz',{size:11}),T('f6',396,40,'300MHz',{size:11}),T('f7',476,40,'3GHz',{size:11}),T('f8',570,40,'30GHz',{size:11}),
+ A([[600,130],[40,130]],{both:true}),T('lo',40,150,'周波数が低い',{anchor:'start',cls:'ft'}),T('hi',600,150,'周波数が高い',{anchor:'end',cls:'ft'}),
+ T('l1',40,185,'伝搬損失：小\n回り込みやすい（直進性 弱）\n情報伝送容量：小\nアンテナ：大',{anchor:'start',size:11.5,id:'l1'}),
+ T('l2',600,185,'伝搬損失：大\n直進性：強い\n情報伝送容量：大\nアンテナ：小（小型化に寄与）',{anchor:'end',size:11.5,id:'l2'}),
+ T('n',396,118,'IoTエリアネットワークの主役',{size:10.5}),
+]};
+FIG.f413={title:'図4-1-3 ネットワークトポロジ',w:640,h:250,items:[
+ Object.assign(G(10,10,148,230,'PtoP型'),{gid:'p2p'}),O('p1',84,90,16,'','dark'),O('p2',84,190,16,'','soft'),A([[84,108],[84,172]],{both:true}),
+ Object.assign(G(168,10,148,230,'スター型'),{gid:'star'}),O('s0',242,130,18,'GW','dark'),O('s1',200,70,12,'','soft'),O('s2',284,70,12,'','soft'),O('s3',200,190,12,'','soft'),O('s4',284,190,12,'','soft'),
+ P('M228 118 L208 80 M256 118 L276 80 M228 142 L208 180 M256 142 L276 180'),
+ Object.assign(G(326,10,148,230,'ツリー型'),{gid:'tree'}),O('t0',400,60,16,'','dark'),O('t1',364,120,12,'','soft'),O('t2',436,120,12,'','soft'),O('t3',346,190,10,'','soft'),O('t4',382,190,10,'','soft'),O('t5',436,190,10,'','soft'),
+ P('M392 74 L370 110 M408 74 L430 110 M360 132 L350 180 M368 132 L380 180 M436 132 L436 180'),
+ Object.assign(G(484,10,148,230,'メッシュ型'),{gid:'mesh'}),O('m1',520,70,12,'','soft'),O('m2',600,70,12,'','soft'),O('m3',520,180,12,'','soft'),O('m4',600,180,12,'','soft'),O('m5',560,125,12,'','dark'),
+ P('M532 70 L588 70 M520 82 L520 168 M600 82 L600 168 M532 180 L588 180 M530 78 L552 116 M590 78 L568 116 M530 172 L552 134 M590 172 L568 134'),
+]};
+FIG.f414={title:'図4-1-4 スマートメータによるエネルギー管理',w:640,h:200,items:[
+ B('ec',20,70,120,56,'電力会社','dark'),B('sm',200,70,120,56,'スマート\nメータ','accent'),B('hems',380,70,120,56,'HEMS／\nホームGW'),B('ka',540,70,80,56,'家電'),
+ A([[198,98],[142,98]],{both:true,label:'Aルート',lx:170,ly:82,lid:'a'}),A([[322,98],[378,98]],{both:true,label:'Bルート\nWi-SUN',lx:350,ly:140,lid:'b'}),A([[502,98],[538,98]],{both:true}),
+ T('han',520,150,'HAN',{size:11}),T('c',80,165,'電力会社が集めたデータを他事業者へ＝Cルート',{anchor:'start',size:11}),
+]};
+FIG.f415={title:'図4-1-5 隠れ端末問題と晒し端末問題',w:640,h:230,items:[
+ G(10,10,305,210,'(a) 隠れ端末問題'),O('ap',162,70,20,'AP','dark'),O('d1',60,170,16,'A','soft'),O('d2',264,170,16,'B','soft'),
+ A([[72,156],[148,86]],{}),A([[252,156],[176,86]],{}),P('M80 170 L244 170','dashed'),T('x',162,190,'互いの電波が届かない',{size:11}),
+ G(325,10,305,210,'(b) 晒し端末問題'),O('ap1',380,70,18,'AP1','dark'),O('ap2',575,70,18,'AP2','dark'),O('e1',440,170,14,'C','soft'),O('e2',515,170,14,'D','soft'),
+ A([[432,158],[390,86]],{}),A([[523,158],[565,86]],{}),P('M454 170 L501 170','dashed'),T('y',478,196,'近すぎて送信を控える',{size:11}),
+]};
+FIG.f416={title:'図4-1-6 無線LANのチャネル配置',w:640,h:230,items:[
+ T('t1',20,22,'2.4GHz帯（11b・11g・11n）：屋内・屋外利用可',{anchor:'start',cls:'ft',size:12}),
+ B('c1',20,40,110,30,'1ch','accent'),B('c6',170,40,110,30,'6ch','accent'),B('c11',320,40,110,30,'11ch','accent'),B('c14',470,40,110,30,'14ch（11bのみ・日本）','soft'),
+ T('n1',300,88,'互いに5ch以上離すと干渉しない（最大4ch）',{size:11}),
+ T('t2',20,120,'5GHz帯（11a・11n・11ac）',{anchor:'start',cls:'ft',size:12}),
+ B('w52',20,138,180,40,'W52（36〜48ch）'),B('w53',210,138,180,40,'W53（52〜64ch）'),B('w56',400,138,220,40,'W56（100〜140ch）'),
+ T('u1',110,195,'屋内（2018年6月から\n条件付き屋外可）',{size:10.5}),T('u2',300,195,'屋内のみ',{size:11,id:'u2'}),T('u3',510,195,'屋内・屋外',{size:11}),
+]};
+FIG.f418={title:'図4-1-8 EnOceanの送信方式',w:640,h:220,items:[
+ G(10,10,620,90,'一般的な無線'),B('g1',30,40,110,40,'電源ON','soft'),B('g2',150,40,150,40,'他ノードが通信して\nいないことを確認'),B('g3',310,40,90,40,'送信','accent'),B('g4',410,40,100,40,'確認応答\n（ACK）'),B('g5',520,40,90,40,'スリープ','soft'),
+ G(10,115,620,95,'EnOcean'),B('e1',30,145,110,40,'電源ON','soft'),B('e2',150,145,260,40,'ランダムな間隔で\n3回サブテレグラムを送信','accent'),B('e3',420,145,190,40,'ACKを待たずにスリープ','soft'),
+]};
+FIG.f421={title:'図4-2-5・6 公衆網と閉域網',w:640,h:240,items:[
+ G(10,10,305,220,'公衆網（インターネット）経由'),B('d1',30,40,110,34,'IoTデバイス','soft'),B('i1',170,40,120,34,'ISP'),O('net',162,140,40,'インター\nネット','dark'),B('s1',30,190,110,30,'IoTサーバ','soft'),
+ A([[85,74],[140,118]],{}),A([[140,162],[90,188]],{}),T('a1',240,205,'DoS攻撃などを受ける可能性',{size:10.5,id:'a1'}),
+ G(325,10,305,220,'閉域網経由'),B('d2',345,40,110,34,'IoTデバイス','soft'),O('cl',478,140,40,'独自IP網','accent'),B('s2',345,190,110,30,'IoTサーバ','soft'),
+ A([[400,74],[455,118]],{}),A([[455,162],[405,188]],{}),T('a2',560,90,'インターネットに\n直接つながらない',{size:11}),
+]};
+FIG.f427={title:'図4-2-7 ネットワーク・スライシング',w:640,h:220,items:[
+ B('u1',20,30,150,44,'スマホ・タブレット','soft'),B('u2',20,88,150,44,'大量センサ','soft'),B('u3',20,146,150,44,'遠隔医療機器','soft'),
+ G(200,15,240,190,'5Gネットワーク'),B('s1',220,35,200,38,'超高速スライス','accent'),B('s2',220,93,200,38,'超大量接続スライス','accent'),B('s3',220,151,200,38,'超低遅延スライス','accent'),
+ B('v1',470,30,150,44,'ブロードバンド'),B('v2',470,88,150,44,'IoTサービス'),B('v3',470,146,150,44,'低遅延サービス'),
+ A([[170,52],[218,54]],{}),A([[170,110],[218,112]],{}),A([[170,168],[218,170]],{}),A([[420,54],[468,52]],{}),A([[420,112],[468,110]],{}),A([[420,170],[468,168]],{}),
+]};
+FIG.f428={title:'図4-2-8 MEC（マルチアクセス・エッジ・コンピューティング）',w:640,h:220,items:[
+ G(10,10,620,90,'従来'),B('a1',30,40,110,40,'デバイス','soft'),B('a2',170,40,150,40,'5Gコアネットワーク'),B('a3',350,40,120,40,'インターネット\nなど','soft'),B('a4',500,40,110,40,'クラウド\nサーバ','dark'),
+ A([[140,60],[168,60]],{}),A([[320,60],[348,60]],{}),A([[470,60],[498,60]],{}),T('d1',560,92,'遅延：大',{size:11}),
+ G(10,115,620,95,'MEC'),B('b1',30,145,110,40,'デバイス','soft'),G(170,130,250,72,'5Gコアネットワーク'),B('b2',260,152,140,36,'エッジサーバ','accent'),
+ A([[140,165],[258,168]],{}),T('d2',470,168,'基地局の近くで処理\n遅延：小',{size:11,anchor:'start'}),
+]};
+FIG.f429={title:'図4-2-9 NSA構成とSA構成',w:640,h:230,items:[
+ G(10,10,305,210,'NSA（Non Stand Alone）'),B('n1',40,40,240,36,'4Gコアネットワーク（EPC）','dark'),B('n2',40,110,110,36,'4G基地局'),B('n3',170,110,110,36,'5G基地局','accent'),B('n4',105,175,110,32,'端末','soft'),
+ A([[95,76],[95,108]],{label:'制御信号',lx:60,ly:92,lsize:10.5}),A([[225,76],[225,108]],{dash:1}),A([[95,146],[140,173]],{dash:1}),A([[225,146],[180,173]],{label:'データ',lx:240,ly:165,lsize:10.5}),
+ G(325,10,305,210,'SA（Stand Alone）'),B('s1',355,40,240,36,'5Gコアネットワーク（5GC）','dark'),B('s2',420,110,110,36,'5G基地局','accent'),B('s3',420,175,110,32,'端末','soft'),
+ A([[475,76],[475,108]],{label:'制御信号・データ',lx:560,ly:92,lsize:10.5}),A([[475,146],[475,173]],{}),
+]};
+FIG.f4210={title:'図4-2-10 5Gとローカル5Gの周波数',w:640,h:200,items:[
+ T('a',20,40,'3.7GHz帯',{anchor:'start',cls:'ft',size:12}),B('a1',110,24,510,32,'通信事業者（ドコモ・KDDI・楽天・ソフトバンク）','soft'),
+ T('b',20,98,'4.5GHz帯',{anchor:'start',cls:'ft',size:12}),B('b1',110,82,140,32,'ドコモ（4.5〜4.6）','soft'),B('b2',254,82,366,32,'ローカル5G（4.6〜4.9GHz）','accent'),
+ T('c',20,156,'28GHz帯',{anchor:'start',cls:'ft',size:12}),B('c1',110,140,200,32,'楽天・ドコモ・KDDI','soft'),B('c2',314,140,206,32,'ローカル5G（28.2〜29.1）','accent'),B('c3',524,140,96,32,'ソフトバンク','soft'),
+ T('n',360,190,'Sub6＝3.7GHz帯・4.5GHz帯　ミリ波＝28GHz帯',{size:11}),
+]};
+FIG.f432={title:'図4-3-2 CoAPの通信シーケンス',w:640,h:240,items:[
+ B('c',60,14,130,32,'クライアント','dark'),B('s',450,14,130,32,'サーバ','dark'),P('M125 46 V230 M515 46 V230','thin'),
+ A([[125,80],[513,120]],{label:'CON [0xbc90]\nGET /temperature',lx:320,ly:76,lid:'con'}),
+ A([[515,150],[127,190]],{label:'ACK [0xbc90]\n2.05 Content "22.5℃"',lx:320,ly:150,lid:'ack'}),
+ T('n',320,222,'CON＝確認メッセージ　ACK＝応答メッセージ',{size:11}),
+]};
+FIG.f433={title:'図4-3-3 MQTTの仕組み',w:640,h:260,items:[
+ B('p1',20,50,120,36,'パブリッシャー','soft'),B('p2',20,170,120,36,'パブリッシャー','soft'),
+ B('br',240,105,130,44,'ブローカー','dark'),
+ B('sa',470,30,150,34,'サブスクライバーA\nnews/life'),B('sb',470,110,150,34,'サブスクライバーB\nnews/+/IoT'),B('sc',470,190,150,34,'サブスクライバーC\n#/IoT'),
+ A([[140,68],[238,118]],{label:'X：news/life',lx:180,ly:70,lsize:11}),A([[140,188],[238,140]],{label:'Y：news/biz/IoT',lx:180,ly:190,lsize:11}),
+ A([[370,118],[468,50]],{}),A([[370,130],[468,127]],{}),A([[370,140],[468,204]],{}),
+ T('w',305,240,'「+」＝1階層　「#」＝複数階層のワイルドカード',{size:11,id:'w'}),
+]};
+FIG.f434={title:'図4-3-4 WebSocketのシーケンス',w:640,h:260,items:[
+ B('c',60,10,130,30,'クライアント','dark'),B('s',400,10,130,30,'サーバ','dark'),P('M125 40 V250 M465 40 V250','thin'),
+ A([[125,62],[463,62]],{}),A([[465,82],[127,82]],{}),B('h',520,56,110,32,'ハンドシェイク','accent'),
+ A([[125,112],[463,132]],{}),A([[465,142],[127,162]],{}),A([[125,172],[463,182]],{}),A([[465,170],[127,190]],{}),B('f',520,140,110,32,'データ\nフレーミング','accent'),
+ A([[125,220],[463,220]],{}),A([[465,240],[127,240]],{}),B('cl',520,214,110,32,'クロージング','accent'),
+]};
+FIG.f435={title:'図4-3-5 プロトコルバインディング',w:640,h:260,items:[
+ B('snd',40,14,180,32,'送信者','dark'),B('rcv',420,14,180,32,'受信者','dark'),B('svc',240,14,160,32,'アプリ／サービス層','soft'),
+ B('bd1',40,70,180,36,'バインディング機能','accent'),B('bd2',420,70,180,36,'バインディング機能','accent'),
+ B('ap1',40,120,180,40,'アプリケーション層\n（HTTP・CoAP・MQTT等）'),B('ap2',420,120,180,40,'アプリケーション層\n（HTTP・CoAP・MQTT等）'),
+ B('tp1',40,172,180,36,'トランスポート層（UDP・TCP）'),B('tp2',420,172,180,36,'トランスポート層（UDP・TCP）'),
+ B('net',40,220,560,30,'下位層のネットワーク','soft'),
+ A([[130,46],[130,68]],{}),A([[510,46],[510,68]],{}),
+]};
+FIG.f436={title:'図4-3-6 LwM2M',w:640,h:250,items:[
+ G(20,10,300,110,'IoTサーバ'),B('dm',35,35,130,30,'デバイスマネジメント','dark'),B('app',175,35,130,30,'アプリケーション','dark'),B('ls',95,80,150,32,'LwM2Mサーバ','accent'),
+ B('lc',95,200,150,40,'LwM2Mクライアント\n（IoTデバイス）','accent'),A([[170,112],[170,198]],{both:true}),
+ T('if',180,150,'登録・アクセス・\nレポートなど',{size:10.5,anchor:'start'}),
+ G(400,10,220,230,'プロトコルスタック'),B('k1',420,35,180,28,'アプリケーション','soft'),B('k2',420,67,180,28,'オブジェクト','soft'),B('k3',420,99,180,28,'LwM2M','dark'),
+ B('k4',420,131,180,28,'CoAP','accent'),B('k5',420,163,180,28,'DTLS','soft'),B('k6',420,195,180,28,'UDP・SMS','soft'),
+]};
+FIG.f441={title:'図4-4-1 データ量計算の検討ポイント',w:640,h:260,items:[
+ B('srv',200,14,240,34,'IoTサーバ','dark'),O('wan',320,92,28,'WAN'),B('gw',360,150,160,34,'IoTゲートウェイ'),B('an',360,198,160,26,'IoTエリアネットワーク','soft'),B('dev',120,232,400,24,'IoTデバイス','soft'),
+ A([[320,50],[320,62]],{both:true}),A([[440,148],[340,116]],{both:true}),A([[200,230],[300,116]],{both:true}),A([[440,196],[440,186]],{noend:1}),A([[440,226],[440,230]],{noend:1}),
+ T('q4',20,31,'(4) IoTサーバのデータ量',{anchor:'start',size:11.5}),T('q3',20,100,'(3) WANで伝送される\nデータ量',{anchor:'start',size:11.5,id:'q3'}),
+ T('q2',440,136,'(2) IoTゲートウェイのデータ量',{size:11}),T('q1',20,244,'(1) IoTデバイスの\nデータ量',{anchor:'start',size:11.5}),
+]};
+FIG.f446={title:'図4-4-6 TCPソケット通信のシーケンスとヘッダ量',w:640,h:270,items:[
+ B('gw',40,10,130,28,'IoTゲートウェイ','dark'),B('sv',360,10,130,28,'IoTサーバ','dark'),P('M105 38 V262 M425 38 V262','thin'),
+ A([[105,52],[423,52]],{label:'SYN',lx:160,ly:44,lsize:10.5}),A([[425,72],[107,72]],{label:'SYN+ACK',lx:370,ly:64,lsize:10.5}),A([[105,92],[423,92]],{label:'ACK',lx:160,ly:84,lsize:10.5}),
+ B('k1',505,52,125,38,'スリーウェイ\nハンドシェイク 120B','accent'),
+ A([[105,128],[423,128]],{label:'データ',lx:160,ly:120,lsize:10.5}),A([[425,148],[107,148]],{label:'ACK',lx:370,ly:140,lsize:10.5}),
+ B('k2',505,120,125,38,'データ送信\n80B＋データ','accent'),
+ A([[105,184],[423,184]],{label:'FIN',lx:160,ly:176,lsize:10.5}),A([[425,204],[107,204]],{label:'ACK',lx:370,ly:196,lsize:10.5}),A([[425,224],[107,224]],{label:'FIN',lx:370,ly:216,lsize:10.5}),A([[105,244],[423,244]],{label:'ACK',lx:160,ly:236,lsize:10.5}),
+ B('k3',505,196,125,38,'クローズ処理 160B','accent'),
+ T('n',265,265,'IPv4ヘッダ20B＋TCPヘッダ20B＝1パケット40B',{size:10.5}),
+]};
+FIG.f448={title:'図4-4-8 データ再送時の送信間隔例',w:640,h:170,items:[
+ A([[20,100],[620,100]],{}),T('s',612,118,'秒',{size:11}),
+ O('r0',40,100,5,'','dark'),O('r1',56,100,5,'','dark'),O('r2',88,100,5,'','dark'),O('r3',152,100,5,'','dark'),O('r4',280,100,5,'','dark'),O('r5',536,100,5,'','dark'),
+ P('M40 96 Q48 70 56 96 M56 96 Q72 60 88 96 M88 96 Q120 50 152 96 M152 96 Q216 30 280 96 M280 96 Q408 0 536 96','solid'),
+ T('i1',48,62,'1',{size:11}),T('i2',72,52,'2',{size:11}),T('i3',120,44,'4',{size:11}),T('i4',216,34,'8',{size:11}),T('i5',408,20,'16',{size:11}),
+ T('a',40,128,'最初の送信',{size:10.5}),T('b',280,128,'再送4回目',{size:10.5}),T('c',536,128,'再送5回目',{size:10.5}),
+ T('n',320,155,'再送間隔を徐々に広げ、再送回数に上限を決める',{size:11.5,cls:'ft',id:'n'}),
+]};
+FIG.f449={title:'図4-4-9 データをまとめて送信する',w:640,h:230,items:[
+ G(10,10,300,210,'1件ずつ送信'),P('M60 50 V210 M260 50 V210','thin'),T('g',60,40,'GW',{size:11}),T('s',260,40,'サーバ',{size:11}),
+ A([[60,50],[258,64]],{}),A([[260,74],[62,88]],{}),A([[60,98],[258,112]],{}),A([[260,122],[62,136]],{}),A([[60,146],[258,160]],{}),A([[260,170],[62,184]],{}),
+ T('t1',160,205,'往復3回＝約300ミリ秒',{size:11}),
+ G(330,10,300,210,'まとめて送信'),P('M380 50 V210 M580 50 V210','thin'),T('g2',380,40,'GW',{size:11}),T('s2',580,40,'サーバ',{size:11}),
+ A([[380,60],[578,74]],{label:'データ1〜3',lx:480,ly:56,lsize:10.5}),A([[580,90],[382,104]],{label:'レスポンス',lx:480,ly:110,lsize:10.5}),
+ T('t2',480,205,'往復1回＝約100ミリ秒',{size:11,id:'t2'}),
+]};
+/* ===== 第5章 ===== */
+FIG.f511={title:'図5-1-1 IoTデバイスの分類',w:640,h:200,items:[
+ Object.assign(G(10,10,305,180,'(a) 組込み型'),{gid:'emb'}),B('a1',30,50,100,44,'機器・センサ','soft'),B('a2',140,50,90,44,'ネットワーク\n接続機器','accent'),O('n1',275,72,30,'IoTNW'),
+ G(25,40,212,64,''),T('t1',130,120,'IoTデバイス＝機器そのもの\n（スマホ・Webカメラ・ATM）',{size:10.5}),A([[230,72],[244,72]],{noend:1}),
+ Object.assign(G(325,10,305,180,'(b) 独立型'),{gid:'ind'}),B('b1',340,50,100,44,'機器・センサ','soft'),B('b2',470,50,90,44,'IoT\nデバイス','dark'),O('n2',600,72,24,'NW'),
+ A([[440,72],[468,72]],{label:'シリアル通信など',lx:455,ly:110,lsize:10.5}),A([[560,72],[576,72]],{noend:1}),T('t2',478,150,'センサ等を用途に合わせて\n選択・接続する',{size:10.5}),
+]};
+FIG.f512={title:'図5-1-2 IoTデバイスの基本構成',w:640,h:250,items:[
+ G(20,10,290,100,'信号・データ処理部'),B('mem',40,38,90,60,'メモリ部','soft'),T('mt',220,68,'センサデータ\nアプリケーション\nミドルウェア',{size:11.5}),
+ G(330,10,290,100,'ネットワーク通信部'),B('nw',350,38,100,60,'IoT\nネットワーク','soft'),T('nt',535,68,'広域通信網（WAN）\nIoTエリアネットワーク',{size:11.5}),
+ G(20,122,290,80,'入出力部'),T('io',165,168,'デジタル入出力・A/D変換\nシリアル通信',{size:11.5,id:'io'}),
+ G(330,122,290,80,'電源管理部'),T('pw',475,168,'バッテリ\n発電モジュール',{size:11.5,id:'pw'}),
+ B('sa',20,212,290,32,'センサ部・アクチュエータ部','soft'),
+]};
+FIG.f521={title:'図5-2-1 センサの特性例',w:640,h:240,items:[
+ G(10,10,300,220,'(a) 入出力特性'),A([[40,200],[290,200]],{}),A([[40,200],[40,40]],{}),
+ P('M40 200 L260 50','solid'),P('M40 200 L280 110','dashed'),P('M40 170 L240 40','reg'),
+ T('l1',250,36,'① 理論特性',{anchor:'end',size:11}),T('l2',220,130,'② 感度のずれ',{size:11,id:'l2'}),T('l3',90,110,'③ オフセット',{size:11,id:'l3'}),T('x',160,218,'入力（被測定量）',{size:11}),
+ G(320,10,310,220,'(c) 周波数特性'),A([[350,200],[610,200]],{}),A([[350,200],[350,40]],{}),
+ P('M350 70 L480 70 L590 190','solid'),P('M480 40 V200','thin'),T('cut',480,215,'カットオフ周波数',{size:11,id:'cut'}),T('db',540,80,'−3dB（約70%）',{size:11}),
+]};
+FIG.f533={title:'図5-3-3 サーミスタと白金測温体の温度特性',w:640,h:230,items:[
+ G(10,10,300,210,'サーミスタ'),A([[40,190],[290,190]],{}),A([[40,190],[40,30]],{}),P('M50 40 C 80 140, 150 170, 280 180','solid'),
+ T('a',165,208,'温度上昇で抵抗が大きく減少',{size:11,id:'a'}),
+ G(320,10,310,210,'白金測温体'),A([[350,190],[610,190]],{}),A([[350,190],[350,30]],{}),P('M360 180 L600 45','solid'),
+ T('b',480,208,'抵抗が温度にほぼ比例して増加',{size:11,id:'b'}),
+]};
+FIG.f534={title:'図5-3-4 ホイートストンブリッジ回路',w:640,h:240,items:[
+ P('M320 30 L220 120 L320 210 L420 120 Z','solid'),
+ B('r1',240,60,44,24,'R1','soft'),B('r2',356,60,44,24,'R2','soft'),B('r3',240,156,44,24,'R3','soft'),B('r4',356,156,44,24,'R4','soft'),
+ O('v',320,30,5,'','dark'),T('vt',320,14,'V：電源',{size:11}),O('g',320,210,5,'','dark'),T('gt',320,228,'GND',{size:11}),
+ O('p1',220,120,4,'','dark'),O('p2',420,120,4,'','dark'),T('pt1',200,120,'V2',{anchor:'end',size:11}),T('pt2',440,120,'V1',{anchor:'start',size:11}),
+ T('n',520,180,'中間点の電位差から\n微小な抵抗変化を測る',{size:11.5,cls:'ft',id:'n'}),T('k',110,60,'ひずみゲージ・\n白金測温体の\n測定に使う',{size:11}),
+]};
+FIG.f539={title:'図5-3-9 ホール効果',w:640,h:220,items:[
+ B('hall',230,60,180,100,'ホール素子','accent'),A([[160,110],[228,110]],{label:'電流',lx:180,ly:95,lsize:11}),A([[412,110],[480,110]],{noend:1}),
+ T('b',320,40,'⊗ 磁界（紙面に垂直）',{size:12}),A([[320,162],[320,200]],{label:'電流と直角方向に電圧が発生',lx:470,ly:190,lsize:11,lid:'v'}),
+ T('m',560,80,'材料：InSb・InAs・Si',{size:11}),
+]};
+FIG.f541={title:'図5-4-1 アクチュエータの種類',w:640,h:250,items:[
+ G(10,10,370,230,'回転アクチュエータ'),B('em',25,110,80,32,'電動モータ','dark'),
+ B('dc',130,50,80,28,'DCモータ'),B('ac',130,120,80,28,'ACモータ'),B('st',130,190,100,28,'ステッピング\nモータ','accent'),
+ B('d1',240,26,125,24,'一般DCモータ','soft'),B('d2',240,54,125,24,'ブラシレスDCモータ','soft'),B('d3',240,82,125,24,'DCサーボモータ','soft'),
+ B('a1',240,118,125,24,'インダクションモータ','soft'),B('a2',240,146,125,24,'シンクロナスモータ','soft'),
+ P('M105 126 H118 V64 H130 M118 134 H130 M118 126 V204 H130 M210 64 H226 V38 H240 M226 66 H240 M226 64 V94 H240 M210 134 H226 V130 H240 M226 134 V158 H240'),
+ G(390,10,240,230,'直進アクチュエータ'),B('l1',405,45,210,34,'ソレノイドアクチュエータ','accent'),B('l2',405,100,210,48,'電動リニアモータ\n油圧・空気圧アクチュエータ','soft'),B('l3',405,170,210,48,'超音波リニアモータ\n圧電・磁歪アクチュエータ','soft'),
+]};
+FIG.f542={title:'図5-4-2 DCサーボモータの制御',w:640,h:200,items:[
+ T('in',60,60,'制御信号\n（目標角度）',{size:11}),O('sum',130,60,8,''),B('c',170,40,120,40,'コントローラ'),B('m',330,40,110,40,'モータ','dark'),T('out',540,60,'実際の角度',{size:11.5,cls:'ft'}),
+ A([[95,60],[120,60]],{}),A([[138,60],[168,60]],{}),A([[290,60],[328,60]],{}),A([[440,60],[495,60]],{}),
+ B('s',230,120,180,36,'センサ（ポテンショメータ）','accent'),A([[470,60],[470,138],[412,138]],{}),A([[228,138],[130,138],[130,70]],{label:'フィードバック',lx:190,ly:160,lsize:11,lid:'fb'}),
+ T('p',540,150,'パルス幅0.1〜2ms\n周期20ms',{size:11}),
+]};
+FIG.f551={title:'図5-5-1 代表的なセンサの構成例',w:640,h:240,items:[
+ O('obj',40,110,32,'物理量\n化学量','dark'),
+ G(80,20,190,180,'汎用センサ部'),B('det',90,90,70,40,'検出素子','soft'),B('pre',170,90,90,40,'信号前処理\n（OPアンプ）','accent'),T('t1',175,160,'増幅・感度・\nオフセット調整',{size:10.5}),
+ G(280,20,350,180,'インテリジェント化センサ部'),B('ad',290,90,70,40,'A/D変換'),B('mc',370,90,90,40,'信号処理\n（マイコン）','dark'),B('out',470,90,70,40,'出力回路'),B('rf',550,150,70,34,'無線通信','soft'),B('dsp',470,36,70,34,'表示回路','soft'),
+ A([[72,110],[88,110]],{}),A([[160,110],[168,110]],{}),A([[260,110],[288,110]],{}),A([[360,110],[368,110]],{}),A([[460,110],[468,110]],{}),A([[540,110],[620,110]],{label:'アナログ・シリアル出力',lx:580,ly:90,lsize:10}),
+ A([[505,130],[550,160]],{noend:1}),B('pw',290,165,100,28,'電源回路','soft'),
+]};
+FIG.f552={title:'図5-5-2 白金測温体のブリッジ回路と増幅',w:640,h:220,items:[
+ P('M110 40 L50 110 L110 180 L170 110 Z','solid'),T('rt',60,150,'Rt\n測温抵抗体',{size:10.5,anchor:'end'}),T('r1',150,150,'R1\n100Ω',{size:10.5,anchor:'start'}),T('r23',110,25,'R2・R3＝5kΩ　E＝5V',{size:10.5}),
+ A([[170,110],[260,110]],{label:'V＝Et−E1\n0〜40mV',lx:215,ly:78,lsize:11}),
+ B('op',262,80,140,60,'OPアンプ\n（差動増幅回路）','accent'),A([[402,110],[460,110]],{label:'125倍',lx:430,ly:96,lsize:11,lid:'gain'}),
+ B('ad',462,85,110,50,'A/D変換'),T('o',520,165,'0℃→0V　50℃→2.5V\n100℃→5V',{size:11}),
+]};
+FIG.f554={title:'図5-5-4 パルス幅変調（PWM）',w:640,h:220,items:[
+ P('M40 60 H70 V20 H100 V60 H170 V20 H200 V60 H270 V20 H300 V60 H340','solid'),T('d1',440,40,'デューティ比 25%',{anchor:'start',size:11.5}),
+ P('M40 130 H70 V90 H130 V130 H170 V90 H230 V130 H270 V90 H330 V130 H340','solid'),T('d2',440,110,'デューティ比 50%',{anchor:'start',size:11.5,id:'d2'}),
+ P('M40 200 H70 V160 H160 V200 H170 V160 H260 V200 H270 V160 H340','solid'),T('d3',440,180,'デューティ比 75%',{anchor:'start',size:11.5}),
+ P('M70 15 V210 M170 15 V210','thin'),T('p',120,12,'1周期',{size:10.5}),
+]};
+FIG.f555={title:'図5-5-5 シリアル通信インタフェース',w:640,h:230,items:[
+ G(10,10,305,210,'(a) 2線式'),
+ B('m1',30,150,100,44,'マスター\n（マイコン側）','dark'),B('s1',190,150,100,44,'スレーブ\n（センサ側）','soft'),
+ P('M30 60 H300 M30 90 H300 M80 60 V150 M100 90 V150 M240 60 V150 M220 90 V150 M30 210 H300'),
+ T('sda',300,52,'SDA：データ',{anchor:'end',size:11,id:'sda'}),T('scl',300,82,'SCL：クロック',{anchor:'end',size:11,id:'scl'}),
+ G(325,10,305,210,'(b) 3線式'),
+ B('m2',345,150,100,44,'マスター\n（マイコン側）','dark'),B('s2',505,150,100,44,'スレーブ\n（センサ側）','soft'),
+ P('M345 50 H615 M345 80 H615 M345 110 H615 M380 50 V150 M400 80 V150 M420 110 V150 M540 50 V150 M560 80 V150 M580 110 V150'),
+ T('sdo',615,44,'SDO：データ出力',{anchor:'end',size:10.5}),T('sdi',615,74,'SDI：データ入力',{anchor:'end',size:10.5}),T('sck',615,104,'SCK：クロック',{anchor:'end',size:10.5}),
+]};
+FIG.f561={title:'図5-6-1 画像センサの原理',w:640,h:180,items:[
+ B('obj',10,60,90,60,'対象物','soft'),O('lens',140,90,22,'レンズ'),
+ G(180,30,140,120,'カメラ'),Object.assign(B('mla',190,60,120,26,'マイクロレンズアレイ','soft'),{size:11}),B('img',190,92,120,40,'撮像素子\n（CCD・CMOS）','accent'),
+ B('sig',360,70,100,40,'信号処理'),B('out',500,60,120,60,'デジタル画像\n（画素の集まり）','dark'),
+ A([[100,90],[118,90]],{}),A([[162,90],[188,100]],{}),A([[320,95],[358,90]],{label:'読み出し',lx:340,ly:72,lsize:10.5}),A([[460,90],[498,90]],{}),
+]};
+FIG.f571={title:'図5-7-1 MEMSの製造方法による分類',w:640,h:200,items:[
+ Object.assign(G(10,10,305,180,'表面マイクロマシニング'),{gid:'surf'}),T('s1',162,70,'基板上に複数層の膜を形成し\n一部を選択的にエッチング',{size:11.5}),B('s2',40,120,245,40,'CMOS回路との集積化に適する','accent'),
+ Object.assign(G(325,10,305,180,'バルクマイクロマシニング'),{gid:'bulk'}),T('b1',478,70,'基板（シリコン）自体を\n3次元的に加工',{size:11.5}),B('b2',355,120,245,40,'自由度の大きな3次元構造','soft'),
+]};
+/* ===== 第6章 ===== */
+FIG.f611={title:'図6-1-1 ハードウェア選定の検討対象',w:640,h:250,items:[
+ G(10,10,300,230,'IoTゲートウェイ／デバイス'),B('gw',90,40,140,40,'ゲートウェイ','dark'),
+ B('n1',25,150,80,32,'ノード','soft'),B('n2',120,150,80,32,'ノード','soft'),B('n3',215,150,80,32,'ノード','soft'),
+ A([[130,80],[70,148]],{both:true,dash:1}),A([[160,80],[160,148]],{both:true,dash:1}),A([[190,80],[250,148]],{both:true,dash:1}),
+ T('nn',160,210,'ノード（中継機・子機）に\nセンサ・アクチュエータを接続',{size:10.5}),
+ Object.assign(O('srv',470,60,50,'IoTサーバ\n（各種サービス）','accent'),{size:11.5}),A([[232,60],[418,60]],{both:true,label:'WAN（3G・LTE・5G・LPWA）',lx:330,ly:44,lsize:10.5,lid:'wan'}),
+ G(330,130,300,110,'制御・操作・モニタリング機器'),T('m',480,190,'スマホ・タブレット・PC',{size:11.5}),A([[470,110],[470,128]],{both:true}),
+]};
+FIG.f622={title:'図6-2-2 IoTデバイス・ノードの基本構成',w:640,h:240,items:[
+ B('in',20,140,140,56,'① 入力部\nセンサ類','soft'),B('cpu',230,130,180,70,'③ 処理部（制御部）\nマイコンボード・\nコンピュータボード','dark'),B('out',480,140,140,56,'② 出力部\nアクチュエータ類','soft'),
+ B('com',230,60,180,52,'④ 通信部\nワイヤレス通信','accent'),B('net',250,6,140,40,'他の通信機器・\nサーバ','soft'),
+ A([[160,168],[228,168]],{label:'⑤ データ通信部',lx:195,ly:214,lsize:10.5,lid:'dc1'}),A([[410,168],[478,168]],{label:'⑤ データ通信部',lx:445,ly:214,lsize:10.5}),
+ A([[320,60],[320,48]],{both:true,dash:1,label:'⑥ ワイヤレス通信部',lx:470,ly:52,lsize:10.5,lid:'wl'}),
+ T('gp',100,110,'GPIO・シリアル通信\n（UART・I2C・SPI）',{size:10.5}),
+]};
+FIG.f642={title:'図6-4-2 MQTTのサービスイメージ',w:640,h:240,items:[
+ B('p1',20,30,150,40,'パブリッシャー1\nトピック1','soft'),B('p2',20,100,150,40,'パブリッシャー2\nトピック1','soft'),B('p3',20,170,150,40,'パブリッシャー3\nトピック2','soft'),
+ B('br',245,90,140,60,'MQTTサーバ\n（ブローカー）','dark'),
+ B('s1',460,30,165,40,'サブスクライバー1\nトピック1を購読','soft'),B('s2',460,100,165,40,'サブスクライバー2\nトピック1・2を購読','soft'),B('s3',460,170,165,40,'サブスクライバー3\nトピック2を購読','soft'),
+ A([[170,50],[243,105]],{}),A([[170,120],[243,120]],{}),A([[170,190],[243,135]],{}),A([[385,105],[458,50]],{}),A([[385,120],[458,120]],{}),A([[385,135],[458,190]],{}),
+ T('m1',540,80,'受信：メッセージ1・2',{size:10}),T('m2',540,150,'受信：メッセージ1・2・3',{size:10,id:'m2'}),T('m3',540,222,'受信：メッセージ3',{size:10}),
+]};
+/* ===== 第7章 ===== */
+FIG.f712={title:'図7-1-2 セーフティとセキュリティで守るもの',w:640,h:230,items:[
+ B('h',180,20,280,38,'人（命・身体・心）','dark'),B('m',180,68,280,38,'物（システム・機械）'),B('k',180,116,280,38,'金（金銭）'),B('i',180,164,280,38,'情報（データ・ソフトウェア・品質）','accent'),
+ A([[120,30],[120,190]],{label:'セーフティ',lx:80,ly:100,lid:'saf'}),A([[520,190],[520,30]],{label:'セキュリティ',lx:570,ly:100,lid:'sec'}),
+]};
+FIG.f713={title:'図7-1-3 情報セキュリティの分類',w:640,h:220,items:[
+ B('top',230,14,180,36,'情報セキュリティ','dark'),
+ B('ph',40,90,200,40,'物理セキュリティ','accent'),B('lo',400,90,200,40,'論理セキュリティ','accent'),
+ B('sy',330,165,140,40,'システム\nセキュリティ','soft'),B('hu',490,165,140,40,'人的\nセキュリティ','soft'),
+ T('pt',140,170,'防災・防犯・データ保存・\n電源供給・通信回線',{size:11}),
+ P('M320 50 V70 H140 V90 M320 70 H500 V90 M500 130 V150 H400 V165 M500 150 H560 V165'),
+]};
+FIG.f714={title:'図7-1-4 リスクへの対処',w:640,h:250,items:[
+ A([[80,230],[600,230]],{}),A([[80,230],[80,20]],{}),T('x',590,245,'被害の深刻さ →',{anchor:'end',size:11}),T('y',70,30,'発生の\nしやすさ',{anchor:'end',size:11}),
+ B('av',350,30,240,70,'① リスクの回避\n機能の削除・開発の取りやめ','dark'),
+ B('ke',100,150,220,70,'② リスクの保有\n許容範囲として受け入れる','soft'),
+ B('tr',350,150,240,70,'③ リスクの移転\n他社の製品・サービスへ','soft'),
+ B('re',230,95,200,50,'④ リスクの低減','accent'),
+ 
+]};
+FIG.f722={title:'図7-2-2 標的型メール攻撃の流れ',w:640,h:250,items:[
+ B('att',20,20,120,40,'攻撃者','dark'),B('cc',20,190,120,40,'C&Cサーバ','dark'),B('dl',250,20,140,40,'マルウェア\n配布サイト','soft'),
+ G(420,70,210,170,'標的の組織'),B('pc',440,100,170,40,'標的の端末','accent'),B('tgt',440,180,170,40,'目標の情報資産','soft'),
+ A([[140,40],[438,108]],{label:'❶ メールでマルウェアを侵入',lx:290,ly:84,lsize:10.5}),A([[390,40],[480,98]],{dash:1,label:'❸ 新たなマルウェアをDL',lx:520,ly:56,lsize:10.5}),
+ A([[140,210],[438,128]],{both:true,label:'❹ 遠隔操作（バックドア）',lx:280,ly:185,lsize:10.5,lid:'rc'}),A([[525,140],[525,178]],{label:'❺ 侵入範囲を拡大',lx:580,ly:160,lsize:10.5}),
+]};
+FIG.f732={title:'図7-3-2 公開鍵暗号化方式',w:640,h:200,items:[
+ B('a',20,80,90,40,'Aさん','soft'),B('pt',130,80,80,40,'平文'),B('enc',240,75,110,50,'暗号化','accent'),B('dec',400,75,110,50,'復号','accent'),B('b',530,80,90,40,'Bさん','soft'),
+ A([[210,100],[238,100]],{}),A([[350,100],[398,100]],{label:'暗号文',lx:374,ly:85,lsize:10.5}),A([[510,100],[528,100]],{}),
+ B('pk',240,150,110,36,'Bさんの公開鍵','soft'),B('sk',400,150,110,36,'Bさんの秘密鍵','dark'),A([[295,150],[295,127]],{}),A([[455,150],[455,127]],{}),
+ T('n',320,30,'暗号化と復号で異なる鍵を使う（代表：RSA）',{size:11.5}),
+]};
+FIG.f733={title:'図7-3-3 デジタル署名の流れ',w:640,h:250,items:[
+ G(10,10,300,230,'送信者'),B('p1',30,40,90,34,'平文','soft'),B('h1',150,40,140,34,'ハッシュ値'),B('sg',150,110,140,40,'デジタル署名','accent'),
+ A([[120,57],[148,57]],{label:'ハッシュ関数',lx:135,ly:90,lsize:10}),A([[220,74],[220,108]],{label:'送信者の秘密鍵で暗号化',lx:200,ly:185,lsize:10.5,lid:'k1'}),
+ G(330,10,300,230,'受信者'),B('p2',350,40,90,34,'平文','soft'),B('h2',470,40,140,34,'ハッシュ値'),B('sg2',350,130,120,40,'デジタル署名','accent'),B('h3',490,130,120,40,'ハッシュ値'),
+ A([[440,57],[468,57]],{}),A([[470,150],[488,150]],{label:'送信者の公開鍵で復号',lx:480,ly:190,lsize:10.5,lid:'k2'}),
+ T('cmp',540,104,'一致すれば改ざんなし',{size:10.5}),A([[290,130],[348,150]],{}),
+]};
+FIG.f741={title:'図7-4-1 IoTシステムのセキュリティ対策',w:640,h:250,items:[
+ B('sen',10,100,80,40,'センサー等','soft'),B('gw',120,95,110,50,'IoT-GW\n（耐タンパー性・\nセキュアブート）','soft'),
+ O('net',290,120,34,'インター\nネット','dark'),A([[90,120],[118,120]],{label:'無線LAN暗号化',lx:105,ly:160,lsize:10}),A([[230,120],[256,120]],{}),
+ B('fw',360,100,80,40,'ファイア\nウォール','accent'),A([[324,120],[358,120]],{}),
+ G(460,10,170,110,'DMZ（公開サーバ群）'),B('waf',475,40,140,30,'WAF','accent'),B('web',475,78,140,30,'Web・DNS・メール','soft'),
+ G(460,130,170,110,'イントラネット'),B('ids',475,160,140,30,'侵入検知システム','accent'),B('db',475,198,140,30,'DB・業務システム','soft'),
+ A([[440,110],[473,55]],{}),A([[440,130],[473,175]],{}),
+ P('M175 70 Q 300 20 400 95','dashed'),T('vpn',290,40,'VPN通信',{size:11,id:'vpn'}),
+]};
+/* ===== 第8章 ===== */
+FIG.f811={title:'図8-1-2 ウォーターフォール型開発の工程',w:640,h:230,items:[
+ B('w1',20,20,120,32,'① 要件定義','dark'),B('w2',80,62,120,32,'② 基本設計'),B('w3',140,104,120,32,'③ 詳細設計'),B('w4',260,150,120,32,'④ プログラミング','accent'),
+ B('w5',380,104,120,32,'⑤ 単体テスト'),B('w6',440,62,120,32,'⑥ 結合テスト'),B('w7',500,20,120,32,'⑦ システムテスト','dark'),
+ A([[80,52],[110,60]],{}),A([[140,94],[170,102]],{}),A([[200,136],[268,148]],{}),A([[372,148],[420,136]],{}),A([[460,102],[480,94]],{}),A([[520,60],[540,52]],{}),
+ T('n',320,210,'前の工程に戻らない前提で順番に進める',{size:11.5,cls:'ft'}),
+]};
+FIG.f814={title:'図8-1-4 IoTシステムの構築プロセス',w:640,h:210,items:[
+ B('poc',10,80,110,50,'プロトタイピング\n仮説検証（PoC）','accent'),O('j',150,105,18,'判定'),B('eco',190,80,90,50,'エコシステム','soft'),B('plan',300,80,70,50,'計画'),
+ B('ag',390,80,100,50,'アジャイル\n開発','dark'),B('ev',510,80,50,50,'評価'),B('dep',575,80,55,50,'展開\n運用','soft'),
+ A([[120,105],[130,105]],{}),A([[168,105],[188,105]],{}),A([[280,105],[298,105]],{}),A([[370,105],[388,105]],{}),A([[490,105],[508,105]],{}),A([[560,105],[573,105]],{label:'OK',lx:567,ly:70,lsize:10}),
+ A([[535,130],[535,170],[440,170],[440,132]],{label:'NG：やり直し',lx:490,ly:188,lsize:10.5}),
+]};
+FIG.f821={title:'図8-2-1 継続的・効率的なシステム運用',w:640,h:230,items:[
+ G(10,10,380,210,'継続的インテグレーション・継続的デリバリー（CI/CD）'),Object.assign(G(40,50,320,160,'開発・運用の連携（DevOps）'),{gid:'devops'}),B('ag',80,100,240,60,'アジャイル開発','dark'),
+ T('r1',510,50,'環境の変化への迅速な対応',{size:11.5}),T('r2',510,110,'高品質の確保／生産性向上',{size:11.5}),T('r3',510,170,'スピーディなデプロイによる\n顧客満足度の向上',{size:11.5}),
+ A([[392,110],[420,110]],{}),
+]};
+FIG.f842={title:'表8-4-2 CCライセンスの選び方',w:640,h:230,items:[
+ B('h0',20,14,180,36,'','ghost'),B('h1',210,14,200,36,'改変を許可','dark'),B('h2',420,14,200,36,'改変を許可しない','dark'),
+ B('r1',20,60,180,72,'商用利用を許可','dark'),B('r2',20,142,180,72,'商用利用を許可しない','dark'),
+ B('a',210,60,200,72,'CC BY\n（継承ならCC BY-SA）','accent'),B('b',420,60,200,72,'CC BY-ND'),
+ B('c',210,142,200,72,'CC BY-NC\n（継承ならCC BY-NC-SA）'),B('d',420,142,200,72,'CC BY-NC-ND','soft'),
+]};
+
+const BOOK=[
+{ch:4,title:'IoT通信方式',sections:[{id:'4-1',title:'IoTエリアネットワーク無線'},{id:'4-2',title:'広域通信網（WAN）'},{id:'4-3',title:'プロトコル'},{id:'4-4',title:'IoTの通信トラフィックの特性'}]},
+{ch:5,title:'IoTデバイス',sections:[{id:'5-1',title:'IoTデバイス'},{id:'5-2',title:'センサの基礎'},{id:'5-3',title:'各種センサ'},{id:'5-4',title:'アクチュエータ'},{id:'5-5',title:'センサの信号処理'},{id:'5-6',title:'画像センサ'},{id:'5-7',title:'MEMS'}]},
+{ch:6,title:'IoTシステムのプロトタイピング開発',sections:[{id:'6-1',title:'プロトタイピング開発検討概要'},{id:'6-2',title:'プロトタイピング・ハードウェア環境'},{id:'6-3',title:'プロトタイピング・プログラミング事例'},{id:'6-4',title:'プロトタイピング・ソフトウェア環境'},{id:'6-5',title:'プロトタイピング開発における課題・対策'}]},
+{ch:7,title:'IoT情報セキュリティ',sections:[{id:'7-1',title:'IoTにおける情報セキュリティ'},{id:'7-2',title:'脅威と脆弱性'},{id:'7-3',title:'セキュリティ対策技術'},{id:'7-4',title:'IoTのセキュリティ対策'},{id:'7-5',title:'標準化動向と法制度'}]},
+{ch:8,title:'IoTシステムの開発・運用・保守上の留意点',sections:[{id:'8-1',title:'ソフトウェア開発手法'},{id:'8-2',title:'システム開発・運用の自動化手法'},{id:'8-3',title:'BCP'},{id:'8-4',title:'CCライセンス'}]}
+];
+const QS=[];
+function Q(sec,q,c,e){QS.push({sec,q,c,e});}
+/* 4-1 */
+Q('4-1','移動にともない、マルチパスによって電波の強さが大きく変動する移動通信に特有の現象を（ア）という。',['フェージング','ダイバーシティ','ハンドオーバー','ホッピング','輻輳'],'約1/4波長ごとに強弱が繰り返される。対策は複数アンテナを使うダイバーシティ。');
+Q('4-1','産業・科学・医療用として比較的容易に利用できる周波数帯を（ア）バンドといい、13.56MHz帯・2.45GHz帯・5.8GHz帯が代表である。',['ISM','UHF','SUN','PAN','HAN'],'ISM＝Industry Science Medical。無線LANやBluetoothの多くは2.4GHz帯を使う。');
+Q('4-1','Bluetooth 4.0で追加され、ボタン電池1個で数年間動作できる低消費電力の規格を（ア）という。',['BLE','EDR','Wi-Fi HaLow','ZigBee','NFC'],'BLE（Bluetooth Low Energy）はiBeaconなどのビーコンにも使われる。');
+Q('4-1','スマートメータから家庭内のHEMSへの経路を（ア）ルートといい、Wi-SUNが標準の通信方式になっている。',['B','A','C','D','H'],'電力会社へはAルート、HEMSへはBルート、電力会社から他事業者へはCルート。');
+Q('4-1','無線LANで、互いの電波が届かない端末同士がCSMA/CAで送信を控えられず、アクセスポイントで衝突する問題を（ア）問題という。',['隠れ端末','晒し端末','遠近','輻輳','フレネル'],'RTS/CTSで回避する。隣接APの端末の信号を検出して送信できないのは晒し端末問題。');
+Q('4-1','1GHz以下の周波数を使い、最大1km程度の長距離通信ができるIoT向け無線LAN規格を IEEE802.11（ア）という。',['ah','ac','ax','ad','b'],'802.11ahはWi-Fi HaLowと呼ばれ、LPWAに分類されることもある。');
+Q('4-1','リーダ側の電波をエネルギー源として動作し、非常に安価でほぼ恒久的に使えるRFIDタグを（ア）タグという。',['パッシブ','アクティブ','セミアクティブ','ビーコン','スマート'],'アクティブタグは内蔵電池、セミアクティブタグは起動がパッシブで送信に電池を使う。');
+Q('4-1','ドイツSiemens社がビルオートメーション向けに開発し、エナジーハーベスティングの微小電力で動作する無線通信規格を（ア）という。',['EnOcean','Z-Wave','Dust Networks','ZigBee','Wi-SUN'],'ACKを待たずにランダムな間隔で3回送信してすぐスリープする。Z-Waveはホームオートメーション、Dust Networksは工業応用。');
+Q('4-2','LTE-Advancedでは、複数の周波数の電波を同時に束ねて高速化・安定化する（ア）によって、一部で下り最大1.7Gbpsを実現している。',['キャリアアグリゲーション','ネットワーク・スライシング','ビームフォーミング','MEC','ダイバーシティ'],'LTEは2010年12月にITUが4Gと呼ぶことを認めた。');
+Q('4-2','1国につき1事業者がネットワークを運営し、最大12バイトのデータを周波数を変えながら3回送信するLPWAを（ア）という。',['Sigfox','LoRaWAN','ELTRES','ZETA','NB-IoT'],'Sigfoxは2009年にフランスで生まれた。LoRaWANは自営で構築できるオープン規格。');
+Q('4-2','5Gの要求条件のうち、伝送遅延1ミリ秒・信頼性99.999%以上を目標とする「超高信頼・低遅延通信」を（ア）という。',['URLLC','eMBB','mMTC','NSA','MEC'],'eMBBは超高速大容量、mMTCは超大量接続（1km²あたり100万台）。');
+Q('4-2','5Gで、ネットワークを仮想的に分離し、超高速・超大量接続・超低遅延などの要求条件ごとに通信を分ける技術を（ア）という。',['ネットワーク・スライシング','キャリアアグリゲーション','マルチホップ','ダイバーシティ','フェージング'],'4Gまでは単一のネットワークを共用するベストエフォートだった。');
+Q('4-2','企業や自治体が自分の建物や敷地内で構築する、免許制の自営5Gを（ア）という。',['ローカル5G','パブリック5G','自営等BWA','Sub6','NSA'],'4.6〜4.9GHzと28.2〜29.1GHzを使う。NSA構成では4Gの自営等BWAが必要。');
+/* 4-3 */
+Q('4-3','IETFでM2M向けに標準化された、UDPベースでHTTPヘッダを4バイトに圧縮した軽量なWeb転送プロトコルを（ア）という。',['CoAP','MQTT','WebSocket','LwM2M','REST'],'CoAPはTCPの3-wayハンドシェイクや再送制御を省略して軽量化している。');
+Q('4-3','MQTTでは、パブリッシャーとサブスクライバーの間を（ア）が仲介し、トピックが一致するサブスクライバーにメッセージを届ける。',['ブローカー','ルータ','コーディネータ','ゲートウェイ','プロキシ'],'MQTTは1999年にIBM社とEurotech社のメンバーが考案し、OASISで標準化された。');
+Q('4-3','MQTTの送達保証レベルのうち、「確実に1回（exactly once）」届けるのは QoS（ア）である。',['2','0','1','3','4'],'QoS0は最高1回（届かないこともある）、QoS1は少なくとも1回、QoS2は確実に1回。');
+Q('4-3','MQTTで、接続時に登録しておき、生存確認ができなくなったときに送信される「遺言」メッセージの機能を（ア）という。',['Will','Retain','Topic','QoS','Keep alive'],'Retainはブローカーに最新メッセージを保持させる機能。');
+/* 4-4 */
+Q('4-4','信号を発してから応答が返ってくるまでの時間を（ア）といい、LTEでも最低50〜200ミリ秒程度かかる。',['RTT','TTL','MTU','QoS','RSSI'],'RTT＝ラウンドトリップタイム。パケットの往復回数を減らすとレイテンシーが小さくなる。');
+/* 5-1 */
+Q('5-1','監視や制御の対象となる機器自体にネットワーク接続機能を実装したIoTデバイスを（ア）型という。',['組込み','独立','分散','外付け','集中'],'スマホ、Webカメラ、ATM、スマートメータなど。センサ等を選んで接続するのは独立型。');
+Q('5-1','一定電圧の入力にオンとオフのパルス列を作り、オンの時間幅を変えて電力を制御する方式を（ア）という。',['PWM','A/D変換','UART','GPIO','PLC'],'PWM（Pulse Width Modulation：パルス幅変調）はアクチュエータの制御やLEDの調光に使われる。');
+/* 5-2 */
+Q('5-2','物質の両端に温度差を与えると電位差が生じる効果を（ア）といい、熱電対に利用される。',['ゼーベック効果','ペルチエ効果','焦電効果','ホール効果','圧電効果'],'熱電対を複数直列につないだものがサーモパイル。');
+Q('5-2','温度変化により誘電体結晶の電気分極に電荷が生じる効果を（ア）といい、人感センサなどの赤外線センサに利用される。',['焦電効果','ゼーベック効果','光起電力効果','磁気抵抗効果','ピエゾ抵抗効果'],'焦電型赤外線センサは人の動きによる赤外線の変化を検知する。');
+/* 5-3 */
+Q('5-3','金属酸化物を焼結したもので、温度の上昇とともに抵抗が大きく減少する温度センサを（ア）という。',['サーミスタ','白金測温体','熱電対','IC温度センサ','CdSセル'],'感度が良く体温計や家電に使われる。白金測温体は抵抗が温度にほぼ比例して増加する。');
+Q('5-3','ひずみゲージの微小な抵抗変化を検出するには、4つの抵抗をブリッジ状に配置した（ア）回路を使う。',['ホイートストンブリッジ','差動増幅','逐次比較','ローパスフィルタ','PWM'],'ひずみゲージは引き伸ばされると抵抗が増加し、圧縮されると減少する。');
+Q('5-3','振動ジャイロセンサは、回転する振動物体に振動方向と垂直な方向に働く（ア）を検出して角速度を求める。',['コリオリ力','遠心力','ローレンツ力','クーロン力','慣性力'],'角速度を積分して角度を求めるため、誤差も積分される（ドリフト）。');
+Q('5-3','電流が流れている半導体に磁界をかけると、電流と直角方向に電圧が生じる。この現象を（ア）という。',['ホール効果','磁気抵抗効果','ゼーベック効果','圧電効果','光導電効果'],'ホール素子はブラシレスDCモータの回転制御や電流の非接触測定に使われる。');
+/* 5-4 */
+Q('5-4','軸が時計の秒針のように一定の角度ずつ回転し、パルス信号で高精度な位置決めが簡単にできるモータを（ア）という。',['ステッピングモータ','DCモータ','ブラシレスDCモータ','インダクションモータ','超音波モータ'],'DCモータは最も多く使われ、ブラシレスDCモータはホール素子で回転子の位置を検出する。');
+/* 5-5 */
+Q('5-5','フィリップス社が提案した、SCL（クロック）とSDA（データ）の2本の信号線で通信する同期シリアル通信を（ア）という。',['I2C','SPI','UART','RS232C','USB'],'SPIはモトローラ社が提案した3線式（SCK・SDI・SDO）。');
+Q('5-5','振動・温度差・室内光・電波など、周りの環境の微弱なエネルギーで発電する技術を（ア）という。',['エナジーハーベスティング','ワイヤレス給電','スリープ制御','キャリブレーション','パワーエレクトロニクス'],'得られるのは数十μW〜数mW程度なので、主にセンサモジュールの駆動に使う。');
+/* 5-6 */
+Q('5-6','レンズのF値は、焦点距離を（ア）で割った値である。',['レンズ口径','撮像素子サイズ','画素数','画角','シャッター速度'],'焦点距離50mm・口径25mmならF値は2。');
+/* 5-7 */
+Q('5-7','マイクロマシニングという半導体製造技術で作られ、機械構造体を持つ微小電子機械システムを（ア）という。',['MEMS','LSI','FPGA','SoC','CMOS'],'スマホの圧力・加速度センサの多くはMEMS。IoT向けは表面マイクロマシニングが主流。');
+/* 6-1 */
+Q('6-1','新しい技術やアイデアの実現可能性を、本開発に入る前に実証・検証することを（ア）という。',['PoC','CI/CD','BCP','DevOps','PMBOK'],'PoC＝Proof of Concept（概念実証）。');
+Q('6-1','3Dプリンタなどを使って、筐体や歯車などを短時間で試作する手法を（ア）という。',['ラピッドプロトタイピング','ウォーターフォール','クラウドファンディング','ハッカソン','スクラム'],'メイカームーブメントの中で広がった。');
+Q('6-1','中国上海のEspressif Systems社が開発した、Wi-FiとBluetooth（BLE）を内蔵する低コスト・低消費電力のマイクロコントローラを（ア）という。',['ESP32','Arduino','Raspberry Pi','mbed','Leafony'],'M5スタックなどに使われ、Arduino IDEでも開発できる。');
+Q('6-2','2005年にイタリアのマッシモ・バンジらが開発した、オープンソースハードウェアのデファクトスタンダードとされるマイコンボードを（ア）という。',['Arduino','Raspberry Pi','mbed','ESP32','XBee'],'Raspberry Piは2012年から英国のRaspberry Pi財団が販売したOSを持つコンピュータボード。');
+Q('6-2','電波強度を確かめるときは、受信信号強度を表す（ア）値を見ながらアンテナの向きを調整する。',['RSSI','RTT','SSID','MTU','IMEI'],'電波は水分で減衰するので、樹木が茂る季節には届かないこともある。');
+/* 6-3 */
+Q('6-3','Arduinoのプログラムで、電源投入後に一度だけ呼ばれる初期化関数は（ア）である。',['setup()','loop()','main()','begin()','init()'],'loop()は何度も繰り返し呼ばれる。');
+Q('6-3','通信機器の制御や設定を行うための簡易な命令で、もともとアナログモデムの制御に使われてきたものを（ア）コマンドという。',['AT','API','SQL','HTTP','MQTT'],'簡易化したファームウェアの登場で、入門者でもワイヤレス通信を扱えるようになった。');
+/* 6-5 */
+Q('6-5','センサを長期間使うと値がずれるので、電源投入時や定期的に（ア）（初期調整）を行う。特にジャイロセンサや二酸化炭素センサで重要である。',['キャリブレーション','フェージング','ファジング','スケーリング','リセット'],'専用機器かソフトウェアで行う。');
+/* 7-1 */
+Q('7-1','情報セキュリティの3大要件のうち、必要なときに中断することなくアクセスできることを（ア）という。',['可用性','機密性','完全性','真正性','信頼性'],'機密性＝許可された者だけがアクセス、完全性＝改ざんされていない。');
+Q('7-1','電力・プラント・工場などの制御システムでは、可用性を最優先し、重視する順番を（ア）と表す。',['AIC','CIA','ICA','CAI','IAC'],'情報システムは機密性重視の「CIA」。');
+Q('7-1','知識や経験が不足した人が誤った操作をしても事故につながらないようにする考え方を（ア）という。',['フールプルーフ','フォールトトレランス','フェールセーフ','ゼロトラスト','多層防御'],'フォールトトレランスは一部に障害が出ても全体を止めずに稼働を続ける考え方。');
+Q('7-1','ネットワークの通信は信頼できないという前提で、すべてのアクセスを検証しログを残す考え方を（ア）という。',['ゼロトラスト','多層防御','ホワイトリスト','セキュリティ・バイ・デザイン','フールプルーフ'],'Forrester Research社が2010年に提唱した。');
+/* 7-2 */
+Q('7-2','問題を引き起こすおそれのある文字列を片っ端から送り込み、出荷前に脆弱性を発見するテスト手法を（ア）という。',['ファジング','ポートスキャン','ブルートフォース','ペネトレーション','キャリブレーション'],'バッファオーバーフローなどの脆弱性を力ずくで見つける。');
+Q('7-2','マルウェアのうち、他のファイルに感染せず単体で増殖するものを（ア）という。',['ワーム','ウイルス','トロイの木馬','スパイウェア','ボット'],'ウイルスは他のファイルに感染して増殖する。ボットは感染機器を遠隔操作する。');
+Q('7-2','2010年にイランの核燃料施設を稼働不能にしたマルウェアを（ア）といい、USBメモリ経由でシーメンス社製SCADAを攻撃した。',['Stuxnet','SHODAN','NICTER','Mirai','WannaCry'],'制御システムの汎用OS化やパッチ未適用が背景にある。');
+/* 7-3 */
+Q('7-3','公開鍵暗号化方式の代表的な方式は（ア）である。',['RSA','AES','DES','RC4','TKIP'],'AESやDESは共通鍵暗号。');
+Q('7-3','修正不能な脆弱性が見つかり事実上使用禁止になったSSLの後継のセキュリティプロトコルを（ア）という。',['TLS','IPsec','WEP','SSH','HTTPS'],'SSL/TLSと併記されることが多い。');
+Q('7-4','クロスサイトスクリプティングやSQLインジェクションなど、Webアプリケーションの脆弱性を狙う攻撃を防ぐ仕組みを（ア）という。',['WAF','IDS','IPS','VPN','HSM'],'ファイアウォールやIDS/IPSではこうした攻撃に対処できない。');
+Q('7-4','企画・設計の段階から事前にセキュリティ対策を組み込む考え方を（ア）という。',['セキュリティ・バイ・デザイン','プライバシー・バイ・デザイン','DevSecOps','ゼロトラスト','フールプルーフ'],'後付けの対策は本質的な対処にならず費用も増える。');
+/* 7-5 */
+Q('7-5','情報セキュリティマネジメントシステム（ISMS）の国際規格は ISO/IEC（ア）である。',['27001','15408','61508','62443','27017'],'英国規格BS 7799がもと。27017はクラウドサービス向け。');
+Q('7-5','サイバーセキュリティ基本法に基づき、2015年1月に内閣官房に設置された組織を（ア）という。',['NISC','CSIRT','IPA','JIPDEC','NICT'],'NISC＝内閣サイバーセキュリティセンター。');
+/* 8-1 */
+Q('8-1','最初に開発計画をしっかり立て、各工程を順番に完了し前の工程に戻らないことを前提とする開発手法を（ア）型という。',['ウォーターフォール','アジャイル','スパイラル','プロトタイプ','ハイブリッド'],'仕様変更の可能性が少ない大規模システムに向く。');
+Q('8-1','アジャイル開発の流派のうち、トヨタのカンバン方式をソフトウェア開発に取り入れたものを（ア）という。',['リーン','スクラム','XP','PMBOK','DevOps'],'スクラムはチーム一丸、XPはExtreme Programming。');
+Q('8-1','米国PMIが1986年に初版を出した、プロジェクトマネジメントの世界標準を（ア）という。',['PMBOK','ISMS','MISRA C','ITIL','CMMI'],'2021年の第7版で目標が「価値の提供」に変わった。');
+/* 8-2 */
+Q('8-2','開発チームと運用チームが連携してシステムを開発・運用する考え方を（ア）という。',['DevOps','MLOps','DevSecOps','CI/CD','BCP'],'DevelopmentとOperationの合成語。');
+Q('8-2','機械学習モデルの本稼働後の精度劣化に備えて、精度のモニタリングや再学習を開発段階から組み込む手法を（ア）という。',['MLOps','DevSecOps','DevOps','CI','PoC'],'DevSecOpsはセキュリティ対策を開発〜運用に組み込む。');
+/* 8-3 */
+Q('8-3','災害や事故などで通常業務ができなくなったときに、業務を短期間で復旧して事業を続けるための事業継続計画を（ア）という。',['BCP','PoC','CSIRT','ISMS','SLA'],'BCPは防災計画ではなく、事業を継続するための計画。');
+/* 8-4 */
+Q('8-4','CCライセンスで「営利目的での利用をしない」という条件を表す記号は（ア）である。',['NC','ND','SA','BY','CC0'],'BY＝表示、NC＝非営利、ND＝改変禁止、SA＝継承。');
+Q('8-4','CCライセンスを2002年に中心となって発表した米国の法学者は（ア）である。',['ローレンス・レッシグ','クリス・アンダーソン','マッシモ・バンジ','エリック・ストルターマン','ジェフリー・ヒントン'],'クリス・アンダーソンは『Makers』の著者、マッシモ・バンジはArduinoの開発者。');
+
+/* ===== データ整形 ===== */
+const SEC_TITLE={};BOOK.forEach(ch=>ch.sections.forEach(s=>SEC_TITLE[s.id]=s.title));
+(function numberQs(){const cnt={};QS.forEach((q,i)=>{cnt[q.sec]=(cnt[q.sec]||0)+1;q.no=q.sec+'-'+String(cnt[q.sec]).padStart(2,'0');q.idx=i;
+ if(q.fig&&Object.keys(q.fig[1]).length&&!q.q.includes('（ア）'))q.q+='（図の（ア）にあたるものを選ぶ）';});})();
+const QBY={};QS.forEach(q=>QBY[q.no]=q);
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function shuffle(a,r){r=r||Math.random;a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function hash(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+const LETTERS=['1','2','3','4','5'];
+
+/* ===== 記録の保存（db優先、なければブラウザ） ===== */
+const store={stats:{},history:[]};let dbRef=null;let saving=Promise.resolve();let dirty=false;
+function lsGet(){try{return JSON.parse(localStorage.getItem('iot48-fill-v1')||'null');}catch(e){return null;}}
+function lsSet(){try{localStorage.setItem('iot48-fill-v1',JSON.stringify(store));}catch(e){}}
+function setSync(t){const el=document.getElementById('sync');if(el)el.textContent=t;}
+function merge(src){if(!src)return;store.stats=src.stats||{};store.history=src.history||[];}
+function initStore(){merge(lsGet());setSync('このブラウザに保存');}
+function persist(){lsSet();setSync('このブラウザに保存済み');if(!dbRef)return;dirty=true;
+ saving=saving.then(async()=>{if(!dirty)return;dirty=false;try{await dbRef.set(JSON.parse(JSON.stringify(store)));setSync('アカウントに保存済み');}catch(e){setSync('保存に失敗（この端末には保存済み）');}});}
+function rec(no,ok){const s=store.stats[no]||{c:0,n:0};s.n++;if(ok)s.c++;store.stats[no]=s;}
+
+/* ===== 画面切替 ===== */
+let view='quiz';
+function go(v){view=v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));rerender();window.scrollTo(0,0);}
+function rerender(){const m=document.getElementById('main');
+ if(view==='book')m.innerHTML=renderBook();else if(view==='quiz')renderQuiz(m);else renderList(m);}
+
+/* ===== 教科書 ===== */
+function renderBook(){
+ let opts='<option value="">目次から節を選ぶ</option>';let body='<div>';
+ BOOK.forEach(ch=>{opts+=`<optgroup label="第${ch.ch}章 ${ch.title}">`;
+  body+=`<div class="chapter-head"><div class="eyebrow">Chapter ${ch.ch}</div><h2>第${ch.ch}章 ${ch.title}</h2></div>`;
+  ch.sections.forEach(s=>{opts+=`<option value="s${s.id}">${s.id} ${s.title}</option>`;
+   const html=s.html.replace(/\{\{fig:(\w+)\}\}/g,(m,id)=>figBlock(id,{}));
+   const n=QS.filter(q=>q.sec===s.id).length;
+   body+=`<section class="sec" id="s${s.id}"><header><span class="num">${s.id}</span><h3>${s.title}</h3><span class="pg">${s.pages}・問題${n}問</span></header>${html}</section>`;});opts+='</optgroup>';});
+ body+='</div>';
+ return `<div class="book"><div class="mtoc"><select id="tocsel" aria-label="目次">${opts}</select></div>${body}</div>`;
+}
+document.addEventListener('change',e=>{if(e.target.id!=='tocsel'||!e.target.value)return;const t=document.getElementById(e.target.value);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});e.target.value='';});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+
+/* ===== 図の拡大 ===== */
+document.addEventListener('click',e=>{const f=e.target.closest('.fig');if(!f||e.target.closest('.zoomer'))return;
+ const svg=f.querySelector('svg');if(!svg)return;const cap=f.querySelector('figcaption');
+ const z=document.createElement('div');z.className='zoomer';z.setAttribute('role','dialog');
+ z.innerHTML=`<div class="zbar"><span>${cap?cap.textContent:''}（指で動かせます）</span><button class="btn" id="zclose" style="padding:8px 16px;font-size:14px">閉じる</button></div><div class="zbody">${svg.outerHTML}</div>`;
+ document.body.appendChild(z);document.body.style.overflow='hidden';
+ z.querySelector('#zclose').onclick=()=>{z.remove();document.body.style.overflow='';};});
+const _figBlock=figBlock;figBlock=function(id,b,c){return _figBlock(id,b,c).replace('<figure class="fig">','<figure class="fig"><span class="zoom">タップで拡大</span>');};
+/* ===== 問題演習 ===== */
+let S=null; // {items:[{no,order,pick}],i,phase:'q'|'a'|'done',tab}
+const SET_SIZE=20;
+/* 出題回数が少ない問題ほど選ばれやすい重み付きランダム抽出
+   重み＝((平均出題回数+1)/(その問題の出題回数+1))^3 を 0.05〜20 に制限。
+   全問の出題回数がそろっていれば重みはすべて1で、ふつうのランダムと同じ。 */
+function weightOf(no,avg){const n=(store.stats[no]||{n:0}).n;return Math.min(20,Math.max(0.05,Math.pow((avg+1)/(n+1),3)));}
+function weightedPick(k){let tot=0;QS.forEach(q=>tot+=(store.stats[q.no]||{n:0}).n);const avg=tot/QS.length;
+ return QS.map(q=>({q,key:Math.pow(Math.random(),1/weightOf(q.no,avg))})).sort((a,b)=>b.key-a.key).slice(0,k).map(x=>x.q);}
+function newSet(){const picks=shuffle(weightedPick(SET_SIZE));
+ S={items:picks.map(q=>({no:q.no,order:shuffle([0,1,2,3,4]),pick:null})),i:0,phase:'q',tab:'ng',saved:false};saveSession();}
+function saveSession(){try{sessionStorage.setItem('iot48fill-cur',JSON.stringify(S));}catch(e){}}
+function loadSession(){try{const s=JSON.parse(sessionStorage.getItem('iot48fill-cur')||'null');if(s&&s.items&&s.items.every(it=>QBY[it.no]))S=s;}catch(e){}}
+function qtxt(q){return esc(q.q).replace('（ア）','<span class="blank">ア</span>');}
+function qFigure(q){return q.fig?figBlock(q.fig[0],q.fig[1],FIG[q.fig[0]].title):'';}
+function totals(){let n=0,c=0,seen=0;for(const k in store.stats){if(!QBY[k])continue;n+=store.stats[k].n;c+=store.stats[k].c;seen++;}return{n,c,seen};}
+function renderQuiz(m){
+ if(!S||S.phase==='idle'){const t=totals();
+  const hist=store.history.slice(-6).reverse().map(h=>`<li><span>${h.d}</span><span class="s">${h.s} / ${h.t}</span></li>`).join('')||'<li><span>まだ記録がありません</span></li>';
+  m.innerHTML=`<div class="hero-row"><div class="panel"><div class="eyebrow">Practice</div><div class="big">語句穴埋め 20問演習</div>
+  <p class="lede">文中の（ア）に入る語句を5つの中から選ぶ問題です。全60問の中から20問を毎回ランダムに出題します。これまでの出題回数が他より少ない問題ほど選ばれやすくなるので、出ない問題が偏りにくくなっています。本番と同じく1問ずつ5択で答え、答えるとすぐに正誤と解説が出ます。1セット終わると、正解した問題と間違えた問題を見直せます。</p>
+  <div class="chips"><span class="chip">全60問</span><span class="chip">1セット20問</span><span class="chip">第4〜8章</span></div>
+  <div class="btn-row"><button class="btn" id="start">問題演習を開始</button>${S&&S.phase!=='idle'?'':''}</div></div>
+  <div class="panel"><div class="eyebrow">My record</div><div class="stats-grid">
+  <div class="stat"><div class="v">${t.seen}</div><div class="l">解いた問題（/60）</div></div>
+  <div class="stat"><div class="v">${t.n}</div><div class="l">延べ解答数</div></div>
+  <div class="stat"><div class="v">${t.n?Math.round(t.c/t.n*100):0}%</div><div class="l">通算正答率</div></div></div>
+  <h4 style="margin:16px 0 0;font-size:14px">最近のセット</h4><ul class="hist">${hist}</ul></div></div>`;
+  m.querySelector('#start').onclick=()=>{newSet();rerender();};return;}
+ if(S.phase==='done'){renderResult(m);return;}
+ const it=S.items[S.i];const q=QBY[it.no];
+ const answered=it.pick!==null;
+ let ch='';it.order.forEach((ci,k)=>{let cls='';if(answered){if(ci===0)cls='correct';else if(ci===it.pick)cls='wrong';}
+  ch+=`<li><button class="choice ${cls}" data-ci="${ci}" ${answered?'disabled':''}><span class="mk">${LETTERS[k]}</span><span>${esc(q.c[ci])}</span></button></li>`;});
+ const fb=answered?`<div class="fb ${it.pick===0?'ok':'ng'}"><strong>${it.pick===0?'正解':'不正解'}</strong>${esc(q.e)}</div>`:'';
+ m.innerHTML=`<div class="panel"><div class="qhead"><span class="qno">${q.no}</span><span class="qsec">${q.sec} ${SEC_TITLE[q.sec]}</span><div class="prog"><i style="width:${(S.i+(answered?1:0))/S.items.length*100}%"></i></div><span class="count">${S.i+1} / ${S.items.length}</span></div>
+ <div class="qtext">${qtxt(q)}</div>${qFigure(q)}<ul class="choices">${ch}</ul>${fb}
+ ${answered?`<div class="actbar"><button class="btn" id="next">${S.i+1<S.items.length?'次の問題へ':'結果を見る'}</button></div>`:''}<button class="quitlink" id="quit">中断してトップへ</button></div>`;
+ if(answered&&S._just){S._just=false;const fbEl=m.querySelector('.fb');if(fbEl)setTimeout(()=>fbEl.scrollIntoView({behavior:'smooth',block:'center'}),30);}
+ m.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{if(it.pick!==null)return;it.pick=+b.dataset.ci;S._just=true;rec(q.no,it.pick===0);persist();saveSession();rerender();});
+ const nx=m.querySelector('#next');if(nx)nx.onclick=()=>{if(S.i+1<S.items.length){S.i++;}else{finish();}saveSession();rerender();window.scrollTo(0,0);};
+ m.querySelector('#quit').onclick=()=>{S={phase:'idle'};saveSession();rerender();};
+}
+function finish(){S.phase='done';const ok=S.items.filter(x=>x.pick===0).length;
+ if(!S.saved){const d=new Date();const p=n=>String(n).padStart(2,'0');
+  store.history.push({d:`${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`,s:ok,t:S.items.length});
+  store.history=store.history.slice(-50);S.saved=true;persist();}
+ S.tab=ok===S.items.length?'ok':'ng';}
+function renderResult(m){
+ const ok=S.items.filter(x=>x.pick===0),ng=S.items.filter(x=>x.pick!==0);
+ const list=(S.tab==='ok'?ok:ng);
+ const cards=list.map(it=>{const q=QBY[it.no];const good=it.pick===0;
+  return `<div class="rv ${good?'ok':'ng'}"><div class="qhead"><span class="qno">${q.no}</span><span class="qsec">${q.sec} ${SEC_TITLE[q.sec]}</span></div>
+  <div class="qtext" style="font-size:15.5px">${qtxt(q)}</div>${qFigure(q)}
+  <div class="ans">${good?'':`<span class="you">あなたの解答：${esc(it.pick===null?'未解答':q.c[it.pick])}</span>`}<span class="cor">正解：${esc(q.c[0])}</span></div>
+  <div class="ex">${esc(q.e)}</div></div>`;}).join('')||`<p class="empty">${S.tab==='ok'?'正解した問題はありません':'間違えた問題はありません。全問正解です'}</p>`;
+ m.innerHTML=`<div class="panel"><div class="eyebrow">Result</div><div class="score-big">${ok.length}<small> / ${S.items.length}問 正解（${Math.round(ok.length/S.items.length*100)}%）</small></div>
+ <div class="btn-row"><button class="btn" id="again">新しい20問で演習</button>${ng.length?`<button class="btn ghost" id="retry">間違えた${ng.length}問だけ解き直す</button>`:''}<button class="btn ghost" id="home">トップへ</button></div>
+ <div class="seg" role="group" aria-label="見直す問題"><button data-t="ng" aria-pressed="${S.tab==='ng'}">間違えた問題 ${ng.length}</button><button data-t="ok" aria-pressed="${S.tab==='ok'}">正解した問題 ${ok.length}</button></div>
+ ${cards}</div>`;
+ m.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;saveSession();rerender();});
+ m.querySelector('#again').onclick=()=>{newSet();rerender();window.scrollTo(0,0);};
+ m.querySelector('#home').onclick=()=>{S={phase:'idle'};saveSession();rerender();};
+ const r=m.querySelector('#retry');if(r)r.onclick=()=>{S={items:shuffle(ng).map(it=>({no:it.no,order:shuffle([0,1,2,3,4]),pick:null})),i:0,phase:'q',tab:'ng',saved:false};saveSession();rerender();window.scrollTo(0,0);};
+}
+
+/* ===== 問題一覧 ===== */
+let L={sort:'num',ch:'all',open:new Set()};
+function renderList(m){
+ let qs=QS.slice();if(L.ch!=='all')qs=qs.filter(q=>q.sec.startsWith(L.ch+'-'));
+ const st=no=>store.stats[no]||{c:0,n:0};
+ if(L.sort==='hi')qs.sort((a,b)=>st(b.no).c-st(a.no).c||a.idx-b.idx);
+ if(L.sort==='lo')qs.sort((a,b)=>st(a.no).c-st(b.no).c||a.idx-b.idx);
+ const rows=qs.map(q=>{const s=st(q.no);const ord=shuffle([0,1,2,3,4],rng(hash(q.no)));const isOpen=L.open.has(q.no);
+  const hasBlank=q.fig&&Object.keys(q.fig[1]).length;
+  return `<details class="li" data-no="${q.no}" ${isOpen?'open':''}><summary><span class="qn">${q.no}</span><span class="qt">${hasBlank?'<span class="figtag">図</span>':''}${qtxt(q)}</span><span class="cnt ${s.c?'':'zero'}"><b>${s.c}</b><span>正答 / ${s.n}回出題</span></span></summary>
+  <div class="body">${isOpen?qFigure(q):''}<ol>${ord.map(ci=>`<li class="${ci===0?'cor':''}">${esc(q.c[ci])}${ci===0?'　← 正解':''}</li>`).join('')}</ol><div class="ex">${esc(q.e)}</div></div></details>`;}).join('');
+ m.innerHTML=`<div class="toolbar"><div><div class="eyebrow">All questions</div><div style="font-weight:900;font-size:22px">問題一覧（${qs.length}問）</div></div>
+ <label style="margin-left:auto">章<select id="fch"><option value="all">すべて</option><option value="4">第4章</option><option value="5">第5章</option><option value="6">第6章</option><option value="7">第7章</option><option value="8">第8章</option></select></label>
+ <label>並び順<select id="fsort"><option value="num">番号順</option><option value="hi">正答数が多い順</option><option value="lo">正答数が少ない順</option></select></label></div>
+ <p class="lede" style="margin-top:0;font-size:13.5px">番号は「章-節-通し番号」です（例：5-3-02＝第5章5-3節の2問目）。問題をタップすると選択肢・正解・解説が開きます。</p>${rows}`;
+ m.querySelector('#fch').value=L.ch;m.querySelector('#fsort').value=L.sort;
+ m.querySelector('#fch').onchange=e=>{L.ch=e.target.value;rerender();};
+ m.querySelector('#fsort').onchange=e=>{L.sort=e.target.value;rerender();};
+ m.querySelectorAll('details.li').forEach(d=>d.addEventListener('toggle',()=>{const no=d.dataset.no;const q=QBY[no];
+  if(d.open){L.open.add(no);const b=d.querySelector('.body');if(q.fig&&!b.querySelector('.fig'))b.insertAdjacentHTML('afterbegin',qFigure(q));}else L.open.delete(no);}));
+}
+
+/* ===== 起動 ===== */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+loadSession();
+if(S&&S.phase&&S.phase!=='idle'){view='quiz';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==='quiz'));}
+rerender();initStore();
+</script>
+</body>
+</html>
