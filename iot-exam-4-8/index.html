@@ -1,0 +1,1942 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>IoT概論 試験対策 第4〜8章</title>
+<meta name="description" content="IoT概論（第4〜8章）の教科書まとめと200問の5択演習">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>/* Layout: 固定ヘッダーのタブ＋各ビュー。教科書は左に目次、右に本文。 */
+:root{
+ --bg:#f2f4f1;--surface:#ffffff;--surface-2:#e8ece7;--ink:#17231f;--muted:#5b6862;--line:#c7cfc9;
+ --accent:#1d6b55;--accent-soft:#d6eae2;--amber:#b5650a;--amber-soft:#fbead2;
+ --ok:#1f7a45;--ok-soft:#dcf1e3;--ng:#b3261e;--ng-soft:#f9dedb;
+ --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+ --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#111714;--surface:#19211d;--surface-2:#222c27;--ink:#e3ebe6;--muted:#9aa8a1;--line:#35423c;
+ --accent:#5cc4a1;--accent-soft:#1d3a30;--amber:#f2b052;--amber-soft:#3d2c12;
+ --ok:#6fd49a;--ok-soft:#183626;--ng:#ff8a7f;--ng-soft:#40201d;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#111714;--surface:#19211d;--surface-2:#222c27;--ink:#e3ebe6;--muted:#9aa8a1;--line:#35423c;
+ --accent:#5cc4a1;--accent-soft:#1d3a30;--amber:#f2b052;--amber-soft:#3d2c12;
+ --ok:#6fd49a;--ok-soft:#183626;--ng:#ff8a7f;--ng-soft:#40201d;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.brand b{font-size:18px;font-weight:900;letter-spacing:.02em}
+.brand span{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.08em}
+.tabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:10px}
+.tabs button{border:0;background:transparent;padding:6px 14px;border-radius:7px;font-weight:700;font-size:14px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.sync{font-size:11.5px;color:var(--muted);font-family:var(--f-mono)}
+main{max-width:1180px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.35}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+/* textbook */
+.book{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);max-height:calc(100vh - 100px);overflow:auto;font-size:13.5px;padding-right:6px}
+.toc h3{font-size:12px;margin:18px 0 6px;color:var(--muted);font-weight:700}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:4px 8px;border-radius:6px;line-height:1.45}
+.toc a:hover{background:var(--surface-2)}
+.toc a .n{font-family:var(--f-mono);font-size:11.5px;color:var(--accent);margin-right:6px}
+.chapter-head{border-top:3px solid var(--ink);padding-top:14px;margin:40px 0 8px}
+.chapter-head:first-child{margin-top:0}
+.chapter-head h2{font-size:26px;font-weight:900;margin:2px 0 0}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:18px 0;scroll-margin-top:90px}
+.sec>header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.sec>header .num{font-family:var(--f-mono);font-weight:600;color:var(--accent);font-size:15px}
+.sec>header h3{margin:0;font-size:20px;font-weight:900}
+.sec>header .pg{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.sec h4{font-size:16px;margin:22px 0 6px;padding-left:10px;border-left:4px solid var(--accent)}
+.sec p,.sec li{max-width:72ch}
+.sec ul,.sec ol{padding-left:1.4em}
+b.k{background:linear-gradient(transparent 62%,var(--accent-soft) 62%);font-weight:700}
+table.t{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0;display:block;overflow-x:auto}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;vertical-align:top;text-align:left}
+table.t th{background:var(--surface-2);font-weight:700;white-space:nowrap}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+.note{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin-top:24px}
+/* figures */
+.fig{margin:14px 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.fig-scroll{overflow-x:auto}
+.fig-svg{display:block;width:100%;max-width:680px;min-width:520px;height:auto;margin:0 auto}
+.fig figcaption{text-align:center;font-size:12.5px;color:var(--muted);margin-top:6px;font-family:var(--f-mono)}
+.fg-box{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.fg-box.dark{fill:var(--ink);stroke:var(--ink)}
+.fg-box.accent{fill:var(--accent-soft);stroke:var(--accent)}
+.fg-box.soft{fill:var(--surface-2)}
+.fg-box.ghost{fill:none}
+.fg-box.dot{fill:var(--accent);stroke:none}.fg-box.dot2{fill:var(--amber);stroke:none}.fg-box.dot3{fill:var(--muted);stroke:none}.fg-box.dot4{fill:var(--ink);stroke:none}
+.fg-box.is-blank{fill:var(--amber-soft);stroke:var(--amber);stroke-dasharray:5 3;stroke-width:1.6}
+.fg-edge{fill:none;stroke:var(--line);stroke-width:1.2}
+.fg-grp{fill:none;stroke:var(--line);stroke-width:1.2}
+.fg-grp.dash-grp{stroke-dasharray:6 4;stroke:var(--muted)}
+.fg-grp.accent-grp{stroke:var(--accent);stroke-width:1.6}
+.fg-arr{fill:none;stroke:var(--muted);stroke-width:1.5}
+.fg-arr.dash{stroke-dasharray:5 4}
+.fg-path{fill:none;stroke:var(--muted);stroke-width:1.4}
+.fg-path.reg{stroke:var(--accent);stroke-width:2}
+.fg-path.solid{stroke:var(--ink);stroke-width:2}
+.fg-path.dashed{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.fg-path.thin{stroke:var(--line);stroke-width:1}
+.fg-path.area{fill:var(--accent-soft);stroke:none}
+.ah{fill:var(--muted)}
+.ft{fill:var(--ink)}.ft-sub{fill:var(--muted)}.ft-inv{fill:var(--bg);font-weight:700}.ft-grp{fill:var(--muted);font-weight:700}
+.ft-blank{fill:var(--amber);font-weight:900}
+svg text{font-family:var(--f-body)}
+/* practice */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.big{font-size:30px;font-weight:900;margin:4px 0 8px}
+.lede{color:var(--muted);max-width:60ch}
+.btn{border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;background:var(--accent);color:var(--surface)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--surface);color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat .v{font-family:var(--f-mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12px;color:var(--muted)}
+.hist{list-style:none;padding:0;margin:10px 0 0;font-size:13.5px}
+.hist li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 0;font-variant-numeric:tabular-nums}
+.hist .s{font-family:var(--f-mono)}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.qno{font-family:var(--f-mono);font-size:13px;background:var(--ink);color:var(--surface);padding:2px 8px;border-radius:6px}
+.qsec{font-size:12.5px;color:var(--muted)}
+.prog{flex:1;min-width:140px;height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.count{font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.qtext{font-size:17px;font-weight:700;margin:6px 0 12px;max-width:70ch}
+.choices{display:grid;gap:8px;margin-top:10px;padding:0;list-style:none}
+.choice{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.55}
+.choice:hover:not([disabled]){border-color:var(--accent)}
+.choice .mk{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-family:var(--f-mono);font-size:13px;font-weight:600}
+.choice[disabled]{cursor:default}
+.choice.correct{border-color:var(--ok);background:var(--ok-soft)}.choice.correct .mk{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.choice.wrong{border-color:var(--ng);background:var(--ng-soft)}.choice.wrong .mk{background:var(--ng);border-color:var(--ng);color:var(--surface)}
+.fb{margin-top:14px;border-radius:10px;padding:12px 16px;background:var(--bg);border-left:4px solid var(--muted)}
+.fb.ok{border-color:var(--ok)}.fb.ng{border-color:var(--ng)}
+.fb strong{display:block;margin-bottom:2px}
+.fb.ok strong{color:var(--ok)}.fb.ng strong{color:var(--ng)}
+.score-big{font-family:var(--f-mono);font-size:44px;font-weight:600;line-height:1}
+.score-big small{font-size:18px;color:var(--muted)}
+.seg{display:inline-flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:10px;margin:18px 0 10px}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:7px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink)}
+.rv{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--surface)}
+.rv.ok{border-left:5px solid var(--ok)}.rv.ng{border-left:5px solid var(--ng)}
+.rv .ans{font-size:14px;margin-top:6px;display:grid;gap:2px}
+.rv .ans .you{color:var(--ng)}.rv .ans .cor{color:var(--ok);font-weight:700}
+.rv .ex{font-size:13.5px;color:var(--muted);margin-top:6px}
+/* list */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+select{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.li{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:8px 0}
+.li summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;cursor:pointer}
+.li summary::-webkit-details-marker{display:none}
+.li .qn{font-family:var(--f-mono);font-size:12.5px;color:var(--accent);font-weight:600;white-space:nowrap}
+.li .qt{font-size:14.5px;line-height:1.55}
+.li .qt .figtag{font-size:11px;border:1px solid var(--amber);color:var(--amber);border-radius:4px;padding:0 5px;margin-right:6px;white-space:nowrap}
+.cnt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnt b{font-family:var(--f-mono);font-size:18px}
+.cnt span{display:block;font-size:11px;color:var(--muted)}
+.cnt.zero b{color:var(--muted)}
+.li .body{padding:0 16px 14px;border-top:1px dashed var(--line)}
+.li ol{margin:10px 0 0;padding-left:1.6em}
+.li ol li.cor{color:var(--ok);font-weight:700}
+.li .ex{font-size:13.5px;color:var(--muted);margin-top:8px}
+.empty{color:var(--muted);text-align:center;padding:30px}
+@media (max-width:860px){.book{grid-template-columns:1fr}.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface)}.hero-row{grid-template-columns:1fr}}
+@media (max-width:520px){.sec{padding:16px}.panel{padding:18px}.tabs button{padding:6px 10px}.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.li summary{grid-template-columns:minmax(0,1fr) auto}.li .qn{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+/* 共通：目次セレクト・図の拡大 */
+.book{display:block}
+.mtoc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:4;background:var(--bg);padding:8px 0;margin-bottom:4px}
+.mtoc select{width:100%;max-width:480px;font-size:15px;padding:10px 12px;border-radius:10px}
+.fig{position:relative}
+.fig .zoom{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font-size:11.5px;padding:3px 8px;color:var(--muted)}
+.fig{cursor:zoom-in}
+.zoomer{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) max(10px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(10px,env(safe-area-inset-left,0px))}
+.zoomer .zbar{display:flex;align-items:center;gap:10px;padding-bottom:8px}
+.zoomer .zbar span{font-size:12px;color:var(--muted);flex:1}
+.zoomer .zbody{flex:1;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;align-items:center}
+.zoomer .zbody svg{width:min(1100px,96vw);max-width:none;margin:auto;display:block}
+.actbar{margin-top:18px}
+.quitlink{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:12px 0 0}
+main{max-width:980px}
+
+@media (max-width:760px){
+/* ===== スマホ専用レイアウト：最大幅480pxの1カラム、下部タブバー ===== */
+html{-webkit-text-size-adjust:100%}
+body{font-size:15.5px;line-height:1.7;-webkit-tap-highlight-color:transparent}
+.top-in{max-width:480px;padding-block:8px;gap:8px}
+.brand{margin-right:auto}.brand b{font-size:16px}.brand span{display:none}
+.sync{font-size:10.5px}
+.top .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;border-radius:0;gap:0;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);justify-content:center}
+.top .tabs button{flex:1;max-width:160px;padding:10px 4px;font-size:13.5px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.top .tabs button::before{content:"";width:22px;height:3px;border-radius:2px;background:transparent}
+.top .tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+.top .tabs button[aria-selected="true"]::before{background:var(--accent)}
+main{max-width:480px;padding-block:14px calc(110px + env(safe-area-inset-bottom,0px))}
+/* 教科書 */
+.book{display:block}
+.mtoc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:4;background:var(--bg);padding:8px 0 8px;margin-bottom:4px}
+.mtoc select{width:100%;font-size:15px;padding:10px 12px;border-radius:10px}
+.chapter-head{margin:26px 0 4px}.chapter-head h2{font-size:21px}
+.sec{padding:14px 14px;border-radius:12px;margin:12px 0;scroll-margin-top:110px}
+.sec>header h3{font-size:17.5px}.sec>header .pg{margin-left:0;width:100%}
+.sec h4{font-size:15.5px;margin:18px 0 4px}
+.sec ul,.sec ol{padding-left:1.2em}
+table.t{font-size:13.5px}table.t th{white-space:normal}
+/* 図：幅に合わせて表示し、タップで拡大 */
+.fig{padding:8px;margin:12px 0;position:relative}
+.fig-scroll{overflow:visible}
+.fig-svg{min-width:0;max-width:100%}
+.fig figcaption{font-size:11px}
+.fig .zoom{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font-size:11.5px;padding:3px 8px;color:var(--muted)}
+.zoomer{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) max(10px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(10px,env(safe-area-inset-left,0px))}
+.zoomer .zbar{display:flex;align-items:center;gap:10px;padding-bottom:8px}
+.zoomer .zbar span{font-size:12px;color:var(--muted);flex:1}
+.zoomer .zbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;align-items:center}
+.zoomer .zbody svg{width:960px;max-width:none;min-width:960px;margin:auto;display:block}
+/* 演習 */
+.hero-row{grid-template-columns:1fr;gap:12px}
+.panel{padding:16px;border-radius:14px}
+.big{font-size:24px}
+.btn{padding:14px 18px;font-size:15.5px;border-radius:12px}
+.btn-row .btn{flex:1 1 100%}
+.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{padding:8px}.stat .v{font-size:19px}.stat .l{font-size:11px;line-height:1.4}
+.qhead{gap:8px}.qsec{font-size:11.5px;flex:1 1 60%}.prog{order:5;flex:1 1 100%}
+.qtext{font-size:16.5px;line-height:1.65}
+.choice{padding:13px 12px;font-size:15px;min-height:52px;border-radius:12px}
+.fb{font-size:14.5px}
+.actbar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;justify-content:center;padding:8px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,var(--bg) 35%)}
+.actbar .btn{width:100%;max-width:448px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.quitlink{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:12px 0 0}
+.score-big{font-size:38px}
+.seg{display:flex;width:100%}.seg button{flex:1;padding:9px 6px;font-size:13.5px}
+.rv{padding:12px}
+/* 一覧 */
+.toolbar{gap:8px}.toolbar>div:first-child{flex:1 1 100%}
+.toolbar label{flex:1 1 40%;margin-left:0!important;flex-direction:column;align-items:stretch;gap:2px}
+.toolbar select{width:100%;padding:9px 10px}
+.li summary{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 12px}
+.li .qn{grid-column:1/-1}
+.li .qt{font-size:14px}
+.cnt b{font-size:16px}
+.li .body{padding:0 12px 12px}
+
+
+.zoomer .zbody svg{width:960px;min-width:960px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker>
+</defs></svg>
+<header class="top"><div class="top-in"><div class="brand"><b>IoT概論 試験対策</b><span>CH.4–8 / 200 Q</span></div>
+<div class="tabs" role="tablist"><button role="tab" data-v="book" aria-selected="true">教科書</button><button role="tab" data-v="quiz" aria-selected="false">問題演習</button><button role="tab" data-v="list" aria-selected="false">問題一覧</button></div>
+<span class="sync" id="sync"></span></div></header>
+<main id="main"></main>
+<script>/* ===== 図の描画エンジン ===== */
+const FIG = {};
+function B(id,x,y,w,h,label,cls){return {t:'box',id,x,y,w,h,label,cls:cls||''};}
+function C(id,x,y,w,h,label,cls){return {t:'cyl',id,x,y,w,h,label,cls:cls||''};}
+function O(id,cx,cy,r,label,cls){return {t:'circ',id,cx,cy,r,label,cls:cls||''};}
+function G(x,y,w,h,label,cls){return {t:'grp',x,y,w,h,label,cls:cls||''};}
+function A(pts,o){return Object.assign({t:'arr',pts},o||{});}
+function T(id,x,y,label,o){return Object.assign({t:'txt',id,x,y,label},o||{});}
+function P(d,cls){return {t:'path',d,cls:cls||''};}
+const KANA=['ア','イ','ウ','エ','オ','カ','キ','ク'];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function lines(x,cy,label,size,anchor,cls){
+  const ls=String(label).split('\n');const lh=size*1.3;const y0=cy-(ls.length-1)*lh/2;
+  return ls.map((l,i)=>`<text x="${x}" y="${(y0+i*lh).toFixed(1)}" font-size="${size}" text-anchor="${anchor||'middle'}" dominant-baseline="central" class="${cls||'ft'}">${esc(l)}</text>`).join('');
+}
+function renderFig(fid,blanks){
+  const f=FIG[fid];if(!f)return '';blanks=blanks||{};
+  let s=`<svg viewBox="0 0 ${f.w} ${f.h}" class="fig-svg" role="img" aria-label="${esc(f.title)}">`;
+  for(const it of f.items){
+    const bk=it.id&&blanks[it.id];
+    const lab=bk?`（${bk}）`:it.label;
+    const sz=it.size||13;
+    if(it.t==='grp'){
+      s+=`<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="8" class="fg-grp ${it.cls}"/>`;
+      if(it.label){const gb=it.gid&&blanks[it.gid];s+=`<text x="${it.x+10}" y="${it.y+16}" font-size="12" class="${gb?'ft-blank':'ft-grp'}">${esc(gb?`（${gb}）`:it.label)}</text>`;}
+    }else if(it.t==='box'){
+      s+=`<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="6" class="fg-box ${it.cls} ${bk?'is-blank':''}"/>`;
+      s+=lines(it.x+it.w/2,it.y+it.h/2,lab,sz,'middle',bk?'ft-blank':(it.cls.includes('dark')?'ft-inv':'ft'));
+    }else if(it.t==='cyl'){
+      const e=8;const{x,y,w,h}=it;
+      s+=`<path d="M${x} ${y+e} A${w/2} ${e} 0 0 1 ${x+w} ${y+e} V${y+h-e} A${w/2} ${e} 0 0 1 ${x} ${y+h-e} Z" class="fg-box ${it.cls} ${bk?'is-blank':''}"/><path d="M${x} ${y+e} A${w/2} ${e} 0 0 0 ${x+w} ${y+e}" class="fg-edge"/>`;
+      s+=lines(x+w/2,y+h/2+4,lab,sz,'middle',bk?'ft-blank':'ft');
+    }else if(it.t==='circ'){
+      s+=`<circle cx="${it.cx}" cy="${it.cy}" r="${it.r}" class="fg-box ${it.cls} ${bk?'is-blank':''}"/>`;
+      if(lab)s+=lines(it.cx,it.cy,lab,sz,'middle',bk?'ft-blank':(it.cls.includes('dark')?'ft-inv':'ft'));
+    }else if(it.t==='arr'){
+      const d='M'+it.pts.map(p=>p.join(' ')).join(' L');
+      s+=`<path d="${d}" class="fg-arr ${it.dash?'dash':''} ${it.cls||''}" marker-end="${it.noend?'':'url(#ah)'}" ${it.both?'marker-start="url(#ahs)"':''}/>`;
+      if(it.label){const lb=it.lid&&blanks[it.lid];s+=lines(it.lx,it.ly,lb?`（${lb}）`:it.label,it.lsize||11.5,it.la||'middle',lb?'ft-blank':'ft-sub');}
+    }else if(it.t==='txt'){
+      s+=lines(it.x,it.y,lab,sz,it.anchor||'middle',bk?'ft-blank':(it.cls||'ft-sub'));
+    }else if(it.t==='path'){
+      s+=`<path d="${it.d}" class="fg-path ${it.cls}"/>`;
+    }
+  }
+  return s+'</svg>';
+}
+function figBlock(fid,blanks,caption){
+  const f=FIG[fid];
+  return `<figure class="fig"><div class="fig-scroll">${renderFig(fid,blanks)}</div><figcaption>${esc(caption||f.title)}</figcaption></figure>`;
+}
+
+
+/* ===== 第4章 ===== */
+FIG.f411={title:'図4-1-1 周波数による電波の特性',w:640,h:250,items:[
+ B('vlf',20,60,64,44,'VLF\n超長波','soft'),B('lf',88,60,64,44,'LF\n長波','soft'),B('mf',156,60,64,44,'MF\n中波','soft'),B('hf',224,60,64,44,'HF\n短波','soft'),
+ B('vhf',292,60,64,44,'VHF\n超短波'),B('uhf',360,60,72,44,'UHF\n極超短波','accent'),B('shf',436,60,80,44,'SHF\nマイクロ波'),B('ehf',520,60,100,44,'EHF\nミリ波'),
+ T('f1',52,40,'3kHz',{size:11}),T('f2',120,40,'30kHz',{size:11}),T('f3',188,40,'300kHz',{size:11}),T('f4',256,40,'3MHz',{size:11}),T('f5',324,40,'30MHz',{size:11}),T('f6',396,40,'300MHz',{size:11}),T('f7',476,40,'3GHz',{size:11}),T('f8',570,40,'30GHz',{size:11}),
+ A([[600,130],[40,130]],{both:true}),T('lo',40,150,'周波数が低い',{anchor:'start',cls:'ft'}),T('hi',600,150,'周波数が高い',{anchor:'end',cls:'ft'}),
+ T('l1',40,185,'伝搬損失：小\n回り込みやすい（直進性 弱）\n情報伝送容量：小\nアンテナ：大',{anchor:'start',size:11.5,id:'l1'}),
+ T('l2',600,185,'伝搬損失：大\n直進性：強い\n情報伝送容量：大\nアンテナ：小（小型化に寄与）',{anchor:'end',size:11.5,id:'l2'}),
+ T('n',396,118,'IoTエリアネットワークの主役',{size:10.5}),
+]};
+FIG.f413={title:'図4-1-3 ネットワークトポロジ',w:640,h:250,items:[
+ Object.assign(G(10,10,148,230,'PtoP型'),{gid:'p2p'}),O('p1',84,90,16,'','dark'),O('p2',84,190,16,'','soft'),A([[84,108],[84,172]],{both:true}),
+ Object.assign(G(168,10,148,230,'スター型'),{gid:'star'}),O('s0',242,130,18,'GW','dark'),O('s1',200,70,12,'','soft'),O('s2',284,70,12,'','soft'),O('s3',200,190,12,'','soft'),O('s4',284,190,12,'','soft'),
+ P('M228 118 L208 80 M256 118 L276 80 M228 142 L208 180 M256 142 L276 180'),
+ Object.assign(G(326,10,148,230,'ツリー型'),{gid:'tree'}),O('t0',400,60,16,'','dark'),O('t1',364,120,12,'','soft'),O('t2',436,120,12,'','soft'),O('t3',346,190,10,'','soft'),O('t4',382,190,10,'','soft'),O('t5',436,190,10,'','soft'),
+ P('M392 74 L370 110 M408 74 L430 110 M360 132 L350 180 M368 132 L380 180 M436 132 L436 180'),
+ Object.assign(G(484,10,148,230,'メッシュ型'),{gid:'mesh'}),O('m1',520,70,12,'','soft'),O('m2',600,70,12,'','soft'),O('m3',520,180,12,'','soft'),O('m4',600,180,12,'','soft'),O('m5',560,125,12,'','dark'),
+ P('M532 70 L588 70 M520 82 L520 168 M600 82 L600 168 M532 180 L588 180 M530 78 L552 116 M590 78 L568 116 M530 172 L552 134 M590 172 L568 134'),
+]};
+FIG.f414={title:'図4-1-4 スマートメータによるエネルギー管理',w:640,h:200,items:[
+ B('ec',20,70,120,56,'電力会社','dark'),B('sm',200,70,120,56,'スマート\nメータ','accent'),B('hems',380,70,120,56,'HEMS／\nホームGW'),B('ka',540,70,80,56,'家電'),
+ A([[198,98],[142,98]],{both:true,label:'Aルート',lx:170,ly:82,lid:'a'}),A([[322,98],[378,98]],{both:true,label:'Bルート\nWi-SUN',lx:350,ly:140,lid:'b'}),A([[502,98],[538,98]],{both:true}),
+ T('han',520,150,'HAN',{size:11}),T('c',80,165,'電力会社が集めたデータを他事業者へ＝Cルート',{anchor:'start',size:11}),
+]};
+FIG.f415={title:'図4-1-5 隠れ端末問題と晒し端末問題',w:640,h:230,items:[
+ G(10,10,305,210,'(a) 隠れ端末問題'),O('ap',162,70,20,'AP','dark'),O('d1',60,170,16,'A','soft'),O('d2',264,170,16,'B','soft'),
+ A([[72,156],[148,86]],{}),A([[252,156],[176,86]],{}),P('M80 170 L244 170','dashed'),T('x',162,190,'互いの電波が届かない',{size:11}),
+ G(325,10,305,210,'(b) 晒し端末問題'),O('ap1',380,70,18,'AP1','dark'),O('ap2',575,70,18,'AP2','dark'),O('e1',440,170,14,'C','soft'),O('e2',515,170,14,'D','soft'),
+ A([[432,158],[390,86]],{}),A([[523,158],[565,86]],{}),P('M454 170 L501 170','dashed'),T('y',478,196,'近すぎて送信を控える',{size:11}),
+]};
+FIG.f416={title:'図4-1-6 無線LANのチャネル配置',w:640,h:230,items:[
+ T('t1',20,22,'2.4GHz帯（11b・11g・11n）：屋内・屋外利用可',{anchor:'start',cls:'ft',size:12}),
+ B('c1',20,40,110,30,'1ch','accent'),B('c6',170,40,110,30,'6ch','accent'),B('c11',320,40,110,30,'11ch','accent'),B('c14',470,40,110,30,'14ch（11bのみ・日本）','soft'),
+ T('n1',300,88,'互いに5ch以上離すと干渉しない（最大4ch）',{size:11}),
+ T('t2',20,120,'5GHz帯（11a・11n・11ac）',{anchor:'start',cls:'ft',size:12}),
+ B('w52',20,138,180,40,'W52（36〜48ch）'),B('w53',210,138,180,40,'W53（52〜64ch）'),B('w56',400,138,220,40,'W56（100〜140ch）'),
+ T('u1',110,195,'屋内（2018年6月から\n条件付き屋外可）',{size:10.5}),T('u2',300,195,'屋内のみ',{size:11,id:'u2'}),T('u3',510,195,'屋内・屋外',{size:11}),
+]};
+FIG.f418={title:'図4-1-8 EnOceanの送信方式',w:640,h:220,items:[
+ G(10,10,620,90,'一般的な無線'),B('g1',30,40,110,40,'電源ON','soft'),B('g2',150,40,150,40,'他ノードが通信して\nいないことを確認'),B('g3',310,40,90,40,'送信','accent'),B('g4',410,40,100,40,'確認応答\n（ACK）'),B('g5',520,40,90,40,'スリープ','soft'),
+ G(10,115,620,95,'EnOcean'),B('e1',30,145,110,40,'電源ON','soft'),B('e2',150,145,260,40,'ランダムな間隔で\n3回サブテレグラムを送信','accent'),B('e3',420,145,190,40,'ACKを待たずにスリープ','soft'),
+]};
+FIG.f421={title:'図4-2-5・6 公衆網と閉域網',w:640,h:240,items:[
+ G(10,10,305,220,'公衆網（インターネット）経由'),B('d1',30,40,110,34,'IoTデバイス','soft'),B('i1',170,40,120,34,'ISP'),O('net',162,140,40,'インター\nネット','dark'),B('s1',30,190,110,30,'IoTサーバ','soft'),
+ A([[85,74],[140,118]],{}),A([[140,162],[90,188]],{}),T('a1',240,205,'DoS攻撃などを受ける可能性',{size:10.5,id:'a1'}),
+ G(325,10,305,220,'閉域網経由'),B('d2',345,40,110,34,'IoTデバイス','soft'),O('cl',478,140,40,'独自IP網','accent'),B('s2',345,190,110,30,'IoTサーバ','soft'),
+ A([[400,74],[455,118]],{}),A([[455,162],[405,188]],{}),T('a2',560,90,'インターネットに\n直接つながらない',{size:11}),
+]};
+FIG.f427={title:'図4-2-7 ネットワーク・スライシング',w:640,h:220,items:[
+ B('u1',20,30,150,44,'スマホ・タブレット','soft'),B('u2',20,88,150,44,'大量センサ','soft'),B('u3',20,146,150,44,'遠隔医療機器','soft'),
+ G(200,15,240,190,'5Gネットワーク'),B('s1',220,35,200,38,'超高速スライス','accent'),B('s2',220,93,200,38,'超大量接続スライス','accent'),B('s3',220,151,200,38,'超低遅延スライス','accent'),
+ B('v1',470,30,150,44,'ブロードバンド'),B('v2',470,88,150,44,'IoTサービス'),B('v3',470,146,150,44,'低遅延サービス'),
+ A([[170,52],[218,54]],{}),A([[170,110],[218,112]],{}),A([[170,168],[218,170]],{}),A([[420,54],[468,52]],{}),A([[420,112],[468,110]],{}),A([[420,170],[468,168]],{}),
+]};
+FIG.f428={title:'図4-2-8 MEC（マルチアクセス・エッジ・コンピューティング）',w:640,h:220,items:[
+ G(10,10,620,90,'従来'),B('a1',30,40,110,40,'デバイス','soft'),B('a2',170,40,150,40,'5Gコアネットワーク'),B('a3',350,40,120,40,'インターネット\nなど','soft'),B('a4',500,40,110,40,'クラウド\nサーバ','dark'),
+ A([[140,60],[168,60]],{}),A([[320,60],[348,60]],{}),A([[470,60],[498,60]],{}),T('d1',560,92,'遅延：大',{size:11}),
+ G(10,115,620,95,'MEC'),B('b1',30,145,110,40,'デバイス','soft'),G(170,130,250,72,'5Gコアネットワーク'),B('b2',260,152,140,36,'エッジサーバ','accent'),
+ A([[140,165],[258,168]],{}),T('d2',470,168,'基地局の近くで処理\n遅延：小',{size:11,anchor:'start'}),
+]};
+FIG.f429={title:'図4-2-9 NSA構成とSA構成',w:640,h:230,items:[
+ G(10,10,305,210,'NSA（Non Stand Alone）'),B('n1',40,40,240,36,'4Gコアネットワーク（EPC）','dark'),B('n2',40,110,110,36,'4G基地局'),B('n3',170,110,110,36,'5G基地局','accent'),B('n4',105,175,110,32,'端末','soft'),
+ A([[95,76],[95,108]],{label:'制御信号',lx:60,ly:92,lsize:10.5}),A([[225,76],[225,108]],{dash:1}),A([[95,146],[140,173]],{dash:1}),A([[225,146],[180,173]],{label:'データ',lx:240,ly:165,lsize:10.5}),
+ G(325,10,305,210,'SA（Stand Alone）'),B('s1',355,40,240,36,'5Gコアネットワーク（5GC）','dark'),B('s2',420,110,110,36,'5G基地局','accent'),B('s3',420,175,110,32,'端末','soft'),
+ A([[475,76],[475,108]],{label:'制御信号・データ',lx:560,ly:92,lsize:10.5}),A([[475,146],[475,173]],{}),
+]};
+FIG.f4210={title:'図4-2-10 5Gとローカル5Gの周波数',w:640,h:200,items:[
+ T('a',20,40,'3.7GHz帯',{anchor:'start',cls:'ft',size:12}),B('a1',110,24,510,32,'通信事業者（ドコモ・KDDI・楽天・ソフトバンク）','soft'),
+ T('b',20,98,'4.5GHz帯',{anchor:'start',cls:'ft',size:12}),B('b1',110,82,140,32,'ドコモ（4.5〜4.6）','soft'),B('b2',254,82,366,32,'ローカル5G（4.6〜4.9GHz）','accent'),
+ T('c',20,156,'28GHz帯',{anchor:'start',cls:'ft',size:12}),B('c1',110,140,200,32,'楽天・ドコモ・KDDI','soft'),B('c2',314,140,206,32,'ローカル5G（28.2〜29.1）','accent'),B('c3',524,140,96,32,'ソフトバンク','soft'),
+ T('n',360,190,'Sub6＝3.7GHz帯・4.5GHz帯　ミリ波＝28GHz帯',{size:11}),
+]};
+FIG.f432={title:'図4-3-2 CoAPの通信シーケンス',w:640,h:240,items:[
+ B('c',60,14,130,32,'クライアント','dark'),B('s',450,14,130,32,'サーバ','dark'),P('M125 46 V230 M515 46 V230','thin'),
+ A([[125,80],[513,120]],{label:'CON [0xbc90]\nGET /temperature',lx:320,ly:76,lid:'con'}),
+ A([[515,150],[127,190]],{label:'ACK [0xbc90]\n2.05 Content "22.5℃"',lx:320,ly:150,lid:'ack'}),
+ T('n',320,222,'CON＝確認メッセージ　ACK＝応答メッセージ',{size:11}),
+]};
+FIG.f433={title:'図4-3-3 MQTTの仕組み',w:640,h:260,items:[
+ B('p1',20,50,120,36,'パブリッシャー','soft'),B('p2',20,170,120,36,'パブリッシャー','soft'),
+ B('br',240,105,130,44,'ブローカー','dark'),
+ B('sa',470,30,150,34,'サブスクライバーA\nnews/life'),B('sb',470,110,150,34,'サブスクライバーB\nnews/+/IoT'),B('sc',470,190,150,34,'サブスクライバーC\n#/IoT'),
+ A([[140,68],[238,118]],{label:'X：news/life',lx:180,ly:70,lsize:11}),A([[140,188],[238,140]],{label:'Y：news/biz/IoT',lx:180,ly:190,lsize:11}),
+ A([[370,118],[468,50]],{}),A([[370,130],[468,127]],{}),A([[370,140],[468,204]],{}),
+ T('w',305,240,'「+」＝1階層　「#」＝複数階層のワイルドカード',{size:11,id:'w'}),
+]};
+FIG.f434={title:'図4-3-4 WebSocketのシーケンス',w:640,h:260,items:[
+ B('c',60,10,130,30,'クライアント','dark'),B('s',400,10,130,30,'サーバ','dark'),P('M125 40 V250 M465 40 V250','thin'),
+ A([[125,62],[463,62]],{}),A([[465,82],[127,82]],{}),B('h',520,56,110,32,'ハンドシェイク','accent'),
+ A([[125,112],[463,132]],{}),A([[465,142],[127,162]],{}),A([[125,172],[463,182]],{}),A([[465,170],[127,190]],{}),B('f',520,140,110,32,'データ\nフレーミング','accent'),
+ A([[125,220],[463,220]],{}),A([[465,240],[127,240]],{}),B('cl',520,214,110,32,'クロージング','accent'),
+]};
+FIG.f435={title:'図4-3-5 プロトコルバインディング',w:640,h:260,items:[
+ B('snd',40,14,180,32,'送信者','dark'),B('rcv',420,14,180,32,'受信者','dark'),B('svc',240,14,160,32,'アプリ／サービス層','soft'),
+ B('bd1',40,70,180,36,'バインディング機能','accent'),B('bd2',420,70,180,36,'バインディング機能','accent'),
+ B('ap1',40,120,180,40,'アプリケーション層\n（HTTP・CoAP・MQTT等）'),B('ap2',420,120,180,40,'アプリケーション層\n（HTTP・CoAP・MQTT等）'),
+ B('tp1',40,172,180,36,'トランスポート層（UDP・TCP）'),B('tp2',420,172,180,36,'トランスポート層（UDP・TCP）'),
+ B('net',40,220,560,30,'下位層のネットワーク','soft'),
+ A([[130,46],[130,68]],{}),A([[510,46],[510,68]],{}),
+]};
+FIG.f436={title:'図4-3-6 LwM2M',w:640,h:250,items:[
+ G(20,10,300,110,'IoTサーバ'),B('dm',35,35,130,30,'デバイスマネジメント','dark'),B('app',175,35,130,30,'アプリケーション','dark'),B('ls',95,80,150,32,'LwM2Mサーバ','accent'),
+ B('lc',95,200,150,40,'LwM2Mクライアント\n（IoTデバイス）','accent'),A([[170,112],[170,198]],{both:true}),
+ T('if',180,150,'登録・アクセス・\nレポートなど',{size:10.5,anchor:'start'}),
+ G(400,10,220,230,'プロトコルスタック'),B('k1',420,35,180,28,'アプリケーション','soft'),B('k2',420,67,180,28,'オブジェクト','soft'),B('k3',420,99,180,28,'LwM2M','dark'),
+ B('k4',420,131,180,28,'CoAP','accent'),B('k5',420,163,180,28,'DTLS','soft'),B('k6',420,195,180,28,'UDP・SMS','soft'),
+]};
+FIG.f441={title:'図4-4-1 データ量計算の検討ポイント',w:640,h:260,items:[
+ B('srv',200,14,240,34,'IoTサーバ','dark'),O('wan',320,92,28,'WAN'),B('gw',360,150,160,34,'IoTゲートウェイ'),B('an',360,198,160,26,'IoTエリアネットワーク','soft'),B('dev',120,232,400,24,'IoTデバイス','soft'),
+ A([[320,50],[320,62]],{both:true}),A([[440,148],[340,116]],{both:true}),A([[200,230],[300,116]],{both:true}),A([[440,196],[440,186]],{noend:1}),A([[440,226],[440,230]],{noend:1}),
+ T('q4',20,31,'(4) IoTサーバのデータ量',{anchor:'start',size:11.5}),T('q3',20,100,'(3) WANで伝送される\nデータ量',{anchor:'start',size:11.5,id:'q3'}),
+ T('q2',440,136,'(2) IoTゲートウェイのデータ量',{size:11}),T('q1',20,244,'(1) IoTデバイスの\nデータ量',{anchor:'start',size:11.5}),
+]};
+FIG.f446={title:'図4-4-6 TCPソケット通信のシーケンスとヘッダ量',w:640,h:270,items:[
+ B('gw',40,10,130,28,'IoTゲートウェイ','dark'),B('sv',360,10,130,28,'IoTサーバ','dark'),P('M105 38 V262 M425 38 V262','thin'),
+ A([[105,52],[423,52]],{label:'SYN',lx:160,ly:44,lsize:10.5}),A([[425,72],[107,72]],{label:'SYN+ACK',lx:370,ly:64,lsize:10.5}),A([[105,92],[423,92]],{label:'ACK',lx:160,ly:84,lsize:10.5}),
+ B('k1',505,52,125,38,'スリーウェイ\nハンドシェイク 120B','accent'),
+ A([[105,128],[423,128]],{label:'データ',lx:160,ly:120,lsize:10.5}),A([[425,148],[107,148]],{label:'ACK',lx:370,ly:140,lsize:10.5}),
+ B('k2',505,120,125,38,'データ送信\n80B＋データ','accent'),
+ A([[105,184],[423,184]],{label:'FIN',lx:160,ly:176,lsize:10.5}),A([[425,204],[107,204]],{label:'ACK',lx:370,ly:196,lsize:10.5}),A([[425,224],[107,224]],{label:'FIN',lx:370,ly:216,lsize:10.5}),A([[105,244],[423,244]],{label:'ACK',lx:160,ly:236,lsize:10.5}),
+ B('k3',505,196,125,38,'クローズ処理 160B','accent'),
+ T('n',265,265,'IPv4ヘッダ20B＋TCPヘッダ20B＝1パケット40B',{size:10.5}),
+]};
+FIG.f448={title:'図4-4-8 データ再送時の送信間隔例',w:640,h:170,items:[
+ A([[20,100],[620,100]],{}),T('s',612,118,'秒',{size:11}),
+ O('r0',40,100,5,'','dark'),O('r1',56,100,5,'','dark'),O('r2',88,100,5,'','dark'),O('r3',152,100,5,'','dark'),O('r4',280,100,5,'','dark'),O('r5',536,100,5,'','dark'),
+ P('M40 96 Q48 70 56 96 M56 96 Q72 60 88 96 M88 96 Q120 50 152 96 M152 96 Q216 30 280 96 M280 96 Q408 0 536 96','solid'),
+ T('i1',48,62,'1',{size:11}),T('i2',72,52,'2',{size:11}),T('i3',120,44,'4',{size:11}),T('i4',216,34,'8',{size:11}),T('i5',408,20,'16',{size:11}),
+ T('a',40,128,'最初の送信',{size:10.5}),T('b',280,128,'再送4回目',{size:10.5}),T('c',536,128,'再送5回目',{size:10.5}),
+ T('n',320,155,'再送間隔を徐々に広げ、再送回数に上限を決める',{size:11.5,cls:'ft',id:'n'}),
+]};
+FIG.f449={title:'図4-4-9 データをまとめて送信する',w:640,h:230,items:[
+ G(10,10,300,210,'1件ずつ送信'),P('M60 50 V210 M260 50 V210','thin'),T('g',60,40,'GW',{size:11}),T('s',260,40,'サーバ',{size:11}),
+ A([[60,50],[258,64]],{}),A([[260,74],[62,88]],{}),A([[60,98],[258,112]],{}),A([[260,122],[62,136]],{}),A([[60,146],[258,160]],{}),A([[260,170],[62,184]],{}),
+ T('t1',160,205,'往復3回＝約300ミリ秒',{size:11}),
+ G(330,10,300,210,'まとめて送信'),P('M380 50 V210 M580 50 V210','thin'),T('g2',380,40,'GW',{size:11}),T('s2',580,40,'サーバ',{size:11}),
+ A([[380,60],[578,74]],{label:'データ1〜3',lx:480,ly:56,lsize:10.5}),A([[580,90],[382,104]],{label:'レスポンス',lx:480,ly:110,lsize:10.5}),
+ T('t2',480,205,'往復1回＝約100ミリ秒',{size:11,id:'t2'}),
+]};
+/* ===== 第5章 ===== */
+FIG.f511={title:'図5-1-1 IoTデバイスの分類',w:640,h:200,items:[
+ Object.assign(G(10,10,305,180,'(a) 組込み型'),{gid:'emb'}),B('a1',30,50,100,44,'機器・センサ','soft'),B('a2',140,50,90,44,'ネットワーク\n接続機器','accent'),O('n1',275,72,30,'IoTNW'),
+ G(25,40,212,64,''),T('t1',130,120,'IoTデバイス＝機器そのもの\n（スマホ・Webカメラ・ATM）',{size:10.5}),A([[230,72],[244,72]],{noend:1}),
+ Object.assign(G(325,10,305,180,'(b) 独立型'),{gid:'ind'}),B('b1',340,50,100,44,'機器・センサ','soft'),B('b2',470,50,90,44,'IoT\nデバイス','dark'),O('n2',600,72,24,'NW'),
+ A([[440,72],[468,72]],{label:'シリアル通信など',lx:455,ly:110,lsize:10.5}),A([[560,72],[576,72]],{noend:1}),T('t2',478,150,'センサ等を用途に合わせて\n選択・接続する',{size:10.5}),
+]};
+FIG.f512={title:'図5-1-2 IoTデバイスの基本構成',w:640,h:250,items:[
+ G(20,10,290,100,'信号・データ処理部'),B('mem',40,38,90,60,'メモリ部','soft'),T('mt',220,68,'センサデータ\nアプリケーション\nミドルウェア',{size:11.5}),
+ G(330,10,290,100,'ネットワーク通信部'),B('nw',350,38,100,60,'IoT\nネットワーク','soft'),T('nt',535,68,'広域通信網（WAN）\nIoTエリアネットワーク',{size:11.5}),
+ G(20,122,290,80,'入出力部'),T('io',165,168,'デジタル入出力・A/D変換\nシリアル通信',{size:11.5,id:'io'}),
+ G(330,122,290,80,'電源管理部'),T('pw',475,168,'バッテリ\n発電モジュール',{size:11.5,id:'pw'}),
+ B('sa',20,212,290,32,'センサ部・アクチュエータ部','soft'),
+]};
+FIG.f521={title:'図5-2-1 センサの特性例',w:640,h:240,items:[
+ G(10,10,300,220,'(a) 入出力特性'),A([[40,200],[290,200]],{}),A([[40,200],[40,40]],{}),
+ P('M40 200 L260 50','solid'),P('M40 200 L280 110','dashed'),P('M40 170 L240 40','reg'),
+ T('l1',250,36,'① 理論特性',{anchor:'end',size:11}),T('l2',220,130,'② 感度のずれ',{size:11,id:'l2'}),T('l3',90,110,'③ オフセット',{size:11,id:'l3'}),T('x',160,218,'入力（被測定量）',{size:11}),
+ G(320,10,310,220,'(c) 周波数特性'),A([[350,200],[610,200]],{}),A([[350,200],[350,40]],{}),
+ P('M350 70 L480 70 L590 190','solid'),P('M480 40 V200','thin'),T('cut',480,215,'カットオフ周波数',{size:11,id:'cut'}),T('db',540,80,'−3dB（約70%）',{size:11}),
+]};
+FIG.f533={title:'図5-3-3 サーミスタと白金測温体の温度特性',w:640,h:230,items:[
+ G(10,10,300,210,'サーミスタ'),A([[40,190],[290,190]],{}),A([[40,190],[40,30]],{}),P('M50 40 C 80 140, 150 170, 280 180','solid'),
+ T('a',165,208,'温度上昇で抵抗が大きく減少',{size:11,id:'a'}),
+ G(320,10,310,210,'白金測温体'),A([[350,190],[610,190]],{}),A([[350,190],[350,30]],{}),P('M360 180 L600 45','solid'),
+ T('b',480,208,'抵抗が温度にほぼ比例して増加',{size:11,id:'b'}),
+]};
+FIG.f534={title:'図5-3-4 ホイートストンブリッジ回路',w:640,h:240,items:[
+ P('M320 30 L220 120 L320 210 L420 120 Z','solid'),
+ B('r1',240,60,44,24,'R1','soft'),B('r2',356,60,44,24,'R2','soft'),B('r3',240,156,44,24,'R3','soft'),B('r4',356,156,44,24,'R4','soft'),
+ O('v',320,30,5,'','dark'),T('vt',320,14,'V：電源',{size:11}),O('g',320,210,5,'','dark'),T('gt',320,228,'GND',{size:11}),
+ O('p1',220,120,4,'','dark'),O('p2',420,120,4,'','dark'),T('pt1',200,120,'V2',{anchor:'end',size:11}),T('pt2',440,120,'V1',{anchor:'start',size:11}),
+ T('n',520,180,'中間点の電位差から\n微小な抵抗変化を測る',{size:11.5,cls:'ft',id:'n'}),T('k',110,60,'ひずみゲージ・\n白金測温体の\n測定に使う',{size:11}),
+]};
+FIG.f539={title:'図5-3-9 ホール効果',w:640,h:220,items:[
+ B('hall',230,60,180,100,'ホール素子','accent'),A([[160,110],[228,110]],{label:'電流',lx:180,ly:95,lsize:11}),A([[412,110],[480,110]],{noend:1}),
+ T('b',320,40,'⊗ 磁界（紙面に垂直）',{size:12}),A([[320,162],[320,200]],{label:'電流と直角方向に電圧が発生',lx:470,ly:190,lsize:11,lid:'v'}),
+ T('m',560,80,'材料：InSb・InAs・Si',{size:11}),
+]};
+FIG.f541={title:'図5-4-1 アクチュエータの種類',w:640,h:250,items:[
+ G(10,10,370,230,'回転アクチュエータ'),B('em',25,110,80,32,'電動モータ','dark'),
+ B('dc',130,50,80,28,'DCモータ'),B('ac',130,120,80,28,'ACモータ'),B('st',130,190,100,28,'ステッピング\nモータ','accent'),
+ B('d1',240,26,125,24,'一般DCモータ','soft'),B('d2',240,54,125,24,'ブラシレスDCモータ','soft'),B('d3',240,82,125,24,'DCサーボモータ','soft'),
+ B('a1',240,118,125,24,'インダクションモータ','soft'),B('a2',240,146,125,24,'シンクロナスモータ','soft'),
+ P('M105 126 H118 V64 H130 M118 134 H130 M118 126 V204 H130 M210 64 H226 V38 H240 M226 66 H240 M226 64 V94 H240 M210 134 H226 V130 H240 M226 134 V158 H240'),
+ G(390,10,240,230,'直進アクチュエータ'),B('l1',405,45,210,34,'ソレノイドアクチュエータ','accent'),B('l2',405,100,210,48,'電動リニアモータ\n油圧・空気圧アクチュエータ','soft'),B('l3',405,170,210,48,'超音波リニアモータ\n圧電・磁歪アクチュエータ','soft'),
+]};
+FIG.f542={title:'図5-4-2 DCサーボモータの制御',w:640,h:200,items:[
+ T('in',60,60,'制御信号\n（目標角度）',{size:11}),O('sum',130,60,8,''),B('c',170,40,120,40,'コントローラ'),B('m',330,40,110,40,'モータ','dark'),T('out',540,60,'実際の角度',{size:11.5,cls:'ft'}),
+ A([[95,60],[120,60]],{}),A([[138,60],[168,60]],{}),A([[290,60],[328,60]],{}),A([[440,60],[495,60]],{}),
+ B('s',230,120,180,36,'センサ（ポテンショメータ）','accent'),A([[470,60],[470,138],[412,138]],{}),A([[228,138],[130,138],[130,70]],{label:'フィードバック',lx:190,ly:160,lsize:11,lid:'fb'}),
+ T('p',540,150,'パルス幅0.1〜2ms\n周期20ms',{size:11}),
+]};
+FIG.f551={title:'図5-5-1 代表的なセンサの構成例',w:640,h:240,items:[
+ O('obj',40,110,32,'物理量\n化学量','dark'),
+ G(80,20,190,180,'汎用センサ部'),B('det',90,90,70,40,'検出素子','soft'),B('pre',170,90,90,40,'信号前処理\n（OPアンプ）','accent'),T('t1',175,160,'増幅・感度・\nオフセット調整',{size:10.5}),
+ G(280,20,350,180,'インテリジェント化センサ部'),B('ad',290,90,70,40,'A/D変換'),B('mc',370,90,90,40,'信号処理\n（マイコン）','dark'),B('out',470,90,70,40,'出力回路'),B('rf',550,150,70,34,'無線通信','soft'),B('dsp',470,36,70,34,'表示回路','soft'),
+ A([[72,110],[88,110]],{}),A([[160,110],[168,110]],{}),A([[260,110],[288,110]],{}),A([[360,110],[368,110]],{}),A([[460,110],[468,110]],{}),A([[540,110],[620,110]],{label:'アナログ・シリアル出力',lx:580,ly:90,lsize:10}),
+ A([[505,130],[550,160]],{noend:1}),B('pw',290,165,100,28,'電源回路','soft'),
+]};
+FIG.f552={title:'図5-5-2 白金測温体のブリッジ回路と増幅',w:640,h:220,items:[
+ P('M110 40 L50 110 L110 180 L170 110 Z','solid'),T('rt',60,150,'Rt\n測温抵抗体',{size:10.5,anchor:'end'}),T('r1',150,150,'R1\n100Ω',{size:10.5,anchor:'start'}),T('r23',110,25,'R2・R3＝5kΩ　E＝5V',{size:10.5}),
+ A([[170,110],[260,110]],{label:'V＝Et−E1\n0〜40mV',lx:215,ly:78,lsize:11}),
+ B('op',262,80,140,60,'OPアンプ\n（差動増幅回路）','accent'),A([[402,110],[460,110]],{label:'125倍',lx:430,ly:96,lsize:11,lid:'gain'}),
+ B('ad',462,85,110,50,'A/D変換'),T('o',520,165,'0℃→0V　50℃→2.5V\n100℃→5V',{size:11}),
+]};
+FIG.f554={title:'図5-5-4 パルス幅変調（PWM）',w:640,h:220,items:[
+ P('M40 60 H70 V20 H100 V60 H170 V20 H200 V60 H270 V20 H300 V60 H340','solid'),T('d1',440,40,'デューティ比 25%',{anchor:'start',size:11.5}),
+ P('M40 130 H70 V90 H130 V130 H170 V90 H230 V130 H270 V90 H330 V130 H340','solid'),T('d2',440,110,'デューティ比 50%',{anchor:'start',size:11.5,id:'d2'}),
+ P('M40 200 H70 V160 H160 V200 H170 V160 H260 V200 H270 V160 H340','solid'),T('d3',440,180,'デューティ比 75%',{anchor:'start',size:11.5}),
+ P('M70 15 V210 M170 15 V210','thin'),T('p',120,12,'1周期',{size:10.5}),
+]};
+FIG.f555={title:'図5-5-5 シリアル通信インタフェース',w:640,h:230,items:[
+ G(10,10,305,210,'(a) 2線式'),
+ B('m1',30,150,100,44,'マスター\n（マイコン側）','dark'),B('s1',190,150,100,44,'スレーブ\n（センサ側）','soft'),
+ P('M30 60 H300 M30 90 H300 M80 60 V150 M100 90 V150 M240 60 V150 M220 90 V150 M30 210 H300'),
+ T('sda',300,52,'SDA：データ',{anchor:'end',size:11,id:'sda'}),T('scl',300,82,'SCL：クロック',{anchor:'end',size:11,id:'scl'}),
+ G(325,10,305,210,'(b) 3線式'),
+ B('m2',345,150,100,44,'マスター\n（マイコン側）','dark'),B('s2',505,150,100,44,'スレーブ\n（センサ側）','soft'),
+ P('M345 50 H615 M345 80 H615 M345 110 H615 M380 50 V150 M400 80 V150 M420 110 V150 M540 50 V150 M560 80 V150 M580 110 V150'),
+ T('sdo',615,44,'SDO：データ出力',{anchor:'end',size:10.5}),T('sdi',615,74,'SDI：データ入力',{anchor:'end',size:10.5}),T('sck',615,104,'SCK：クロック',{anchor:'end',size:10.5}),
+]};
+FIG.f561={title:'図5-6-1 画像センサの原理',w:640,h:180,items:[
+ B('obj',10,60,90,60,'対象物','soft'),O('lens',140,90,22,'レンズ'),
+ G(180,30,140,120,'カメラ'),Object.assign(B('mla',190,60,120,26,'マイクロレンズアレイ','soft'),{size:11}),B('img',190,92,120,40,'撮像素子\n（CCD・CMOS）','accent'),
+ B('sig',360,70,100,40,'信号処理'),B('out',500,60,120,60,'デジタル画像\n（画素の集まり）','dark'),
+ A([[100,90],[118,90]],{}),A([[162,90],[188,100]],{}),A([[320,95],[358,90]],{label:'読み出し',lx:340,ly:72,lsize:10.5}),A([[460,90],[498,90]],{}),
+]};
+FIG.f571={title:'図5-7-1 MEMSの製造方法による分類',w:640,h:200,items:[
+ Object.assign(G(10,10,305,180,'表面マイクロマシニング'),{gid:'surf'}),T('s1',162,70,'基板上に複数層の膜を形成し\n一部を選択的にエッチング',{size:11.5}),B('s2',40,120,245,40,'CMOS回路との集積化に適する','accent'),
+ Object.assign(G(325,10,305,180,'バルクマイクロマシニング'),{gid:'bulk'}),T('b1',478,70,'基板（シリコン）自体を\n3次元的に加工',{size:11.5}),B('b2',355,120,245,40,'自由度の大きな3次元構造','soft'),
+]};
+/* ===== 第6章 ===== */
+FIG.f611={title:'図6-1-1 ハードウェア選定の検討対象',w:640,h:250,items:[
+ G(10,10,300,230,'IoTゲートウェイ／デバイス'),B('gw',90,40,140,40,'ゲートウェイ','dark'),
+ B('n1',25,150,80,32,'ノード','soft'),B('n2',120,150,80,32,'ノード','soft'),B('n3',215,150,80,32,'ノード','soft'),
+ A([[130,80],[70,148]],{both:true,dash:1}),A([[160,80],[160,148]],{both:true,dash:1}),A([[190,80],[250,148]],{both:true,dash:1}),
+ T('nn',160,210,'ノード（中継機・子機）に\nセンサ・アクチュエータを接続',{size:10.5}),
+ Object.assign(O('srv',470,60,50,'IoTサーバ\n（各種サービス）','accent'),{size:11.5}),A([[232,60],[418,60]],{both:true,label:'WAN（3G・LTE・5G・LPWA）',lx:330,ly:44,lsize:10.5,lid:'wan'}),
+ G(330,130,300,110,'制御・操作・モニタリング機器'),T('m',480,190,'スマホ・タブレット・PC',{size:11.5}),A([[470,110],[470,128]],{both:true}),
+]};
+FIG.f622={title:'図6-2-2 IoTデバイス・ノードの基本構成',w:640,h:240,items:[
+ B('in',20,140,140,56,'① 入力部\nセンサ類','soft'),B('cpu',230,130,180,70,'③ 処理部（制御部）\nマイコンボード・\nコンピュータボード','dark'),B('out',480,140,140,56,'② 出力部\nアクチュエータ類','soft'),
+ B('com',230,60,180,52,'④ 通信部\nワイヤレス通信','accent'),B('net',250,6,140,40,'他の通信機器・\nサーバ','soft'),
+ A([[160,168],[228,168]],{label:'⑤ データ通信部',lx:195,ly:214,lsize:10.5,lid:'dc1'}),A([[410,168],[478,168]],{label:'⑤ データ通信部',lx:445,ly:214,lsize:10.5}),
+ A([[320,60],[320,48]],{both:true,dash:1,label:'⑥ ワイヤレス通信部',lx:470,ly:52,lsize:10.5,lid:'wl'}),
+ T('gp',100,110,'GPIO・シリアル通信\n（UART・I2C・SPI）',{size:10.5}),
+]};
+FIG.f642={title:'図6-4-2 MQTTのサービスイメージ',w:640,h:240,items:[
+ B('p1',20,30,150,40,'パブリッシャー1\nトピック1','soft'),B('p2',20,100,150,40,'パブリッシャー2\nトピック1','soft'),B('p3',20,170,150,40,'パブリッシャー3\nトピック2','soft'),
+ B('br',245,90,140,60,'MQTTサーバ\n（ブローカー）','dark'),
+ B('s1',460,30,165,40,'サブスクライバー1\nトピック1を購読','soft'),B('s2',460,100,165,40,'サブスクライバー2\nトピック1・2を購読','soft'),B('s3',460,170,165,40,'サブスクライバー3\nトピック2を購読','soft'),
+ A([[170,50],[243,105]],{}),A([[170,120],[243,120]],{}),A([[170,190],[243,135]],{}),A([[385,105],[458,50]],{}),A([[385,120],[458,120]],{}),A([[385,135],[458,190]],{}),
+ T('m1',540,80,'受信：メッセージ1・2',{size:10}),T('m2',540,150,'受信：メッセージ1・2・3',{size:10,id:'m2'}),T('m3',540,222,'受信：メッセージ3',{size:10}),
+]};
+/* ===== 第7章 ===== */
+FIG.f712={title:'図7-1-2 セーフティとセキュリティで守るもの',w:640,h:230,items:[
+ B('h',180,20,280,38,'人（命・身体・心）','dark'),B('m',180,68,280,38,'物（システム・機械）'),B('k',180,116,280,38,'金（金銭）'),B('i',180,164,280,38,'情報（データ・ソフトウェア・品質）','accent'),
+ A([[120,30],[120,190]],{label:'セーフティ',lx:80,ly:100,lid:'saf'}),A([[520,190],[520,30]],{label:'セキュリティ',lx:570,ly:100,lid:'sec'}),
+]};
+FIG.f713={title:'図7-1-3 情報セキュリティの分類',w:640,h:220,items:[
+ B('top',230,14,180,36,'情報セキュリティ','dark'),
+ B('ph',40,90,200,40,'物理セキュリティ','accent'),B('lo',400,90,200,40,'論理セキュリティ','accent'),
+ B('sy',330,165,140,40,'システム\nセキュリティ','soft'),B('hu',490,165,140,40,'人的\nセキュリティ','soft'),
+ T('pt',140,170,'防災・防犯・データ保存・\n電源供給・通信回線',{size:11}),
+ P('M320 50 V70 H140 V90 M320 70 H500 V90 M500 130 V150 H400 V165 M500 150 H560 V165'),
+]};
+FIG.f714={title:'図7-1-4 リスクへの対処',w:640,h:250,items:[
+ A([[80,230],[600,230]],{}),A([[80,230],[80,20]],{}),T('x',590,245,'被害の深刻さ →',{anchor:'end',size:11}),T('y',70,30,'発生の\nしやすさ',{anchor:'end',size:11}),
+ B('av',350,30,240,70,'① リスクの回避\n機能の削除・開発の取りやめ','dark'),
+ B('ke',100,150,220,70,'② リスクの保有\n許容範囲として受け入れる','soft'),
+ B('tr',350,150,240,70,'③ リスクの移転\n他社の製品・サービスへ','soft'),
+ B('re',230,95,200,50,'④ リスクの低減','accent'),
+ 
+]};
+FIG.f722={title:'図7-2-2 標的型メール攻撃の流れ',w:640,h:250,items:[
+ B('att',20,20,120,40,'攻撃者','dark'),B('cc',20,190,120,40,'C&Cサーバ','dark'),B('dl',250,20,140,40,'マルウェア\n配布サイト','soft'),
+ G(420,70,210,170,'標的の組織'),B('pc',440,100,170,40,'標的の端末','accent'),B('tgt',440,180,170,40,'目標の情報資産','soft'),
+ A([[140,40],[438,108]],{label:'❶ メールでマルウェアを侵入',lx:290,ly:84,lsize:10.5}),A([[390,40],[480,98]],{dash:1,label:'❸ 新たなマルウェアをDL',lx:520,ly:56,lsize:10.5}),
+ A([[140,210],[438,128]],{both:true,label:'❹ 遠隔操作（バックドア）',lx:280,ly:185,lsize:10.5,lid:'rc'}),A([[525,140],[525,178]],{label:'❺ 侵入範囲を拡大',lx:580,ly:160,lsize:10.5}),
+]};
+FIG.f732={title:'図7-3-2 公開鍵暗号化方式',w:640,h:200,items:[
+ B('a',20,80,90,40,'Aさん','soft'),B('pt',130,80,80,40,'平文'),B('enc',240,75,110,50,'暗号化','accent'),B('dec',400,75,110,50,'復号','accent'),B('b',530,80,90,40,'Bさん','soft'),
+ A([[210,100],[238,100]],{}),A([[350,100],[398,100]],{label:'暗号文',lx:374,ly:85,lsize:10.5}),A([[510,100],[528,100]],{}),
+ B('pk',240,150,110,36,'Bさんの公開鍵','soft'),B('sk',400,150,110,36,'Bさんの秘密鍵','dark'),A([[295,150],[295,127]],{}),A([[455,150],[455,127]],{}),
+ T('n',320,30,'暗号化と復号で異なる鍵を使う（代表：RSA）',{size:11.5}),
+]};
+FIG.f733={title:'図7-3-3 デジタル署名の流れ',w:640,h:250,items:[
+ G(10,10,300,230,'送信者'),B('p1',30,40,90,34,'平文','soft'),B('h1',150,40,140,34,'ハッシュ値'),B('sg',150,110,140,40,'デジタル署名','accent'),
+ A([[120,57],[148,57]],{label:'ハッシュ関数',lx:135,ly:90,lsize:10}),A([[220,74],[220,108]],{label:'送信者の秘密鍵で暗号化',lx:200,ly:185,lsize:10.5,lid:'k1'}),
+ G(330,10,300,230,'受信者'),B('p2',350,40,90,34,'平文','soft'),B('h2',470,40,140,34,'ハッシュ値'),B('sg2',350,130,120,40,'デジタル署名','accent'),B('h3',490,130,120,40,'ハッシュ値'),
+ A([[440,57],[468,57]],{}),A([[470,150],[488,150]],{label:'送信者の公開鍵で復号',lx:480,ly:190,lsize:10.5,lid:'k2'}),
+ T('cmp',540,104,'一致すれば改ざんなし',{size:10.5}),A([[290,130],[348,150]],{}),
+]};
+FIG.f741={title:'図7-4-1 IoTシステムのセキュリティ対策',w:640,h:250,items:[
+ B('sen',10,100,80,40,'センサー等','soft'),B('gw',120,95,110,50,'IoT-GW\n（耐タンパー性・\nセキュアブート）','soft'),
+ O('net',290,120,34,'インター\nネット','dark'),A([[90,120],[118,120]],{label:'無線LAN暗号化',lx:105,ly:160,lsize:10}),A([[230,120],[256,120]],{}),
+ B('fw',360,100,80,40,'ファイア\nウォール','accent'),A([[324,120],[358,120]],{}),
+ G(460,10,170,110,'DMZ（公開サーバ群）'),B('waf',475,40,140,30,'WAF','accent'),B('web',475,78,140,30,'Web・DNS・メール','soft'),
+ G(460,130,170,110,'イントラネット'),B('ids',475,160,140,30,'侵入検知システム','accent'),B('db',475,198,140,30,'DB・業務システム','soft'),
+ A([[440,110],[473,55]],{}),A([[440,130],[473,175]],{}),
+ P('M175 70 Q 300 20 400 95','dashed'),T('vpn',290,40,'VPN通信',{size:11,id:'vpn'}),
+]};
+/* ===== 第8章 ===== */
+FIG.f811={title:'図8-1-2 ウォーターフォール型開発の工程',w:640,h:230,items:[
+ B('w1',20,20,120,32,'① 要件定義','dark'),B('w2',80,62,120,32,'② 基本設計'),B('w3',140,104,120,32,'③ 詳細設計'),B('w4',260,150,120,32,'④ プログラミング','accent'),
+ B('w5',380,104,120,32,'⑤ 単体テスト'),B('w6',440,62,120,32,'⑥ 結合テスト'),B('w7',500,20,120,32,'⑦ システムテスト','dark'),
+ A([[80,52],[110,60]],{}),A([[140,94],[170,102]],{}),A([[200,136],[268,148]],{}),A([[372,148],[420,136]],{}),A([[460,102],[480,94]],{}),A([[520,60],[540,52]],{}),
+ T('n',320,210,'前の工程に戻らない前提で順番に進める',{size:11.5,cls:'ft'}),
+]};
+FIG.f814={title:'図8-1-4 IoTシステムの構築プロセス',w:640,h:210,items:[
+ B('poc',10,80,110,50,'プロトタイピング\n仮説検証（PoC）','accent'),O('j',150,105,18,'判定'),B('eco',190,80,90,50,'エコシステム','soft'),B('plan',300,80,70,50,'計画'),
+ B('ag',390,80,100,50,'アジャイル\n開発','dark'),B('ev',510,80,50,50,'評価'),B('dep',575,80,55,50,'展開\n運用','soft'),
+ A([[120,105],[130,105]],{}),A([[168,105],[188,105]],{}),A([[280,105],[298,105]],{}),A([[370,105],[388,105]],{}),A([[490,105],[508,105]],{}),A([[560,105],[573,105]],{label:'OK',lx:567,ly:70,lsize:10}),
+ A([[535,130],[535,170],[440,170],[440,132]],{label:'NG：やり直し',lx:490,ly:188,lsize:10.5}),
+]};
+FIG.f821={title:'図8-2-1 継続的・効率的なシステム運用',w:640,h:230,items:[
+ G(10,10,380,210,'継続的インテグレーション・継続的デリバリー（CI/CD）'),Object.assign(G(40,50,320,160,'開発・運用の連携（DevOps）'),{gid:'devops'}),B('ag',80,100,240,60,'アジャイル開発','dark'),
+ T('r1',510,50,'環境の変化への迅速な対応',{size:11.5}),T('r2',510,110,'高品質の確保／生産性向上',{size:11.5}),T('r3',510,170,'スピーディなデプロイによる\n顧客満足度の向上',{size:11.5}),
+ A([[392,110],[420,110]],{}),
+]};
+FIG.f842={title:'表8-4-2 CCライセンスの選び方',w:640,h:230,items:[
+ B('h0',20,14,180,36,'','ghost'),B('h1',210,14,200,36,'改変を許可','dark'),B('h2',420,14,200,36,'改変を許可しない','dark'),
+ B('r1',20,60,180,72,'商用利用を許可','dark'),B('r2',20,142,180,72,'商用利用を許可しない','dark'),
+ B('a',210,60,200,72,'CC BY\n（継承ならCC BY-SA）','accent'),B('b',420,60,200,72,'CC BY-ND'),
+ B('c',210,142,200,72,'CC BY-NC\n（継承ならCC BY-NC-SA）'),B('d',420,142,200,72,'CC BY-NC-ND','soft'),
+]};
+
+const BOOK=[
+{ch:4,title:'IoT通信方式',sections:[
+{id:'4-1',title:'IoTエリアネットワーク無線',pages:'p.116–140',html:`
+<p><b class="k">IoTエリアネットワーク</b>（oneM2MではM2Mエリアネットワーク）：狭い範囲でIoTデバイスとIoTゲートウェイをつなぐ近距離無線や<b class="k">PLC</b>（電力線通信）などの通信システム。電波法の制約があり、デバイスが多いと免許申請が手間なので、<b>免許不要の無線</b>が有効。</p>
+<h4>電波の特性</h4>
+<p>電波＝電磁波のうち通信に使える周波数（電波法では<b>300万MHz＝3,000GHz以下</b>）。自由空間の<b>伝搬損失は周波数と距離の2乗に比例</b>する。</p>
+{{fig:f411}}
+<ul><li>周波数が高いほど：伝搬損失が大きい、<b>直進性が強く回り込みにくい</b>、透過損失が大きい、<b>情報伝送容量が増える</b>、アンテナが小さい。</li>
+<li>IoTエリアネットワークでは<b>UHF帯</b>が中心。最近は遠くまで届く<b class="k">Sub-GHz</b>（1GHz以下）帯が注目。</li>
+<li>主な用途：中波＝AMラジオ、VHF＝FM放送・防災行政無線、UHF＝携帯電話・TV放送・無線LAN、マイクロ波＝衛星通信・レーダー・DSRC。</li></ul>
+<p><b>留意点</b>：① 周囲環境による反射（地面反射の<b>2波モデル</b>、建物で複雑になる<b class="k">マルチパス</b>環境）② 遮蔽物（<b>フレネルゾーン</b>の一部を遮っても減衰）③ 移動による変動＝<b class="k">フェージング</b>（約1/4波長ごとに強弱。周波数が低いほど間隔が長い）。対策は<b class="k">ダイバーシティ</b>（複数アンテナを離して配置し合成）と送信電力の設計。</p>
+<h4>制度</h4>
+<ul><li><b class="k">ISMバンド</b>（Industry Science Medical）：産業・科学・医療用で比較的使いやすい。代表は<b>13.56MHz帯・2.45GHz帯・5.8GHz帯</b>。無線LANやBluetoothの多くは国際共通の<b>2.4GHz帯</b>で、電子レンジなどと混信しうる。915MHz帯は南北アメリカのみISM。日本は<b>920MHz帯</b>を割当て（2011年の再編で米欧中韓豪と重なる）。</li>
+<li>免許不要の無線局：① <b>微弱無線局</b>（著しく微弱、主に322MHz以下）② <b>特定小電力無線局</b>（総務省指定。<b class="k">技術基準適合証明</b>＝技適マークが必要）③ <b>小電力データ通信システム</b>（0.01W以下、無線LAN・Bluetooth・ZigBee）④ <b>簡易無線局</b>（920MHz帯は登録必要、有効期間5年）。スマホは<code>*#07#</code>で技適を表示。ARIB＝電波産業会。</li></ul>
+<table class="t"><tr><th>方式</th><th>周波数</th><th>速度</th><th>距離</th><th>特徴</th></tr>
+<tr><td><b>Bluetooth</b>（IEEE802.15.1）</td><td>2.4GHz</td><td>最大24Mbps</td><td>〜10m</td><td>常時接続向き。BLEはボタン電池で数年</td></tr>
+<tr><td><b>IEEE802.15.4</b></td><td>2.4GHz等</td><td>250kbps（ZigBee）</td><td>〜3km</td><td>センサネットワーク向き。乾電池で数年</td></tr>
+<tr><td><b>無線LAN</b>（IEEE802.11）</td><td>2.4・5・6GHz</td><td>〜46Gbps</td><td>〜100m</td><td>高速。乾電池で数時間</td></tr>
+<tr><td><b>920MHz特定小電力</b></td><td>920MHz</td><td>〜270kbps</td><td>〜1km</td><td>長距離。アクティブRFIDで10年以上</td></tr>
+<tr><td><b>RFID／NFC</b></td><td>13.56MHz等</td><td>—</td><td>〜数m</td><td>近距離</td></tr></table>
+<h4>ネットワークトポロジ</h4>
+{{fig:f413}}
+<ul><li><b>ポイント・ツー・ポイント型</b>：2台が1対1（スマホとBluetoothイヤホン）。</li>
+<li><b>スター型</b>：1台のGWに各デバイス（無線LAN）。<b class="k">CSMA/CA</b>で他が送信していない時間に送る。GWは常に受信状態なので電池駆動には不向き。</li>
+<li><b>ツリー型</b>：階層化。<b>コーディネータ</b>が送信時間を割り当てる（802.15.4）。上位ほど情報が集約し、最上位の容量で総量が制限される。</li>
+<li><b>メッシュ型</b>：全ノードが相互接続。ルートが複数で<b>信頼性が高い</b>が、多くの周波数が要り全ノードが常に受信状態。</li></ul>
+<h4>Bluetooth・BLE</h4>
+<p>エリクソン・IBM・インテル・ノキア・東芝の5社が<b>1998年にBluetooth SIG</b>。2.4GHz帯、<b class="k">周波数ホッピング（FHSS）</b>。クラス3＝1m（1mW）、クラス2＝10m（2.5mW）、クラス1＝100m（100mW、国内50mW）。同じ<b class="k">プロファイル</b>の機器同士で接続しやすい。</p>
+<p><b class="k">BLE</b>（Bluetooth Low Energy）：<b>Bluetooth 4.0（2009年）</b>で追加。低速・短距離だが<b>ボタン電池1個で数年</b>。チャネル幅を2MHzに広げ、相手を探す時間を短縮して消費電力を従来の約1/3に。アップル社の<b>iBeacon</b>（2013年）。5.0（2017）で2Mbps・最大100mW・Coded PHY、5.1で方向検知、5.4でPAwR（電子棚札）。活用：<b>PXP</b>（プロキシミティ）プロファイルで盗難・忘れ物防止、GPSが届かない屋内の位置検知、情報配信。ビーコン＝ID情報を含む<b>アドバタイズメント・パケット</b>。</p>
+<h4>IEEE802.15.4（ZigBee・Wi-SUN）</h4>
+<p>物理層とMAC層の規格。2.4GHz帯で250kbps、変調O-QPSK、拡散方式<b>DSSS</b>、128ビットAES。<b>802.15.4g</b>はSUN（Smart Utility Networks）向けで主に920MHz。</p>
+<table class="t"><tr><th></th><th>ZigBee</th><th>Wi-SUN</th></tr>
+<tr><td>周波数</td><td>主に2.4GHz</td><td>主に920MHz</td></tr>
+<tr><td>物理層</td><td>802.15.4</td><td>802.15.4g</td></tr>
+<tr><td>速度</td><td>250kbps</td><td>100k〜1Mbps</td></tr>
+<tr><td>距離</td><td>30〜100m</td><td>1〜2km</td></tr>
+<tr><td>主な用途</td><td>センサネットワーク。安価・低消費電力。<b>CSA</b>（旧ZigBeeアライアンス、2021年改称）</td><td>本来は<b>スマートメータ</b>の自動検針。2012年Wi-SUNアライアンス</td></tr></table>
+<p>どちらも<b class="k">マルチホップ</b>（バケツリレー式の中継）が可能。</p>
+{{fig:f414}}
+<p>スマートメータの通信経路：電力会社へは<b>Aルート</b>、宅内のHEMSへは<b class="k">Bルート</b>（Wi-SUNが標準）、電力会社が集めたデータを他事業者へ渡すのが<b>Cルート</b>。</p>
+<h4>無線LAN</h4>
+<p>Wi-Fi（Wireless Fidelity）が代名詞。消費電力より高速化重視。<b>Wi-Fi Alliance</b>が相互接続を認証（国内では技適が必須、Wi-Fi認証は任意）。</p>
+<ul><li>802.11b：2.4GHz・11Mbps・電子レンジと干渉／11a：5GHz・干渉少ないが距離短い／11g：11bの高速版・<b>OFDM</b>／11nからMIMO／11ax（Wi-Fi 6E）は6GHz帯も。</li>
+<li><b class="k">802.11ah（Wi-Fi HaLow）</b>：IoT向け。<b>1GHz以下</b>で<b>最大1km</b>。11acを1/10にクロックダウン。LPWAに分類されることも。</li>
+<li>APを介さない接続は<b>Wi-Fi Direct</b>。</li></ul>
+{{fig:f415}}
+<p><b class="k">隠れ端末問題</b>：遠い端末同士が互いの電波を受信できずCSMA/CAが効かず、APで衝突。<b>RTS/CTS</b>（送信要求→送信許可）で回避。<b class="k">晒し端末問題</b>：隣のAPの端末の信号を検出して送信できない。隣接APで適切なチャネルを設定して回避。</p>
+<p>セキュリティ：暗号化（WEP→WPA→WPA2→WPA3。2017年10月にWPA2の脆弱性公開）、SSIDのステルス化、MACアドレスフィルタリング、SSIDでのネットワーク分離。</p>
+{{fig:f416}}
+<p>2.4GHz帯は5MHz間隔で13ch（日本は14ch）。帯域約22MHzなので<b>5ch以上離す</b>（1・6・11・14chで最大4ch）。5GHz帯は20MHz間隔で19ch。<b>W53は屋内限定</b>、W52は2018年6月から条件付きで屋外可。</p>
+<h4>近距離無線（RFID・NFC・TransferJet）</h4>
+<p><b class="k">RFID</b>：ID情報を埋め込んだ<b>無線タグ</b>と電波で数cm〜数mの通信。非接触ICカード・NFC（国内は<b>FeliCa</b>が主流）も広義のRFID。</p>
+<table class="t"><tr><th>種類</th><th>電源</th><th>距離</th></tr>
+<tr><td><b>パッシブ</b></td><td>リーダの電波をエネルギー源。非常に安価でほぼ恒久的</td><td>数cm〜1m（電磁誘導）、3〜5m（電波）</td></tr>
+<tr><td><b>アクティブ</b></td><td>内蔵電池</td><td>1〜100m以上</td></tr>
+<tr><td><b>セミアクティブ</b></td><td>起動はパッシブ、送信は内蔵電池</td><td>1〜100m以上</td></tr></table>
+<p>伝達方式：<b>電磁誘導方式</b>（135kHz以下・13.56MHz、コイルの磁束結合）と<b>電波方式</b>（433MHz・900MHz・2.4GHz帯、より遠い）。特徴：書込み可能、汚れても読める、見えない場所も読める、<b>一度に複数読取り</b>。経産省・総務省「電子タグに関するプライバシー保護ガイドライン」（2004年）。物流、工程管理、工具紛失対策、マラソンのタイム計測（セミアクティブ）。</p>
+<p><b class="k">TransferJet</b>：2008年公開。<b>数cm以内</b>に近づけてデータ転送。<b>誘導電界カプラ</b>、PtoPのみ、物理層最大560Mbps。中心周波数4.48GHz、微弱無線局の規定を満たす。<b>TransferJet X</b>は60GHz帯・最大13.1Gbps・接続2ms以下（IEEE802.15.3e）。</p>
+<h4>IoTに特化した無線</h4>
+<table class="t"><tr><th></th><th>Z-Wave</th><th>EnOcean</th><th>Dust Networks</th></tr>
+<tr><td>用途</td><td><b>ホームオートメーション</b></td><td><b>ビルオートメーション</b></td><td><b>工業応用</b>（プロセスモニタ）</td></tr>
+<tr><td>周波数</td><td>1GHz以下（日本922〜926MHz）</td><td>日本928.35MHz</td><td>2.4GHz</td></tr>
+<tr><td>特徴</td><td>デンマークZensys社。コーディネータ不要のフルメッシュ。ITU-T G.9959。最大232ノード</td><td>ドイツSiemens社。<b>エナジーハーベスティング</b>の微小電力で動く。ACKを待たず<b>ランダム間隔で3回送信</b></td><td>「切れない無線」<b>SmartMesh</b>。<b>TSMP</b>（時間同期メッシュ）、TSCH。WirelessHART・ISA100.11aの基礎</td></tr></table>
+{{fig:f418}}
+<h4>有線（有線LAN・PLC）</h4>
+<p>有線LAN：スター型（ハブ型、障害切り分けが容易）、バス型、リング型（信頼性重視）。<b class="k">PLC</b>：家庭の電灯線で通信。電源周波数（関東50Hz・関西60Hz）と離れた<b>10k〜450kHz</b>または<b>2M〜30MHz</b>の搬送波。新たな配線が不要で、スマートメータとHEMSのBルートにも使える。<b>分電盤の家庭側のみ</b>で家庭間は不可。分電盤が2つあると通信不可、ACアダプタ・掃除機・ドライヤーなどが雑音源。HD-PLCは2023年に<b>Nessum</b>へ改称、2024年IEEE 1901c。</p>`},
+{id:'4-2',title:'広域通信網（WAN）',pages:'p.141–155',html:`
+<p>WAN（Wide Area Network）は固定回線と無線通信回線に大別される。IoTではモバイル通信が重要。</p>
+<h4>固定回線</h4>
+<ul><li><b class="k">FTTH</b>（Fiber to the Home、光ブロードバンド）：事業者設備から設置場所まで光ファイバ。固定回線の主流。IoTサーバ側の回線や、スマートメータの<b>コンセントレータ</b>（多数のメータを集約する装置）に。</li>
+<li><b class="k">ISDN</b>：回線交換（<b>Bチャネル64kbps×2</b>）とパケット（Dチャネル）。ATM・POS・警備端末に使われたが、<b>2024年1月からのPSTN移行</b>でデジタル通信モードは終了、補完策も<b>2028年</b>に終了予定。</li></ul>
+<h4>無線通信回線</h4>
+<table class="t"><tr><th>方式</th><th>要点</th></tr>
+<tr><td><b>3G</b></td><td>国内はW-CDMA（KDDIのCDMA2000は2022年終了）。ソフトバンク2024年・ドコモ2026年に終了予定</td></tr>
+<tr><td><b>LTE</b></td><td>3.9G。<b>2010年12月にITUが4Gと呼ぶことを認めた</b>。国内は同一方式。<b class="k">キャリアアグリゲーション</b>（複数周波数を束ねる）で最大1.7Gbps。2019年10月に楽天モバイル参入</td></tr>
+<tr><td><b>WiMAX</b></td><td>IEEE 802.16。モバイルWiMAXは2020年3月終了、現在はWiMAX2+（2.5GHz）。TD-LTEと互換</td></tr>
+<tr><td><b>公衆無線LAN</b></td><td>店舗・公共スペースのAP。データオフロード、訪日客向け</td></tr>
+<tr><td><b>衛星移動通信</b></td><td>静止衛星（高度約36,000km）と低軌道衛星（500〜2,000km）。<b>スターリンク</b>（2022年国内開始、下り最大220Mbps）。建設機械の遠隔監視、船舶</td></tr></table>
+<h4>LPWA（Low Power Wide Area）</h4>
+<p>「月に数回、ごくわずかなデータ」には3G/LTEはオーバースペック。低消費電力・広域・低コストの通信。</p>
+<table class="t"><tr><th>区分</th><th>方式</th><th>特徴</th></tr>
+<tr><td rowspan="2">セルラー系<br>（ライセンスバンド）</td><td><b>LTE-M</b>（Cat.M1）</td><td>3GPPリリース13。最大1Mbps。<b>ハンドオーバー</b>対応、<b>FOTA</b>（無線でファーム更新）可。2018年KDDI</td></tr>
+<tr><td><b>NB-IoT</b></td><td>帯域<b>200kHz</b>と狭い、Half duplexのみ。下り26kbps・上り62kbps。<b>NIDD</b>（IPなし通信）。現在国内はソフトバンクのみ</td></tr>
+<tr><td rowspan="4">非セルラー系<br>（アンライセンスバンド・920MHz）</td><td><b>Sigfox</b></td><td>2009年フランス。<b>1国1事業者</b>。最大<b>12バイト</b>。帯域100Hz、ランダムに周波数を変えて<b>3回送信</b>。Sigfoxクラウド経由</td></tr>
+<tr><td><b>LoRaWAN</b></td><td>LoRa Allianceのオープン規格。最大約10km。<b>自営で構築可能</b>。通常11バイト</td></tr>
+<tr><td><b>ELTRES</b></td><td>ソニー開発。見通し<b>100km以上</b>、時速100kmでも可、コイン電池1個。<b>上り一方向のみ</b>。GNSSで時刻同期</td></tr>
+<tr><td><b>ZETA</b></td><td>英ZiFiSense社。<b>2kHz</b>の超狭帯域、双方向、中継器で<b>4ホップまでのメッシュ</b></td></tr></table>
+<h4>公衆網と閉域網</h4>
+{{fig:f421}}
+<table class="t"><tr><th></th><th>公衆網（インターネット）</th><th>閉域網（事業者の独自IP網）</th></tr>
+<tr><td>セキュリティ</td><td>DoS攻撃などの可能性。<b>インターネットVPN</b>（IPsec・SSL）が必要</td><td>インターネットから隔離されセキュア（SIM盗難の脅威はある）</td></tr>
+<tr><td>安定性</td><td>速度が不安定</td><td>安定。帯域保証型も</td></tr>
+<tr><td>IPアドレス</td><td>接続のたびに自動割当てが一般的</td><td>主にプライベートIP。<b>同じIPアドレス</b>が一般的で識別しやすい</td></tr></table>
+<h4>5G</h4>
+<p>約10年ごとに世代交代。国内は2020年から。</p>
+<table class="t"><tr><th>要求条件</th><th>内容</th><th>用途</th></tr>
+<tr><td><b class="k">eMBB</b>（超高速大容量）</td><td>下り最大<b>20Gbps</b>、上り10Gbps（4Gの10倍以上）</td><td>4K/8K映像、AR/VR</td></tr>
+<tr><td><b class="k">URLLC</b>（超高信頼・低遅延）</td><td>信頼性<b>99.999%</b>以上、遅延<b>1ミリ秒</b>（4Gの1/10程度）</td><td>自動運転、遠隔医療</td></tr>
+<tr><td><b class="k">mMTC</b>（超大量接続）</td><td><b>1km²あたり100万台</b></td><td>大量のIoTセンサ</td></tr></table>
+<p>周波数は<b>Sub6</b>（3.7GHz帯・4.5GHz帯）と<b>ミリ波</b>（28GHz帯）。5G NR、<b>Massive MIMO</b>・<b>ビームフォーミング</b>。4G用周波数の5Gへの転用が2020年8月に制度化（ただし高速化はできない）。</p>
+{{fig:f427}}
+<p><b class="k">ネットワーク・スライシング</b>：ネットワークを仮想的に分離（スライス）し、要求条件ごとに通信を分ける。4Gまでは単一ネットワークを共用するベストエフォート。</p>
+{{fig:f428}}
+<p><b class="k">MEC</b>（マルチアクセス・エッジ・コンピューティング）：サーバを基地局の近くに置き、遅延を小さくする。</p>
+{{fig:f429}}
+<p>導入当初は<b class="k">NSA</b>（Non Stand Alone）：4Gのコアネットワーク（EPC）が制御し、制御信号は4G基地局、5Gエリアではユーザデータだけ5G基地局。<b class="k">SA</b>（Stand Alone）では5Gコア（5GC）が制御信号もデータも扱う。ネットワーク・スライシングはSA構成で提供される。</p>
+<h4>ローカル5G</h4>
+<p>企業や自治体が<b>自分の建物・土地の敷地内</b>で構築する<b>免許制</b>の自営5G。他者の土地をまたぐ通信も可。周波数は<b>4.5GHz帯（4.6〜4.9GHz）</b>と<b>28GHz帯（28.2〜29.1GHz）</b>（28.2〜28.3GHzが2019年12月に先行、2020年12月に拡張）。NSAでは4Gが必要なので<b>自営等BWA</b>（2.5GHz帯をアンカーバンド）を使う。</p>
+{{fig:f4210}}
+<p>特徴：外部から切り離せて<b>セキュリティ強化</b>、Wi-Fiより広範囲、通信事業者の障害や輻輳の影響を受けない。28GHz帯は直進性が強く障害物に弱い。活用：スマート工場、スポーツ等の映像配信、遠隔機器操作。</p>`},
+{id:'4-3',title:'プロトコル',pages:'p.156–163',html:`
+<h4>プロトコル選定で考える項目</h4>
+<p>① 軽量性 ② 消費電力 ③ デバイスの移動 ④ リアルタイム性 ⑤ データ到達性（パケットロス率）⑥ 通信形態（1対1・1対N・M対N）⑦ トランザクションの開始（デバイスから通知かセンタから取得か）⑧ 発生頻度 ⑨ データサイズ ⑩ デバイス台数。</p>
+<p>oneM2M：2015年1月リリース1で<b>HTTP・CoAP・MQTT</b>、2016年8月リリース2で<b>WebSocket</b>を追加、2018年12月リリース3でLwM2Mなどとのインターワーキング。</p>
+<h4>HTTPとREST</h4>
+<p><b class="k">HTTP</b>：HTMLをWebサーバとクライアントでやりとり。IETFのRFC2616。メソッド：<b>GET</b>（取得）・<b>HEAD</b>（ヘッダのみ取得）・<b>POST</b>（登録）・PUT（変更）・DELETE（削除）など。<b class="k">ステートレス</b>（通信履歴を保持しない）なので単純だが、セッションごとにヘッダが多く、少量データのIoTには不向きな面がある。履歴の追跡はcookie、暗号化はHTTPS。</p>
+<p><b class="k">REST</b>：特定のURLにHTTPでアクセスすると<b>XML</b>や<b>JSON</b>でメッセージが返る設計様式（厳密な定義はない）。長所：テキストで読みやすい、HTTPSで暗号化、HTTPプロキシでファイアウォールを越えられる。短所：タイムアウトで長時間の接続維持が難しい、スキーマの共有が必要。</p>
+<h4>CoAP</h4>
+<p><b class="k">CoAP</b>（Constrained Application Protocol）：IETFでM2M向けに標準化。HTTPと互換性があり、<b>140バイトのHTTPヘッダを4バイト</b>に圧縮して通信量を約60%削減。<b>UDPベース</b>（HTTPはTCP）で、3-wayハンドシェイクや再送制御を省略。CPU能力が低くパケット損失の多い環境向き。</p>
+{{fig:f432}}
+<h4>MQTT</h4>
+<p><b class="k">MQTT</b>：<b>1999年にIBM社とEurotech社</b>のメンバーが考案。<b>OASIS</b>で標準化（2014年v3.1.1、のちv5.0）。<b>Pub/Subモデル</b>で、<b>ブローカー</b>を介してパブリッシャーからサブスクライバーへ1対多で配信。トピックは階層構造で、区切りは「/」、「<b>+</b>」は1階層、「<b>#</b>」は複数階層のワイルドカード。ヘッダは<b>固定2バイト＋可変最大12バイト</b>と軽い。</p>
+{{fig:f433}}
+<table class="t"><tr><th>機能</th><th>内容</th></tr>
+<tr><td><b>QoS</b></td><td>送達保証の3段階：<b>QoS0</b>＝最高1回（届かないこともある）、<b>QoS1</b>＝少なくとも1回、<b>QoS2</b>＝確実に1回</td></tr>
+<tr><td><b>Retain</b></td><td>ブローカーに最新メッセージを保持させ、後から購読した人にも届ける</td></tr>
+<tr><td><b>Will</b></td><td>「遺言」。接続時に登録し、生存確認できなくなったら送信して異常を知らせる</td></tr></table>
+<h4>WebSocket</h4>
+<p>セッションを維持して<b>双方向のリアルタイム通信</b>。最初に<b>HTTPでハンドシェイク</b>、データフレーミングで送受信、最後にクロージングハンドシェイク。APIはW3C、プロトコルはIETF RFC6455。</p>
+{{fig:f434}}
+<h4>プロトコルバインディングとLwM2M</h4>
+{{fig:f435}}
+<p><b class="k">プロトコルバインディング</b>：サービス層のリクエスト／レスポンスを、下位の既存プロトコル（HTTP・CoAP・MQTT・WebSocket）に対応付けること。</p>
+<p><b class="k">LwM2M</b>（Lightweight M2M）：<b>OMA SpecWorks</b>が規定する<b>IoTデバイス管理</b>用プロトコル。高機能端末向けのOMA-DMを軽量化。メッセージ伝送に<b>CoAP</b>を使うRESTベース。LwM2MクライアントとLwM2Mサーバ。設定管理やファームウェア更新、データ伝送。</p>
+{{fig:f436}}`},
+{id:'4-4',title:'IoTの通信トラフィックの特性',pages:'p.164–179',html:`
+<h4>データ量の考え方</h4>
+<p>実際に伝送されるデータ量は、データそのものより<b>プロトコルの<b class="k">オーバーヘッド</b>分だけ大きい</b>。ストレージ容量、帯域、従量制の料金プランを決めるのに重要。上り（デバイス→サーバ）と下りで考え方は同じ。</p>
+{{fig:f441}}
+<table class="t"><tr><th>段階</th><th>例（教科書の計算例）</th></tr>
+<tr><td>(1) デバイス</td><td>センサ出力40バイト/秒 → 60秒おきにID付与・不要部分削除して<b>30バイト</b>を送信（1,440回/日）</td></tr>
+<tr><td>(2) ゲートウェイ</td><td>受信量＝デバイス出力×台数＝30×20＝600バイト。区切り「;」を付けて(30+1)×20＝<b>620バイト</b>を60秒ごとに送信</td></tr>
+<tr><td>(3) WAN</td><td>TCP/IPヘッダを加えて上り620+200＝<b>820バイト</b>、下り160バイト、計980バイト/回</td></tr>
+<tr><td>(4) サーバ</td><td>ゲートウェイ出力×台数＝620×100＝<b>62,000バイト</b>/60秒</td></tr></table>
+{{fig:f446}}
+<p>TCPソケット通信では、IPv4ヘッダ20バイト＋TCPヘッダ20バイト＝1パケット40バイト。スリーウェイハンドシェイク120B＋データ送信80B＋クローズ160B＝<b>ヘッダだけで360バイト</b>。少量データではヘッダの割合が大きい。</p>
+<p>使用帯域（bps）＝データサイズ（バイト）×<b>8</b>÷伝送時間（秒）。例：820バイトを1秒で送ると6,560bps。100台が同時に送ると<b>656,000bps</b>必要なので、<b>送信タイミングを分散</b>する。</p>
+<p>20台分を<b>まとめて送ると</b>、1台ずつ送る場合（390×20＝7,800バイト）に比べ、WANのデータ量は<b>約8分の1</b>（980バイト）になる。HTTPはヘッダが大きく、<b>CoAPやMQTT</b>はオーバーヘッドが小さいのでIoTに推奨。</p>
+<h4>トラフィックの留意事項</h4>
+<ul><li><b>通信速度</b>：3G・LTEは<b class="k">ベストエフォート</b>型で最低保証がない。リアルタイム性が不要ならタイムアウトを長めに。</li>
+<li><b>通信経路の確立</b>：無通信が続くと経路が開放される → 定期的な<b class="k">キープアライブ</b>パケット、閉域網のタイムアウト延長。サーバからGWを起こすには<b>SMS</b>を受信して接続する機能。</li>
+<li><b>網への負荷分散</b>：大量のデバイスが同時に接続すると<b class="k">輻輳</b>（ふくそう）。停電復旧後の一斉起動に注意。送信タイミングを分散。映像など大容量の連続送信は他ユーザに影響。</li>
+<li><b>データの再送</b>：際限なく再送すると想定外の課金。<b>再送回数の上限</b>を決め、<b>再送間隔を徐々に広げる</b>。</li></ul>
+{{fig:f448}}
+<h4>レイテンシー</h4>
+<p>リクエストから応答までの遅延時間。大部分はフィールド側の無線WAN。LTEでも最低<b>50〜200ミリ秒</b>程度の<b class="k">RTT</b>（往復時間）、無線WANで10ミリ秒を切るのは現時点で不可。<b>パケットの往復回数を減らす</b>（まとめて送る）と遅延が減る。デバイス側の処理時間（アクチュエータの物理動作、処理待ち）も見積もる。</p>
+{{fig:f449}}`}
+]},
+{ch:5,title:'IoTデバイス',sections:[
+{id:'5-1',title:'IoTデバイス',pages:'p.182–185',html:`
+<p>機器やセンサをネットワークにつなぎ、データ収集や遠隔制御を行う。</p>
+{{fig:f511}}
+<ul><li><b class="k">組込み型</b>：監視・制御対象の機器自体にネットワーク接続機能を実装。仕様や信頼性はベンダが保証。例：スマホ、Webカメラ、ネット機能付き複写機、自販機、ATM、スマートメータ、情報家電。</li>
+<li><b class="k">独立型</b>：センサやアクチュエータを用途に合わせて選び接続する（シリアル通信やIoTエリアネットワーク経由）。システムに合わせて構築できる。</li></ul>
+{{fig:f512}}
+<table class="t"><tr><th>構成</th><th>内容</th></tr>
+<tr><td>信号・データ処理部</td><td>中枢。<b>RAM</b>にセンサデータを一時記憶、<b>フラッシュメモリ</b>にアプリやミドルウェア</td></tr>
+<tr><td>入出力部</td><td>デジタル入出力（DI/DO、<b>GPIO</b>）、<b>A/D変換</b>、シリアル通信（<b>UART</b>・USB）。アクチュエータの制御には<b class="k">PWM</b>（パルス幅変調）</td></tr>
+<tr><td>ネットワーク通信部</td><td>GW経由ならZigBee・Bluetooth・Wi-Fi、直接ならEthernet・4G・5G。IoT用の低コストSIMカード</td></tr>
+<tr><td>電源管理部</td><td>山間部やウェアラブルでは<b>自立電源</b>（リチウム電池・太陽電池）。<b>スリープ機能</b>での間欠動作が効果的</td></tr></table>`},
+{id:'5-2',title:'センサの基礎',pages:'p.186–191',html:`
+<p>センサ：測定対象の物理量や化学量で電気的特性が変わる材料（<b>検出素子</b>）を使い、状態を計測する。出力は一般に<b>アナログ信号</b>。</p>
+<h4>分類</h4>
+<ul><li>検出対象：<b>物理センサ</b>（光・放射線、機械量、熱、磁気）と<b>化学センサ</b>（ガス、イオン、バイオ）。</li>
+<li>材料：半導体・セラミック・金属・高分子。材料の物性変化を使う<b>物性型</b>と、形状変化を測る<b>構造型</b>。</li>
+<li><b>パッシブ</b>（人体の赤外線を受けるだけ）と<b>アクティブ</b>（近赤外線を投光して反射を測る）。</li></ul>
+<h4>センサが使う物理効果（主なもの）</h4>
+<table class="t"><tr><th>効果</th><th>内容</th><th>例</th></tr>
+<tr><td><b>光起電力効果</b></td><td>光を当てると起電力</td><td>フォトダイオード、太陽電池</td></tr>
+<tr><td><b>光導電効果</b></td><td>光で電流が流れやすくなる</td><td>CdSセル</td></tr>
+<tr><td><b>ピエゾ抵抗効果</b></td><td>圧力で電気抵抗が変化</td><td>圧力・加速度センサ</td></tr>
+<tr><td><b>圧電効果</b></td><td>歪みで電圧が発生（逆は圧電逆効果）</td><td>圧電加速度センサ、振動ジャイロ</td></tr>
+<tr><td><b>焦電効果</b></td><td>温度変化で電荷が生じる</td><td>焦電型赤外線（人感）センサ</td></tr>
+<tr><td><b>ゼーベック効果</b></td><td>両端の温度差で電位差</td><td>熱電対、サーモパイル</td></tr>
+<tr><td><b>ホール効果</b></td><td>磁界で電流と直角方向に電圧</td><td>ホール素子</td></tr>
+<tr><td><b>磁気抵抗効果</b></td><td>磁界で抵抗が変化</td><td>MR素子</td></tr></table>
+<p>MEMS加速度センサは慣性力を電極の変位に変え<b>静電容量の変化</b>として検出する。</p>
+<h4>センサの選び方と特性</h4>
+<p>① 測定範囲・精度・応答性 ② 設置環境と測定期間 ③ 電源と通信 ④ 価格・入手性・保守。</p>
+{{fig:f521}}
+<ul><li><b>感度</b>＝出力÷入力。理論より低いと「感度のずれ」。</li>
+<li><b class="k">オフセット</b>：入力ゼロでも出力が出る値。</li>
+<li><b>直線性</b>：測温抵抗体は2次曲線、サーミスタは対数特性。</li>
+<li><b class="k">カットオフ周波数</b>：ゲインが<b>−3dB（約70%）</b>に下がる周波数。</li>
+<li><b class="k">レシオメトリック</b>：電源電圧の変化に比例して出力が変わる回路構成（ピエゾ抵抗ブリッジ、ホール素子）。</li></ul>`},
+{id:'5-3',title:'各種センサ',pages:'p.192–207',html:`
+<h4>光センサ</h4>
+<p>可視光は約360〜830nm。短いと紫外線、長いと赤外線。</p>
+<table class="t"><tr><th>センサ</th><th>特徴・用途</th></tr>
+<tr><td><b>CdSセル</b></td><td>光導電効果で抵抗が変化。可視光に感度（10luxで10〜30kΩ、暗いと1MΩ）。照度、カメラの露出</td></tr>
+<tr><td><b>フォトダイオード</b></td><td>光起電力効果。並べると画像センサ</td></tr>
+<tr><td><b>フォトトランジスタ</b></td><td>光電流を増幅、感度が高い。赤外線リモコン</td></tr>
+<tr><td><b>PIN・アバランシェフォトダイオード</b></td><td>応答が速い。光通信</td></tr>
+<tr><td><b>カラーセンサ</b></td><td>RGBのフィルタで色を識別</td></tr>
+<tr><td><b>PSD</b></td><td>光スポットの位置を検出。<b>三角測量</b>で距離測定</td></tr>
+<tr><td><b>赤外線センサ</b></td><td>人体の遠赤外線（波長約10μm）。リモコンは<b>38kHz</b>で変調</td></tr></table>
+<h4>温度・湿度センサ</h4>
+{{fig:f533}}
+<table class="t"><tr><th>センサ</th><th>原理・特徴</th></tr>
+<tr><td><b>サーミスタ</b></td><td>金属酸化物を焼結。<b>温度上昇で抵抗が大きく減少</b>。感度が良く体温計・家電・自動車</td></tr>
+<tr><td><b>白金測温体</b></td><td>抵抗が温度に<b>ほぼ比例して増加</b>（0℃で100Ω→100℃で138.51Ω）。−200〜600℃</td></tr>
+<tr><td><b>熱電対</b></td><td>異種金属の<b>ゼーベック効果</b>。両端の温度差だけで決まり工業計測向き</td></tr>
+<tr><td><b>半導体（IC）温度センサ</b></td><td>pn接合の温度特性。小型で基板実装、ICチップ自身の温度測定</td></tr></table>
+<p>湿度センサ：<b>抵抗変化型</b>（測定範囲10〜90%、電子レンジ・エアコン）と<b>静電容量型</b>（0〜100%、応答数秒、クリーンルーム）。</p>
+<h4>ひずみ・圧力センサ</h4>
+<p><b class="k">ひずみゲージ</b>：樹脂の上にジグザグの金属箔。引き伸ばされると細くなり<b>抵抗が増加</b>、圧縮で減少。微小な変化は<b class="k">ホイートストンブリッジ回路</b>で検出し<b>ストレインアンプ</b>で増幅。<b>ロードセル</b>（体重計・電子秤）、<b>トルクセンサ</b>（軸に斜めに貼る）。</p>
+{{fig:f534}}
+<p>圧力センサ：<b>ダイアフラム</b>（たわむ薄膜）の変形を測る。種類：ひずみゲージ式、<b>ピエゾ抵抗型</b>（シリコン）、静電型（キャパシタの容量変化）、共振型、光ファイバ式（血管内の圧力）。用途：気圧・水圧、自動車の吸気管、血圧計、腕時計の高度計。</p>
+<h4>加速度・ジャイロセンサ</h4>
+<p><b>加速度センサ</b>：おもり（慣性質量）を板ばね（梁）で支えた構造。検出は梁のひずみゲージ、<b>静電容量</b>変化、ピエゾ抵抗、圧電（PZT）。用途：エアバッグの衝突検知、地震・傾斜センサ、ゲーム機、慣性航法。</p>
+<p><b>ジャイロセンサ</b>：<b>角速度</b>（回転の速さ）を測る。振動ジャイロは<b class="k">コリオリ力</b>を利用。角度は積分で求めるので誤差も積分される＝<b>ドリフト精度</b>。</p>
+<table class="t"><tr><th>種類</th><th>ドリフト精度</th></tr>
+<tr><td>振動ジャイロ（水晶・シリコン）</td><td>1°/時間〜1°/分</td></tr>
+<tr><td>光ファイバジャイロ（<b>サニャック効果</b>）</td><td>1°/日〜1°/時間</td></tr>
+<tr><td>リングレーザジャイロ（サニャック効果）</td><td>1°/年〜1°/日（最も高精度）</td></tr></table>
+<h4>GNSS・超音波・磁気センサ</h4>
+<p><b class="k">GNSS</b>（全地球衛星測位システム）の一種が米国の<b>GPS</b>。衛星までの距離＝電波の到達時間×光速。受信機の時計誤差を補正するため<b>少なくとも4個</b>の衛星が必要。民間GPSの精度は約10m、<b>DGPS</b>で数m。衛星は約30基、受信できるのは約6基。トンネルでは加速度・ジャイロの慣性航法と併用。</p>
+<p><b>超音波センサ</b>：20kHz以上（可聴音は20Hz〜20kHz）。反射時間で距離、<b>ドップラー効果</b>で速度。伝搬速度は空気約<b>340m/s</b>（測定距離約10m）、水中約<b>1,500m/s</b>、鋳鉄約4,500m/s。バックソナー、魚群探知機、超音波診断（2〜5MHz）、探傷、流量計。</p>
+{{fig:f539}}
+<p><b>磁気センサ</b>：<b class="k">ホール素子</b>（InSb・InAs・Si、地磁気0.3〜0.4ガウス〜約1万ガウス）。電流の非接触測定、<b>ブラシレスDCモータ</b>の回転制御、ABS・TCSの車輪速センサ。<b>MR素子</b>は磁気抵抗効果でホール素子の<b>約10倍</b>の感度。</p>
+<h4>化学・バイオ・ウェアラブル生体センサ</h4>
+<ul><li><b>イオンセンサ</b>：<b>pHガラス電極</b>（20℃で約58mV/pH）と<b class="k">ISFET</b>（半導体技術で小型化・複合化、丈夫）。</li>
+<li><b>酸素電極</b>：白金の作用電極と銀/塩化銀の対極に0.5〜0.8V。<b>酸素透過膜</b>で妨害物質を防ぐ。<b>過酸化水素電極</b>は逆方向約0.6V、ビタミンCを防ぐ制限透過膜。</li>
+<li><b>ガスセンサ</b>：<b>酸化スズ</b>などがガスを吸着すると導電率が変化（ガス漏れ）。自動車の排ガスには<b>ジルコニア</b>（酸素イオンを通す固体電解質）の酸素センサ。ヒータで加熱。</li>
+<li><b class="k">バイオセンサ</b>：酵素・抗体・DNAの<b>分子識別機能</b>＋<b>信号変換素子</b>。酵素センサ（尿糖計＝グルコースオキシダーゼ）、免疫センサ（抗原抗体反応）、DNAセンサ（塩基の結合）。</li>
+<li><b>ウェアラブル生体センサ</b>：心電計（ホルター心電計）、脈拍計（LED光とヘモグロビンの吸収）、<b>パルスオキシメータ</b>（血中酸素飽和度）、血圧計、3軸加速度計（活動量計・転倒検出）。</li></ul>`},
+{id:'5-4',title:'アクチュエータ',pages:'p.208–211',html:`
+<p>電気・磁気・油圧・空気圧などのパワーで機械を動かす。パワートランジスタには<b>IGBT</b>やパワー<b>MOSFET</b>（パワーエレクトロニクス）。</p>
+{{fig:f541}}
+<table class="t"><tr><th>種類</th><th>特徴</th></tr>
+<tr><td><b>DCモータ</b></td><td>モータの中で<b>最も多く使われる</b>。大きな起動トルク、電圧に比例して回転数が上がる、高効率・低価格。整流子（コミュテータ）とブラシで電流の向きを変えるが、騒音・ノイズ・寿命が欠点</td></tr>
+<tr><td><b>ブラシレスDCモータ</b></td><td><b>ホール素子</b>で回転子の位置を検出し、外部回路で電流を切り替える。ブラシ不要で高信頼</td></tr>
+<tr><td><b>DCサーボモータ</b></td><td>デジタル信号で回転角度を制御。ポテンショメータで角度を検出し<b>フィードバック制御</b>。制御信号のパルス幅で角度を指定</td></tr>
+<tr><td><b>ステッピングモータ</b></td><td>秒針のように<b>一定角度ずつ</b>回る。パルス信号で<b>高精度な位置決め</b>が簡単</td></tr>
+<tr><td><b>ソレノイドアクチュエータ</b></td><td>コイル内の<b>可動鉄心（プランジャ）</b>を電磁力で直線的に動かす。応答が速い。<b>電磁弁</b>、AT車のシフトロック解除、燃料噴射。駆動回路のダイオードは逆起電圧からトランジスタを保護</td></tr></table>
+{{fig:f542}}`},
+{id:'5-5',title:'センサの信号処理',pages:'p.212–219',html:`
+{{fig:f551}}
+<p>検出素子の出力は微小なので、<b>信号前処理回路</b>（<b class="k">OPアンプ</b>＝オペアンプ）で増幅し、感度やオフセット（ゼロ点のずれ）を調整する。インテリジェント化センサ部では<b>A/D変換</b>してマイコンで処理（測定レンジ、フィルタ、補正、較正）。</p>
+<h4>信号前処理の例</h4>
+{{fig:f552}}
+<p>白金測温体（0℃で100Ω、1℃あたり約0.4Ω、100℃で約140Ω）をホイートストンブリッジ（R1＝100Ω、R2・R3＝5kΩ、E＝5V）に入れると、100℃で<b>40mV</b>の差電圧。OPアンプの<b>差動増幅回路</b>で<b>125倍</b>すれば、50℃で2.5V、100℃で5Vになる。</p>
+<h4>A/D変換</h4>
+<p>8ビット<b>逐次比較型</b>：1クロックごとにD/A変換器の出力と比べる。フルスケール1Vなら0V＝[00000000]、1V＝[11111111]、0.5V＝[10000000]。よく使われるのは<b>2重積分型</b>。</p>
+<ul><li><b>分解能</b>：デジタル化したときの最小アナログ量（8ビットならフルスケールの<b>1/255</b>）</li>
+<li><b>精度</b>：理論値との誤差</li><li><b>変換時間</b>：スタートからデジタル量が決まるまで</li><li><b>サンプリング周波数</b>：1秒間にA/D変換する回数</li></ul>
+<p>マイコン内の演算例：スケーリング（Y＝aX＋Z）、デジタルフィルタ、<b>開平演算</b>（差圧流量計 Y＝√X）、対数演算、積分（流量・電力量の積算）、周波数分析（フーリエ変換）、PID制御、<b>マルチプレクシング</b>（複数センサを時分割で計測）。付加機能：表示、通信（暗号化・認証）、電源制御、<b>診断</b>（フェールセーフ）、システムアップ（プログラム変更）。</p>
+<h4>出力回路</h4>
+<p>① アナログ伝送（0〜5V、1〜5V、<b>4〜20mA</b>）② シリアル伝送（RS232C、RS422/485）③ <b class="k">PWM</b>（パルス幅に比例させる。コンデンサで平滑するとD/A変換。LED調光・アクチュエータ）④ 無線通信。</p>
+{{fig:f554}}
+<h4>デジタルセンサ用シリアル通信</h4>
+{{fig:f555}}
+<table class="t"><tr><th></th><th><b>I2C</b>（2線式）</th><th><b>SPI</b>（3線式）</th></tr>
+<tr><td>提案</td><td><b>フィリップス</b>社</td><td><b>モトローラ</b>社</td></tr>
+<tr><td>信号線</td><td><b>SCL</b>（クロック）・<b>SDA</b>（データ）</td><td><b>SCK</b>（クロック）・<b>SDI</b>・<b>SDO</b>。複数スレーブは<b>SS</b></td></tr>
+<tr><td>速度</td><td>標準100kbps以下、ファスト400kbps、ハイスピード3.4Mbps</td><td>厳格には規定されていない</td></tr></table>
+<p>どちらもマスタ（マイコン側）とスレーブ（センサ側）の<b>同期式</b>で、<b>近距離・同一ユニット内</b>に限られる。</p>
+<h4>電源とエナジーハーベスティング</h4>
+<p>低消費電力化：ネットワーク通信と同期した<b>スリープ制御</b>、マイクロプロセッサの間欠動作、ヘッダの小さい6LoWPANやCoAP。</p>
+<p><b class="k">エナジーハーベスティング</b>：振動・温度差・室内光・電波など周りの微弱なエネルギーで発電。得られるのは<b>数十μW〜数mW</b>なので、主にセンサモジュールの駆動に使い、蓄電池と組み合わせる。</p>
+<table class="t"><tr><th>分類</th><th>方式</th><th>特長</th></tr>
+<tr><td>光発電</td><td>バルクシリコン（太陽光）／アモルファスシリコン（室内光）</td><td>大電力可能／電力が小さい</td></tr>
+<tr><td>熱発電</td><td>ゼーベック素子／圧電素子</td><td>温度差がないと低効率</td></tr>
+<tr><td>振動発電</td><td>電磁式／圧電式／静電式</td><td>小型には不向き／低コスト／小型化に向く</td></tr>
+<tr><td>電波発電</td><td>アンテナが受けた高周波</td><td></td></tr></table>`},
+{id:'5-6',title:'画像センサ',pages:'p.219–223',html:`
+{{fig:f561}}
+<p><b>CCD</b>（Charge Coupled Device）や<b>CMOS</b>カメラ。撮像素子のフォトダイオード（画素）が明暗を電荷に変換（<b>光電変換</b>）、読み出して標本化・量子化する。1次元配列は<b>ラインセンサ</b>（スキャナ）。画素数が多いと滑らかだが、同じ素子サイズでは画素が小さく感度が下がる → <b>マイクロレンズアレイ</b>で集光。カラーは3枚の素子（<b>3CCD</b>、高級品）か、色フィルタ配列で1枚（補間処理）。</p>
+<ul><li>撮像素子サイズ：フルサイズ36×24mm、1型、2/3型、1/3型。表示：VGA 640×480、フルHD 1920×1080、4K 4096×2160。</li>
+<li><b>画角</b> θ＝2×arctan{(撮像素子サイズ/2)÷焦点距離}。同じ焦点距離でも素子サイズで画角が変わる（f50mmで1/3型は約5.5度、フルサイズは40度）。</li>
+<li><b class="k">F値</b>＝焦点距離f÷レンズ口径D（f50mm・口径25mmならF2）。明るいレンズほど解像力があるがボケも大きい。</li>
+<li>熱画像センサ（赤外線）、距離画像の<b class="k">TOF</b>（Time Of Flight＝光の移動時間）方式、ステレオカメラ、Kinect。</li></ul>
+<table class="t"><tr><th>分類</th><th>入力→出力</th><th>例</th></tr>
+<tr><td>a</td><td>画像→画像</td><td>狭義の画像処理、圧縮、画質改善、CT</td></tr>
+<tr><td>b</td><td>画像→記述（メタデータ）</td><td>計測、パターン認識、OCR、検査装置、ロボット</td></tr>
+<tr><td>c</td><td>記述→画像</td><td>CG、アニメ</td></tr></table>
+<p>空間的な画像変換は、各画素に係数の<b>積和演算</b>をして鮮鋭化・エンボス・微分（エッジ抽出）などを行う。画像計測は画素数のカウント、<b>テレセントリックレンズ</b>（平行光学系）で距離の影響をなくす、<b>光切断法</b>（スリット光）で高さを測る。画像認識はHOG特徴、HLAC、<b>パターンマッチング</b>（テンプレートとの差分Rがゼロの場所を探す）、特徴空間での距離による判別。</p>`},
+{id:'5-7',title:'MEMS',pages:'p.224–229',html:`
+<p><b class="k">MEMS</b>（Micro Electro Mechanical Systems：微小電子機械システム）：<b>マイクロマシニング</b>という半導体製造技術で作るチップ。スマホの圧力・加速度センサの多くがMEMS。大面積のシリコン基板にフォトリソグラフィー・酸化・成膜・エッチングで一体形成し、<b>小型・大量・高性能</b>。回路も集積できる。</p>
+{{fig:f571}}
+<p>半導体（LSI）との違いは<b>機械構造体を持つ</b>こと。IoT向けは回路と集積しやすい<b>表面マイクロマシン</b>が主流。</p>
+<p>機能による分類：① 物理MEMS（圧力、加速度・角速度、方位、力覚）② <b>RF-MEMS</b>（マイクロ共振子、MEMSスイッチ）③ 化学MEMS（湿度、ガス、pH）④ バイオMEMS（マイクロ流路、マイクロチップ）。従来の<b>1/10〜1/1000</b>に小型化。<b>静電容量</b>を検出手段にすることが多く、<b>浮遊容量</b>（寄生容量）を小さくして高感度化。物理センサは<b>多軸化</b>が容易。</p>
+<h4>COLUMN「センサの三題噺」</h4>
+<p>国際単位系（SI）：m・s・kg・A・K・mol・cd。メートルは光が真空中を1/299,792,458秒に進む距離、秒は<b>セシウム133</b>の放射周期の91億9263万1770倍（原子時計はGNSSに使用）、kgは2019年5月20日から<b>プランク定数</b>で定義。シリコン結晶はダイヤモンド構造。光センサとして働くのは、価電子帯の電子が光のエネルギーで伝導帯へ励起されるため。RSA暗号は大きな数の<b>因数分解の困難性</b>が安全性の根拠で、量子コンピュータの<b>ショアのアルゴリズム</b>が脅威になる。</p>`}
+]},
+{ch:6,title:'IoTシステムのプロトタイピング開発',sections:[
+{id:'6-1',title:'IoTプロトタイピング開発検討概要',pages:'p.230–237',html:`
+<p><b class="k">プロトタイピング開発</b>：実働するモデルを早期に試作する手法とプロセス。製品開発の設計段階での事前検討。目的・効果：モデルの作成と検証、設計方法の妥当性の検証、一部機能の先行検証、<b>後工程での手戻り削減</b>、開発工数の削減。</p>
+<p><b class="k">PoC</b>（Proof of Concept「概念実証」）：新技術やアイデアの実現可能性を実証・検証する。違いは、PoCは<b>本開発に入る前に機能や技術の一部</b>に焦点を当てること、プロトタイピングは<b>本開発の前段階でプロジェクトの一部を先行開発</b>すること。共通点は「作りながら考え、考えながら作る」トライアンドエラー。</p>
+<h4>メイカームーブメント</h4>
+<p>3Dプリンタで筐体や歯車を短時間で試作＝<b class="k">ラピッドプロトタイピング</b>。DIY・メイカームーブメント。主なボード：</p>
+<ul><li><b>Arduino</b>：イタリアの<b>Massimo Banzi</b>らが学生向けの安価なマイコン教材として開発。オープンソースハードウェア。</li>
+<li><b>ESP32</b>：中国上海のEspressif Systems社。低コスト・低消費電力で<b>Wi-FiとBluetooth（BLE）を内蔵</b>。M5スタック、Arduino IDEで開発可。</li>
+<li><b>Raspberry Pi</b>：イギリスのRaspberry Pi財団。OSを持つ安価なコンピュータボード。ARMプロセッサ。</li>
+<li><b>Leafony</b>：トリリオンノード研究会。Arduino互換の超小型オープンソースハードウェア（NEDO委託・東京大学）。</li></ul>
+<h4>事前検討・調査段階</h4>
+<ul><li><b>目的の明確化</b>：技術・性能・品質・現場環境・サービス・消費電力・電波強度のどれを確かめるかで、ハード・ソフトや開発プロセスが変わる。</li>
+<li><b>ネット上の事前調査</b>：事例やソースコードが豊富だが、信頼できない情報もあるので取捨選択が必要。</li>
+<li><b>ゲートウェイの選択</b>（表6-1-1）：ウェアラブル→スマートデバイス、移動体（乗り物・動物）→3G/LTE/5G/LPWA、屋外固定→3G/LTE/5G/LPWA、屋内固定（<b>FEMS・BEMS・HEMS</b>）→主にLAN・Wi-Fi。</li>
+<li>ハードウェアの選定、ソフトウェア開発環境の検討（統一が望ましいが、やむを得ず多種になることも）。</li></ul>
+{{fig:f611}}
+<h4>計画・モノづくり段階</h4>
+<ul><li>電子部品・ツール・キットを先に複数購入して環境を整える。</li>
+<li>ワイヤレス通信のトポロジ（PtoP・スター・ツリー・メッシュ）を目的に応じて選ぶ。</li>
+<li>通信機器は通信量・速度・距離・消費電力・価格・電波強度で選ぶ。日本では<b class="k">技適マーク</b>（技術基準適合証明）のある機器に限られる。WANは月々の通信費と通信エリアを確認。</li>
+<li>IoTサーバとのプロトコルは、HTTPのGET/POSTより付加データの少ない<b>CoAPやMQTT</b>。</li>
+<li>クラウド連携・アプリ連携：<b>IFTTT</b>（Webサービス間の連携）、<b>Ambient</b>（データの蓄積・可視化）。</li></ul>
+<table class="t"><tr><th>形式</th><th>メリット</th><th>デメリット</th></tr>
+<tr><td><b>CSV</b></td><td>コンパクト、処理が速い</td><td>構造化データに弱い</td></tr>
+<tr><td><b>XML</b></td><td>構造化データ、長期保存、<b>トランザクション処理向き</b></td><td>処理時間がかかる、レコードが大きい</td></tr>
+<tr><td><b>JSON</b></td><td>構造化データ、長期保存、<b>エスケープ処理</b>に対応</td><td>やや処理時間がかかる、CSVより大きい</td></tr></table>
+<h4>全般の留意点</h4>
+<ul><li><b class="k">FabLab</b>（ファブラボ）：3Dプリンタなどを備えた市民工房のネットワーク。MITメディアラボ発。Fabは「Fabrication」と「Fabulous」。</li>
+<li><b>クラウドファンディング</b>：ネットで不特定多数から資金を集める。</li>
+<li><b>ハッカソン・メイカソン・アイデアソン</b>：一定期間集中して作品を作り競う共創型イベント。『Makers』（クリス・アンダーソン、2012年）。</li>
+<li>オープンソースハードウェアには、公開情報と同じもので利益を得ないという「<b>暗黙のルール</b>」。OSSはライセンス形態を確認。量産・製品化の際は特許や権利を入念に調査。</li></ul>`},
+{id:'6-2',title:'IoTプロトタイピング・ハードウェア環境',pages:'p.238–246',html:`
+<p><b class="k">オープンソースハードウェア</b>：回路図を公開したハードウェア。デファクトスタンダードは<b>2005年</b>イタリアの<b>マッシモ・バンジ</b>らによる<b>Arduino</b>（PICマイコンやH8マイコンより簡単）。<b>2012年</b>から英国Raspberry Pi財団が<b>Raspberry Pi</b>を販売。</p>
+<table class="t"><tr><th>ハードウェア</th><th>例</th><th>備考</th></tr>
+<tr><td>入力系（センサ類）</td><td>温度・湿度・光・CO₂・気圧、GPS、カメラ</td><td>アナログ／デジタル・シリアル通信</td></tr>
+<tr><td>出力系（アクチュエータ類）</td><td>モータ、スピーカ、LCD</td><td></td></tr>
+<tr><td>制御コンピュータ・マイコン</td><td>Arduino、Raspberry Pi</td><td>OSなしのマイコンとOSありのコンピュータ</td></tr>
+<tr><td>IoTエリアネットワーク無線</td><td>Wi-Fi、Wi-SUN、EnOcean、ZigBee、BLE</td><td><b>通信費は無料</b></td></tr>
+<tr><td>WAN通信機器</td><td>3G・LTE・5G、スマホ</td><td><b>通信費は有料</b></td></tr></table>
+<p>有線の接続は<b>GPIO</b>（汎用入出力、主にデジタル）、PWMアナログ入力、シリアルポート（<b>UART・I2C・SPI</b>）。無線はIoTエリアネットワークとWAN。</p>
+{{fig:f622}}
+<p>UARTとI2Cは<b>2本</b>、SPIは<b>3本</b>（SS線を除く）の信号線。GPIOのデジタル値は<b>HIGH（=1）／LOW（=0）</b>で、スイッチ・タッチセンサ・人感センサに。アナログ入力は圧力・音・光センサなど。シリアル通信は温湿度・加速度センサ、カメラ画像。</p>
+<table class="t"><tr><th></th><th>マイコンボード</th><th>コンピュータ</th></tr>
+<tr><td>例</td><td>Arduino、mbed、PIC、H8</td><td>Raspberry Pi、スマホ、PC</td></tr>
+<tr><td>OS・言語</td><td><b>OS非対応</b>、独自のC言語など</td><td>Linuxなど、Python・Java</td></tr>
+<tr><td>開発者</td><td>入門者を含む<b>メイカーレベル</b></td><td>OSを扱える<b>情報技術者レベル</b></td></tr>
+<tr><td>IoT開発</td><td>センサ接続は容易、<b>ネット接続は別モジュールが必要</b></td><td>センサ接続はやや難しいが、<b>ネット接続は容易</b></td></tr></table>
+<h4>通信部の留意点</h4>
+<ul><li><b>電源供給</b>：何年使うか、通信時・センサ取得時の消費電力から電源電力（Wh）を計算。太陽光は曇りが続くリスク。</li>
+<li><b>電波強度</b>：アンテナの指向性や遮蔽物。電波は<b>水分で減衰</b>（樹木が茂る春夏は届かないことも）。<b class="k">RSSI</b>（受信信号強度）を確認。</li>
+<li>通信距離（近距離10m・中距離100m・遠距離1km）、通信頻度とエラー処理、トポロジ。</li>
+<li><b>WAN</b>：月額料金が必要。屋外・山間部・動体ではほぼ必須。インターネットに直接つながるのが利点。IoT向けLTEとして低消費電力の<b>NB-IoTやLTE-M</b>。3Gシールド・3GIM・4GIM（Arduino用）、4GPI（Raspberry Pi用）。</li></ul>`},
+{id:'6-3',title:'IoTプロトタイピング・プログラミング事例',pages:'p.247–262',html:`
+<p>センサ・アクチュエータをArduinoなどにGPIOやシリアル通信でつなぐ事例と、ワイヤレス通信の事例。</p>
+<table class="t"><tr><th>部品</th><th>接続</th><th>ポイント</th></tr>
+<tr><td><b>人感センサ</b>（HC-SR501）</td><td>GPIO</td><td><b>焦電型赤外線センサ</b>（PIR）。生体を検知するとHIGH(1)。数百円。感度は半固定抵抗で調整</td></tr>
+<tr><td><b>温度センサ</b>（LM61BIZ）</td><td>アナログ入力</td><td>温度に比例した電圧をADCで読む。<b>t＝(Vo−600)/10</b>。−25〜+85℃</td></tr>
+<tr><td><b>温湿度センサ</b>（SHT-21）</td><td><b>I2C</b></td><td>多数のセンサを接続可。スタンバイ時最大0.15μAで長期電池駆動。<b>3.3V系</b></td></tr>
+<tr><td><b>カメラ</b>（Raspberry Pi専用）</td><td>UART・専用I/F</td><td>情報量が多いので<b>Linux搭載ボード</b>が簡便。最大800万画素。ftp・scp・rsyncで転送。<b>OpenCV</b>で画像認識</td></tr>
+<tr><td><b>LED</b></td><td>GPIO</td><td>電流制限用の<b>抵抗</b>を直列に（3.3Vで330Ω、5Vで1kΩ程度）。なしだと破損。mbedの例</td></tr>
+<tr><td><b>サーボモータ</b></td><td>PWM</td><td>指定した角度で回転。Arduinoの標準ライブラリ<b>Servo.h</b></td></tr>
+<tr><td><b>LCD</b></td><td><b>I2C</b></td><td>電源とGND含め4本。SCL・SDAを抵抗で<b>プルアップ</b>（入力がないときHiにして回路を安定）</td></tr></table>
+<p>Arduinoのプログラムは、一度だけ呼ばれる<b>setup()</b>と、繰り返し呼ばれる<b>loop()</b>。<code>digitalRead</code>・<code>digitalWrite</code>・<code>analogRead</code>・<code>Serial.begin(9600)</code>（9600bps）・<code>delay(1000)</code>（1秒）。</p>
+<p>センサには5V駆動と3.3V駆動があり、近年は低消費電力化で<b>3.3V</b>が増加。Arduino UNOは5V系だが、3.3V系センサのHIGH出力が2.7V以上なら直接つなげる。</p>
+<h4>ワイヤレス通信の事例</h4>
+<p>以前は<b class="k">ATコマンド</b>（通信機器の制御・設定用の簡易な命令）で難しかったが、簡易化したファームウェアで入門者も扱えるように。多くは<b class="k">UART</b>経由で制御。</p>
+<ul><li><b>TWE-Lite</b>（モノワイヤレス社）：2.4GHzの超小型無線モジュール。購入時のファームでGPIOやシリアル通信。PtoP・スター・ツリー。<b>プログラムなしでも</b>センサネットワークを構築できる。受け取るデータは文字列なので分解して数値化。</li>
+<li><b>XBee</b>（Digi International社）：<b>ZigBee</b>モジュール。屋内40m・屋外120m、スリープ機能。トポロジはPtoP・メッシュ・スター。<b>ATモード</b>（透過）と<b>APIモード</b>があり、センサネットワークではAPIモード。</li>
+<li><b>3G通信モジュール</b>（3GIM）：データ量が少なく安価なSIMのニーズでIoTではまだ3Gも活用。事業者のエリア内ならどこでもネット接続。HTTP GET/POSTでクラウド（M2X）に送信。</li></ul>`},
+{id:'6-4',title:'IoTプロトタイピング・ソフトウェア環境',pages:'p.262–268',html:`
+<p>開発環境は ① デバイス側の組込みソフト ② サーバ（クラウド）側 ③ スマートデバイス側 の3つ。</p>
+<table class="t"><tr><th>デバイス</th><th>特徴</th><th>言語・環境</th></tr>
+<tr><td><b>Arduino</b></td><td>前提知識なしで使える。拡張ボード＝<b>シールド</b>。PC上の<b>クロス開発</b></td><td>C/C++（Arduino言語）、Arduino IDE、S4A</td></tr>
+<tr><td><b>Raspberry Pi</b></td><td>最低限のLinux知識。HDMIやUSBで単独利用可</td><td>Python、JavaScript、Shell、C/C++</td></tr>
+<tr><td><b>mbed</b></td><td>上の二つの中間。<b>ARM Cortex-M</b>。<b>Webサイト上で編集・ビルド</b>できる</td><td>C++</td></tr></table>
+<table class="t"><tr><th>サーバ側言語</th><th>特徴</th></tr>
+<tr><td><b>PHP</b></td><td>最も普及。<b>LAMP</b>（Linux＋Apache＋MySQL＋PHP）。ブラウザ側はJavaScriptが必要</td></tr>
+<tr><td><b>JavaScript</b></td><td><b>node.js</b>で1台が多数と同時通信。ブラウザ側も含め1言語。コールバック型で大規模開発はルールが必要</td></tr>
+<tr><td><b>Ruby</b></td><td>日本で開発。純粋なオブジェクト指向。可読性が高い</td></tr></table>
+<h4>デバイス・GW・サーバ間の通信</h4>
+<p>デバイス–GW間（ZigBee・BLE・Wi-SUNなど）は短時間で送るため<b>独自の固定長電文</b>（ZigBeeは1パケット最大100バイト程度）。デバイス–サーバ間は<b>HTTPやMQTT</b>などの標準規格。HTTPは無駄な部分が多い（時刻と温度だけで334バイト）。</p>
+{{fig:f642}}
+<p><b class="k">MQTT</b>：IBM社が開発し<b>OASIS</b>で国際標準化。<b>パブリッシュ／サブスクライブ型</b>で双方向・1対n。<b>QoS</b>（到達保証）と<b>will</b>（接続が切れたら通知）。<b>常にコネクションを張る</b>のでヘッダを毎回送らずに済み、通信量が劇的に減る。秘匿したいときは<b>TLS</b>で暗号化（HTTP＋TLS＝HTTPS）。</p>
+<p>スマートデバイス向けWebサービス：<b>IFTTT</b>（イフト：Webサービスを連携し、条件でアクションを起こす）、<b>Ambient</b>（IoTデータの蓄積・可視化、無償、Python用ライブラリ）。</p>`},
+{id:'6-5',title:'プロトタイピング開発における課題・対策',pages:'p.269–277',html:`
+<h4>センサ関連</h4>
+<ul><li><b>精度・誤差・誤動作</b>：個体差、電源電力、配線の長さ、取得間隔。光センサは太陽光と屋内照明で誤差の幅が違う。対策は前後のデータとの比較、<b>数回取得して平均</b>、最大最小を除いた平均、中間値。ジャイロは長時間で<b>ドリフト誤差</b>。</li>
+<li><b>電源供給</b>：CO₂センサやGPSは消費電力が大きい → 併用を避け、<b>スリープ機能</b>で測りたいときだけ電源を入れる。</li>
+<li><b>取得間隔</b>：温湿度は数十秒〜数分、人感・加速度は数秒〜1秒に数回、河川水位・積雪は1時間〜1日。変化があるときだけ送る、上昇時は間隔を短く。</li>
+<li><b>取得時刻</b>：取得時刻とアップ時刻は違う。正確な時刻が必要ならデバイスで取得しSDメモリに保存。</li>
+<li><b class="k">キャリブレーション</b>（初期調整）：特にジャイロやCO₂センサ。電源投入時や定期的に行う。</li></ul>
+<h4>電源・環境・ボード・通信</h4>
+<ul><li>全部品の最大消費電力を計算。太陽光は地域の<b>最長曇り日数</b>。容量が下がったら通信を控え内部メモリに蓄える。</li>
+<li>ビニールハウスは直射日光・湿度100%近く・50℃超。低温ではバッテリの放電容量が小さい。温湿度・CO₂センサは<b>風が流れる場所</b>（推奨5m/秒）に。</li>
+<li>センサ取得だけならマイコン、高度な制御はOSを持つボード。<b>親機をコンピュータボード、子機をマイコンボード</b>にする併用も。</li>
+<li>電波強度や電池電圧を数値で送り、閾値を下回ったら<b>電池交換を促すメール</b>を自動送信。入出力の通信速度の違いで文字化け → 待機時間を調整。</li>
+<li>遠隔地のデバイス：<b>ソフトウェア・リセット</b>と<b>ハードウェア・リセット</b>（自動で電源On/Off）、遠隔からのプログラム書換え。</li>
+<li>無償クラウドの制限：デバイス数・データ総数・連続送信の間隔。Twitterは同じ内容を連続で送るとエラー。</li></ul>
+<p>COLUMN（試作から量産化まで）：ハード試作3回、実環境で3か月以上稼働。量産化の課題はセキュリティ、固有番号管理、SIMとデバイスの連携管理。デバイスIDを通信モジュールの<b>IMEI</b>から割り当て。稼働しなかった原因は配線ミスやバッテリの劣化。</p>`}
+]},
+{ch:7,title:'IoT情報セキュリティ',sections:[
+{id:'7-1',title:'IoTにおける情報セキュリティ',pages:'p.280–287',html:`
+<p>IoTデバイスは2025年に世界で<b>440億台</b>超。調査（HPE 2015）では<b>90%</b>が個人情報を保有、<b>10台中6台</b>が脆弱なWebインタフェース、<b>80%</b>が不十分なパスワード、<b>70%</b>が暗号化されていないネットワーク。アクチュエータは遠隔から不正操作される脅威もある。</p>
+<h4>セーフティとセキュリティ</h4>
+<p><b class="k">セーフティ</b>（機能安全）：誤動作や事故で人や環境に被害を与えない設計（例：エアバッグ）。<b class="k">セキュリティ</b>：不正アクセスや改ざんへの対策。2015年に米国の自動車が<b>ハッキングで遠隔操作</b>できると指摘され100万台以上リコール → サイバー攻撃がセーフティを脅かす。両分野の技術者の協力が必要。</p>
+{{fig:f712}}
+<h4>情報セキュリティの分類と3要件</h4>
+{{fig:f713}}
+<p><b>物理セキュリティ</b>：建物・設備の防災・防犯、データ保存、電源・通信環境（SIMカード盗難など）。<b>論理セキュリティ</b>：<b>システムセキュリティ</b>（暗号・認証・アクセス制御）と<b>人的セキュリティ</b>（セキュリティポリシー、教育・訓練）。</p>
+<table class="t"><tr><th>要件</th><th>意味</th><th>対策</th></tr>
+<tr><td><b class="k">機密性</b>（Confidentiality）</td><td>許可された者だけがアクセスできる</td><td>暗号化、認証、アクセス制御</td></tr>
+<tr><td><b class="k">完全性</b>（Integrity）</td><td>破壊・改ざんされていない</td><td>ハッシュ関数、デジタル署名</td></tr>
+<tr><td><b class="k">可用性</b>（Availability）</td><td>必要なときに中断なく使える</td><td>機器やネットワークの二重化</td></tr></table>
+<p>企業の情報システムは機密性重視の「<b>CIA</b>」、電力・プラント・工場などの制御システムは可用性最優先の「<b>AIC</b>」。</p>
+<h4>リスクへの対処</h4>
+<p>リスク＝不正行為で生じる「被害の不確実性」。「<b>発生のしやすさ</b>」と「<b>被害の深刻さ</b>」で考える。</p>
+{{fig:f714}}
+<table class="t"><tr><th>対処</th><th>状況</th><th>内容</th></tr>
+<tr><td><b>回避</b></td><td>発生しやすく被害が大きい</td><td>機能の削除、開発の取りやめ</td></tr>
+<tr><td><b>保有</b></td><td>発生しにくく被害が小さい</td><td>許容範囲として受け入れる</td></tr>
+<tr><td><b>移転</b></td><td>発生しにくいが被害が大きい</td><td>他社の製品・システムに置き換え</td></tr>
+<tr><td><b>低減</b></td><td>中間</td><td>発生しやすさや深刻度を下げる対策</td></tr></table>
+<p>低減の例：<b class="k">フールプルーフ</b>（知識がなくても誤操作で事故にならない。ユーザ権限を最小に）、<b class="k">フォールトトレランス</b>（一部に障害が出ても全体は止めず、機能を縮小してでも稼働を続ける）。</p>
+<h4>ゼロトラスト</h4>
+<p>「ネットワークの通信は<b>信頼できない</b>」前提で、すべてを検査しログを取る。<b>Forrester Research社が2010年</b>に提唱。背景：ファイアウォールやIDS/IPSの境界防御だけでは不十分、クラウド利用で内外の境界があいまい、テレワークの増加、内部不正。対策：すべての通信を検証、すべてのログを残す、内部からの攻撃も防ぐ、デバイスごとの対策。</p>`},
+{id:'7-2',title:'脅威と脆弱性',pages:'p.288–291',html:`
+<h4>不正アクセス</h4>
+<ul><li><b class="k">ネットワークスキャン</b>：機器の製品名・バージョン・IPアドレス・稼働サービスを特定。<b>ポートスキャン</b>で通信可能なポートを探し、<b>バナー情報</b>（接続時にアプリの種類やバージョンを知らせるメッセージ）からセキュリティホールを探す。警察庁によると<b>Telnet（ポート23）</b>への不正アクセスが増え、ルータ・ネットワークカメラなどLinux組込み機器が標的。ツール<b>nmap</b>。対策はファイアウォールのフィルタリング。</li>
+<li><b class="k">パスワードクラック</b>：<b>ブルートフォース攻撃</b>（全組合せ）、ユーザ情報からの推測、<b>辞書攻撃</b>。対策：アカウントロック、ワンタイムパスワード、生体認証。IPA「情報セキュリティ10大脅威 2024」ではID/パスワードの使い回し＝「人の脆弱性」。</li>
+<li>事例：複合機の80番ポート開放、監視カメラのデフォルトパスワード。<b>2009年の「SHODAN」</b>はネット接続機器を検索できる（管理者の確認にも悪用にも使える）。</li></ul>
+<h4>バッファオーバーフロー</h4>
+<p>C言語は組込みで最も使われるが、メモリを直接操作するのでスキルの差が出る。バッファ（データ保存領域）のサイズを超えたデータで<b class="k">バッファオーバーフロー</b>（BOF）が起き、管理者権限の奪取やマルウェアのダウンロードにつながる。対策：利用者はセキュリティパッチ、開発者は<b>gets・strcpy</b>（サイズをチェックしない）などの関数を使わない、入力長のチェック。Javaは<b>ガーベジコレクション</b>でBOFの懸念が少ない。試験工程では<b class="k">ファジング</b>（問題を起こしそうなデータを大量に送り込んで脆弱性を見つける）。</p>
+<h4>マルウェア</h4>
+<table class="t"><tr><th>種類</th><th>特徴</th></tr>
+<tr><td><b>ウイルス</b></td><td>他のファイルに感染して増殖（自己伝染・潜伏・発病）</td></tr>
+<tr><td><b>ワーム</b></td><td>他のファイルに感染せず<b>単体で増殖</b></td></tr>
+<tr><td><b>トロイの木馬</b></td><td>正常なプログラムに見せかけて意図しない動作</td></tr>
+<tr><td><b>ボット</b></td><td>感染機器をネットワーク経由で<b>遠隔操作</b></td></tr>
+<tr><td><b>スパイウェア</b></td><td>知らない間に個人情報などを収集・送信</td></tr></table>
+{{fig:f722}}
+<p><b class="k">標的型攻撃</b>：特定の組織に合わせたマルウェアを取引先を装ったメールで送る。<b>C&Cサーバ</b>（Command & Control：攻撃者がマルウェアに指令を出すサーバ）から遠隔操作。対策は<b>多層防御</b>。</p>
+<p><b class="k">Stuxnet</b>（2010年）：イランの核燃料施設を稼働不能にした。<b>シーメンス社製SCADA</b>が標的、<b>USBメモリ</b>経由で感染しWindowsの脆弱性で制御プログラムを書き換えた。制御システムは汎用OS化・IP化が進み、可用性優先でパッチ未適用が多い。経産省は2011年にタスクフォース、<b>IEC 62443-2-1</b>を推進。</p>`},
+{id:'7-3',title:'セキュリティ対策技術',pages:'p.292–297',html:`
+<p><b>多層防御</b>：入口対策、出口対策、データ保護。対策技術：認証、暗号化、デジタル署名、<b>耐タンパー性</b>、アクセス制御、侵入検知、ログ・監視。<b class="k">CSIRT</b>：インシデント発生時に情報を集約し対応する専門組織。</p>
+<h4>認証</h4>
+<ul><li><b>パスワード認証</b>：単純なものを禁止、定期更新、再利用禁止。IoTでパスワードが使えない場合はデジタル署名。</li>
+<li><b>ICチップ認証</b>：接触型（SIMカード）と非接触型（乗車カード、FeliCaの社員証）。紛失時の無効化手続きが必要。</li>
+<li><b>生体認証</b>：指紋・顔・声紋・<b>虹彩</b>（年齢で変化しない）・静脈。誤りは「他人受入れ」と「本人拒否」。<b class="k">FIDO</b>：公開鍵暗号と生体認証を組み合わせた<b>パスワードレス</b>認証の標準。</li></ul>
+<h4>暗号化</h4>
+<p>元のデータ＝<b>平文</b>（ひらぶん）、戻すこと＝<b>復号</b>。</p>
+<table class="t"><tr><th></th><th>共通鍵暗号</th><th>公開鍵暗号</th></tr>
+<tr><td>鍵</td><td>暗号化と復号で<b>同じ鍵</b></td><td>公開鍵で暗号化、<b>秘密鍵</b>で復号</td></tr>
+<tr><td>代表</td><td>DES（旧）→ <b>AES</b>（推奨）</td><td><b>RSA</b></td></tr>
+<tr><td>課題</td><td>n人で<b>n(n−1)/2個</b>の鍵が必要、配布が難しい</td><td>演算が複雑で時間がかかる</td></tr></table>
+<p>本文は共通鍵、共通鍵の受け渡しは公開鍵で行う<b>ハイブリッド方式</b>（SSLなど）。</p>
+{{fig:f732}}
+<h4>デジタル署名</h4>
+<p><b class="k">ハッシュ関数</b>：任意長の入力から<b>固定長</b>の値を出す。性質は<b>一方向性</b>、第2原像計算困難性、<b>衝突困難性</b>。</p>
+{{fig:f733}}
+<p>送信者は平文のハッシュ値を<b>自分の秘密鍵</b>で暗号化して署名し、平文と送る。受信者は<b>送信者の公開鍵</b>で署名を復号し、自分で計算したハッシュ値と一致すれば「改ざんなし・本人から」。デバイス認証にも使える（サーバが送った乱数にデバイスが署名）。</p>
+<h4>セキュリティプロトコル</h4>
+<p><b>SSL</b>（Secure Socket Layer）：WebのHTTPS。修正不能な脆弱性があり事実上使用禁止 → 後継の<b class="k">TLS</b>（SSL/TLSと併記）。拠点間はIPsec。ローエンドマイコンでは暗号化が難しいので、閉域網で平文を送りクラウド側でHTTPSにする方法も。</p>`},
+{id:'7-4',title:'IoTのセキュリティ対策',pages:'p.298–303',html:`
+{{fig:f741}}
+<table class="t"><tr><th>対策</th><th>内容</th></tr>
+<tr><td><b class="k">耐タンパー性</b></td><td>盗まれても解析されにくい。樹脂で充填、想定外の信号でメモリ自動消去。鍵を守る専用ハード<b>HSM</b>、TCGの<b>TPM</b></td></tr>
+<tr><td><b class="k">セキュアブート</b></td><td>電源投入時にソフトが正規品か検証してから起動。もとは<b>UEFI</b>（BIOSに代わる標準）の機能</td></tr>
+<tr><td><b>ファイアウォール</b></td><td>IPアドレス・TCP/UDP・ポート番号のルールでパケットを通過・拒否</td></tr>
+<tr><td><b>IDS／IPS</b></td><td><b>IDS</b>は攻撃を検知（NIDS＝ネットワーク型、HIDS＝ホスト型）、<b>IPS</b>は遮断まで行う</td></tr>
+<tr><td><b class="k">WAF</b></td><td>Webアプリの脆弱性を狙う攻撃（<b>クロスサイトスクリプティング</b>、<b>SQLインジェクション</b>）をHTTP通信を分析して防ぐ</td></tr>
+<tr><td><b>VPN</b></td><td>公衆網上の仮想専用網。インターネットVPN（<b>IPsec-VPN</b>＝ネットワーク層で暗号化／<b>SSL-VPN</b>＝上位層、HTTPS対応アプリなら簡単）とIP-VPN</td></tr>
+<tr><td><b>マルウェア対策</b></td><td>パターンファイル（ブラックリスト）。発見前の攻撃＝<b class="k">ゼロデイ攻撃</b>。アプリが限定的なIoTでは<b>ホワイトリスト方式</b>（登録したものだけ実行）</td></tr>
+<tr><td><b>無線LANの暗号化</b></td><td>WEP（RC4、脆弱）→ <b>WPA</b>（2002年、TKIPで鍵を定期更新、MICで完全性）→ <b>WPA2</b>（2004年、<b>AES</b>）→ <b>WPA3</b>（2018年）</td></tr></table>
+<p>DMZ（非武装地帯）：Web・DNS・メールなどの公開サーバを置く区画。</p>
+<h4>留意点</h4>
+<p>数百円のセンサ一つ一つの暗号化は非現実的 → <b>エンドツーエンド</b>で全体を見渡す。企画・設計段階から対策を組み込む＝<b class="k">セキュリティ・バイ・デザイン</b>（後付けは費用が増える）。デバイスの寿命は<b>5〜10年</b>と長く、ネットワーク経由の安全なソフト更新が必要。</p>
+<h4>ガイドライン</h4>
+<p>IPA「<b>つながる世界の開発指針</b>」（2016年3月）：<b>17の指針</b>を 方針・分析・設計・保守・運用 に整理。例：安全安心の基本方針を策定、内部不正やミスに備える、守るべきものを特定、つながる相手に迷惑をかけない設計、出荷後もリスクを把握し情報発信。</p>
+<p>IoT推進コンソーシアム（総務省・経産省）「<b>IoTセキュリティガイドライン Ver1.0</b>」（2016年7月）：方針・分析・設計・構築/接続・運用/保守の<b>5つの指針</b>＋一般利用者のルール（サポートのない機器を買わない、初期設定に気をつける、使わない機器は電源を切る、手放すときはデータを消す）。</p>`},
+{id:'7-5',title:'標準化動向と法制度',pages:'p.304–309',html:`
+<table class="t"><tr><th>規格</th><th>内容</th></tr>
+<tr><td><b>IEC 61508</b></td><td>セーフティ（機能安全）の基本安全規格</td></tr>
+<tr><td><b class="k">ISO/IEC 27001</b>（ISMS）</td><td>情報セキュリティマネジメントシステム。英国<b>BS 7799</b>がもと。2005年ISO化、2006年JIS Q 27001。<b>PDCAサイクル</b>。認証はJIPDEC・JAB</td></tr>
+<tr><td><b>ISO/IEC 27017</b></td><td>クラウドサービス向け。ISMS認証が前提の<b>アドオン認証</b></td></tr>
+<tr><td><b class="k">IEC 62443-2-1</b>（CSMS）</td><td>産業用制御システム向け。<b>2014年7月に日本が世界に先駆けて</b>認証開始。ISMSの「C-I-A」に対し、サービス中断を避ける「<b>A-I-C</b>」。HSE（健康・安全・環境）</td></tr>
+<tr><td><b>MISRA C</b></td><td>1998年英国MISRAによる自動車分野のC言語コーディングガイドライン。最新は2023年版</td></tr>
+<tr><td><b>ISO/IEC 15408</b></td><td>セキュリティ評価基準</td></tr></table>
+<p><b>oneM2Mのセキュリティ</b>：共通サービスエンティティ（CSE）の機能。識別と認証、認可、ID管理、セキュリティ・アソシエーション、機微データ処理、セキュリティ管理の<b>6つ</b>。アクセス制御方針（ACP）。</p>
+<h4>個人情報保護法</h4>
+<p><b>2003年5月</b>成立。個人情報＝生存する個人の情報で特定の個人を識別できるもの。スマートメータの使用量から在宅・外出がわかる → 設計段階から保護する<b class="k">プライバシー・バイ・デザイン</b>。</p>
+<table class="t"><tr><th>改正</th><th>主な内容</th></tr>
+<tr><td>2015年</td><td>5,000人分以下の小規模事業者も対象、<b>匿名加工情報</b>制度、<b>個人情報保護委員会</b>の新設</td></tr>
+<tr><td>2020年</td><td>利用停止・消去等の請求権の拡充、<b>漏えい時の委員会報告と本人通知の義務化</b>、<b>仮名加工情報</b>制度</td></tr>
+<tr><td>2021年</td><td>民間・国・独立行政法人・地方公共団体のルールを統合</td></tr></table>
+<h4>サイバーセキュリティ基本法</h4>
+<p><b>2014年11月</b>制定（2014年度の政府機関への脅威は約399万件＝約8秒に1回）。内閣に<b>サイバーセキュリティ戦略本部</b>、内閣官房に<b class="k">NISC</b>（内閣サイバーセキュリティセンター、2015年1月）。2015年9月のサイバーセキュリティ戦略で「安全なIoTシステムの創出」。</p>
+<h4>COLUMN：IoT製品のセキュリティ適合性評価制度</h4>
+<p>NICTの<b>NICTER</b>がダークネット（未使用のIPアドレス空間）で攻撃を観測。2023年はサイバー攻撃関連通信が前年比18%増。原因はTelnet経由の攻撃、初期パスワードのまま、処理能力の制限、<b>踏み台</b>（DDoS）。制度は任意で、<b>☆1</b>（共通の最低限）・<b>☆2</b>（製品類型別）は<b>自己適合宣言</b>、<b>☆3以上は第三者認証</b>。PC・スマホは対象外。2025年3月頃から開始予定。</p>`}
+]},
+{ch:8,title:'IoTシステムの開発・運用・保守上の留意点',sections:[
+{id:'8-1',title:'ソフトウェア開発手法',pages:'p.312–315',html:`
+<table class="t"><tr><th>手法</th><th>特徴</th></tr>
+<tr><td><b class="k">ウォーターフォール型</b></td><td>最初に計画をしっかり立てる<b>計画駆動型</b>。工程を順番に完了し、<b>前の工程に戻らない</b>前提</td></tr>
+<tr><td><b class="k">アジャイル型</b></td><td>短い開発サイクルを繰り返し、ユーザニーズを確認しながら迅速・適応的に開発</td></tr>
+<tr><td><b>プロトタイプ型</b></td><td>試作品をユーザに見せながら進め、完成イメージを共有</td></tr>
+<tr><td><b>スパイラル型</b></td><td>小さな単位で開発とテストを繰り返す。アジャイル型とプロトタイプ型の双方を取り入れた手法</td></tr></table>
+<p>判断基準は<b>仕様変更の有無</b>。変更がない→ウォーターフォール（発電所、ダム、要件が明確な金融、大規模）、変更がありうる→アジャイル（Webサービス、スマホアプリ、スタートアップ、創薬・医療）。</p>
+{{fig:f811}}
+<p>大規模化に伴う管理手法＝<b class="k">PMBOK</b>（ピンボック、米国PMIが1986年に初版）。第6版はQCD（品質・費用・納期）が目標、<b>2021年の第7版</b>では「<b>価値の提供</b>」に変更。</p>
+<h4>アジャイル</h4>
+<p>流派：<b>スクラム</b>（チーム一丸）、<b>XP</b>（Extreme Programming）、<b>リーン</b>（トヨタのカンバン方式）。<b>2001年「アジャイルソフトウェア開発宣言」</b>：</p>
+<ul><li>プロセスやツールよりも<b>個人と対話</b>を</li><li>包括的なドキュメントよりも<b>動くソフトウェア</b>を</li><li>契約交渉よりも<b>顧客との協調</b>を</li><li>計画に従うことよりも<b>変化への対応</b>を</li></ul>
+{{fig:f814}}
+<p>PoC（概念実証）で実現可能性と投資対効果を確かめてから、<b class="k">エコシステム</b>（さまざまな企業が連携し技術やノウハウを共有する仕組み）で本開発・事業展開。アジャイルの1サイクルは<b>2〜4週間</b>。優先度の高い機能から抽出し、タスクに分解して開発する。</p>`},
+{id:'8-2',title:'システム開発・運用の自動化手法',pages:'p.316–321',html:`
+{{fig:f821}}
+<p><b class="k">DevOps</b>（Development＋Operation）：開発チームと運用チームの連携。運用側は機能・品質・セキュリティ・機械学習モデルの更新などを要求仕様として出す。</p>
+<p><b class="k">CI/CD</b>：<b>継続的インテグレーション</b>（CI：コード変更を自動でビルド・テストし共通のリポジトリに統合。開発者向け）と<b>継続的デリバリー／デプロイメント</b>（CD）。デリバリーは自動テストしてリポジトリへ、本番環境へは運用チームが反映。デプロイメントはリポジトリから<b>本番環境へ自動リリース</b>。本書ではCDをCIの拡張として扱う。</p>
+<p><b>ハイブリッド開発</b>：基本設計・総合テストが得意なウォーターフォールと、詳細設計・ユーザニーズ抽出・単体テストが得意なアジャイルの組合せ。</p>
+<p><b class="k">MLOps</b>：機械学習モデルを使うシステムの開発〜運用。本稼働後に環境変化で<b>精度が劣化</b>するので、精度のモニタリング、更新通知、特徴量の見直し、<b>再学習</b>、再テスト＆デプロイを開発段階から組み込む。</p>
+<p><b class="k">DevSecOps</b>：セキュリティ対策を開発〜運用に組み込む。継続的な監視、パッチの迅速な適用、対策の自動化。</p>`},
+{id:'8-3',title:'BCP',pages:'p.322–323',html:`
+<p><b class="k">BCP</b>（Business Continuity Plan「事業継続計画」）：災害・事故・疫病・社会的混乱・自社内の事故で通常業務ができなくなったとき、<b>業務を短期間で復旧</b>して事業を続けるために事前に作る計画。<b>防災計画ではない</b>。ユーザにも提供事業者にも、事業の縮小や撤退を避けるうえで重要。</p>
+<p>想定：大災害（地震・豪雨）、事故（大規模停電・火災）、サイバー攻撃を含むテロ、パンデミック、自社内の事故（大規模な個人情報漏えい）。</p>
+<p>IoTのBCPの特徴：ヘルスケアは生命に直結、エネルギーや運輸・物流は社会インフラ → <b>優先度付け</b>と日常の準備（バックアップ、二重化）。センサやデバイスの数が膨大で、農林業や鉱業では<b>広範囲に点在</b>するので、従来のICT産業とは違った視点が必要。</p>`},
+{id:'8-4',title:'CCライセンス',pages:'p.324–325',html:`
+<p>IoTでも映像・画像・音声・文書を扱う（ドライブレコーダーの事故映像、監視カメラ映像など）ので著作権者の許可が必要。著作権は<b>創作した時点で自動的に発生</b>する「著作物を独占的に利用できる権利」。"All rights reserved"＝すべての権利を主張。私的使用の複製や公正な引用などは例外。</p>
+<p><b class="k">CCライセンス</b>（クリエイティブ・コモンズ・ライセンス）：著作者が利用条件を表示し、利用者は条件の範囲内なら<b>都度許可を得ずに</b>複製・再配布できる。著作者は著作権を保持したまま作品を流通させられる。</p>
+<table class="t"><tr><th>条件</th><th>意味</th></tr>
+<tr><td><b>表示（BY）</b></td><td>原作者のクレジット（氏名・タイトル）を表示</td></tr>
+<tr><td><b>非営利（NC）</b></td><td>営利目的で利用しない</td></tr>
+<tr><td><b>改変禁止（ND）</b></td><td>元の作品を改変しない</td></tr>
+<tr><td><b>継承（SA）</b></td><td>改変したら元と同じライセンスで公開</td></tr></table>
+<p>組合せは<b>6種類</b>（すべてBYを含む）：BY／BY-SA／BY-ND／BY-NC／BY-NC-SA／BY-NC-ND。</p>
+{{fig:f842}}
+<p>2002年に米国の法学者<b>ローレンス・レッシグ</b>を中心に発表。2014年には約8億8,200万作品（Flickr約3億、Wikipedia約3,400万、YouTube約1,000万）。日本の文化庁は普及推進を支援する立場。</p>`}
+]}
+];
+
+const QS=[];
+function Q(sec,q,c,e,fig){QS.push({sec,q,c,e,fig});}
+/* ---------- 4-1 (22) ---------- */
+Q('4-1','電波法で「電波」と定義されているのは、何Hz以下の電磁波か。',
+['300万MHz（3,000GHz）以下','300MHz以下','3GHz以下','30GHz以下','300GHz以下'],
+'電波法では、電波を300万MHz（＝3,000GHz）以下の電磁波と定めている。');
+Q('4-1','自由空間における電波の伝搬損失について正しいものはどれか。',
+['周波数および距離の2乗に比例する','周波数に反比例し、距離に比例する','周波数に関係なく距離だけで決まる','周波数の2乗に反比例する','距離に関係なく周波数だけで決まる'],
+'自由空間では、伝搬損失は周波数および距離の2乗に比例する。周波数が高いほど損失は大きくなる。');
+Q('4-1','図の（ア）に入る、周波数が「高い」電波の特性の組み合わせとして正しいものはどれか。',
+['伝搬損失が大きく、直進性が強く、情報伝送容量が大きい','伝搬損失が小さく、回り込みやすく、アンテナが大きい','伝搬損失が小さく、直進性が強く、情報伝送容量が小さい','伝搬損失が大きく、回り込みやすく、アンテナが大きい','透過損失が小さく、情報伝送容量が小さい'],
+'周波数が高いほど、伝搬損失・透過損失が大きく、直進性が強く回り込みにくく、情報伝送容量が大きく、アンテナは小さくなる。',['f411',{l2:'ア'}]);
+Q('4-1','図の（ア）に入る、IoTエリアネットワークで主に使われる周波数帯はどれか。',
+['UHF（極超短波）','LF（長波）','MF（中波）','HF（短波）','EHF（ミリ波）'],
+'IoTエリアネットワークではUHF帯が主に使われる。最近は遠くまで届く1GHz以下（Sub-GHz）帯も注目されている。',['f411',{uhf:'ア'}]);
+Q('4-1','移動すると電波の強さがマルチパスによって大きく変動する、移動通信に特有の現象を何というか。',
+['フェージング','ダイバーシティ','ハンドオーバー','キャリアアグリゲーション','ホッピング'],
+'移動にともなう電波強度の変動をフェージングという。約1/4波長ごとに強弱が繰り返され、周波数が低いほど間隔が長い。');
+Q('4-1','フェージング対策として、複数のアンテナを離して配置し受信信号を合成する方法はどれか。',
+['ダイバーシティ','ビームフォーミング','マルチホップ','フレネルゾーン','チャネルボンディング'],
+'複数のアンテナを離して配置し受信信号を合成するのがダイバーシティである。');
+Q('4-1','ISMバンドの代表的な周波数帯の組み合わせとして正しいものはどれか。',
+['13.56MHz帯・2.45GHz帯・5.8GHz帯','920MHz帯・2.45GHz帯・28GHz帯','13.56MHz帯・920MHz帯・3.7GHz帯','315MHz帯・400MHz帯・1200MHz帯','4.5GHz帯・28GHz帯・60GHz帯'],
+'ISM（Industry Science Medical）バンドの代表は13.56MHz帯・2.45GHz帯・5.8GHz帯。日本の920MHz帯はISMではなく特定目的に割り当てられている。');
+Q('4-1','総務省が指定した周波数・方式で、技術基準適合証明（技適マーク）を取得すれば免許不要で使える無線局はどれか。',
+['特定小電力無線局','微弱無線局','簡易無線局','アマチュア無線局','基幹放送局'],
+'特定小電力無線局は総務省が指定した周波数・方式・用途で、技適を取得すれば免許が不要である。微弱無線局は電波が著しく微弱なため技適がなくても免許不要。');
+Q('4-1','図の（ア）に入る、1つのゲートウェイに各デバイスが接続されるトポロジはどれか。',
+['スター型','ツリー型','メッシュ型','ポイント・ツー・ポイント型','リング型'],
+'中央のゲートウェイに各デバイスがつながるのはスター型で、無線LANなどで使われる。',['f413',{star:'ア'}]);
+Q('4-1','図の（ア）に入る、到達ルートを複数確保でき信頼性が高いが、全ノードが常に受信状態になるトポロジはどれか。',
+['メッシュ型','スター型','ツリー型','ポイント・ツー・ポイント型','バス型'],
+'メッシュ型は複数のルートで信頼性が高い反面、全ノードが常に受信状態でなければならず、電池駆動には向かない。',['f413',{mesh:'ア'}]);
+Q('4-1','ツリー型トポロジの説明として正しいものはどれか。',
+['上位ノードほど情報が集約され、収集できる総量は最上位ノードの無線通信容量で制限される','すべてのノードが相互に接続される','2台のデバイスが1対1で通信する','ゲートウェイが常に受信状態で、電池駆動には向かない','コーディネータを必要としない'],
+'ツリー型はノードが階層化され、コーディネータが送信時間を割り当てる。上位ほど情報が集まるため、最上位ノードの容量が総量の上限になる。');
+Q('4-1','Bluetoothで使われている、周波数を次々に切り替えて通信する方式はどれか。',
+['周波数ホッピング方式（FHSS）','直接拡散方式（DSSS）','OFDM','CSMA/CA','時分割多重（TDMA）'],
+'Bluetoothは2.4GHz帯で周波数ホッピング方式（FHSS）を使う。DSSSはIEEE802.15.4で使われる。');
+Q('4-1','BLE（Bluetooth Low Energy）の説明として正しいものはどれか。',
+['Bluetooth 4.0で追加され、ボタン電池1個で数年間動作できる','Bluetooth 2.0で追加された高速通信規格である','最大通信速度は24Mbpsである','チャネル幅を1MHzに狭めて低消費電力化した','ペアリングができない'],
+'BLEはBluetooth 4.0（2009年）で追加された低消費電力規格。チャネル幅を2MHzに広げ、相手を探す時間を短縮するなどして消費電力を従来の約1/3にした。');
+Q('4-1','ペアリングしたデバイスとの距離を判別でき、盗難防止や忘れ物防止に使われるBLEのプロファイルはどれか。',
+['PXP（プロキシミティ）プロファイル','HID（ヒューマンインタフェース）プロファイル','A2DPプロファイル','SPP（シリアルポート）プロファイル','HFP（ハンズフリー）プロファイル'],
+'PXP（Proximity）プロファイルで距離を判別し、一定以上離れるとアラームを鳴らせる。');
+Q('4-1','ZigBeeとWi-SUNの比較として正しいものはどれか。',
+['ZigBeeは主に2.4GHz帯、Wi-SUNは主に920MHz帯を使う','ZigBeeは主に920MHz帯、Wi-SUNは主に2.4GHz帯を使う','どちらもIEEE802.11を物理層に使う','Wi-SUNの通信距離は30〜100m程度である','ZigBeeは本来スマートメータの自動検針用である'],
+'ZigBeeは2.4GHz帯（802.15.4）、Wi-SUNは主に920MHz帯（802.15.4g）で1〜2km届く。Wi-SUNは本来スマートメータの自動検針用。');
+Q('4-1','図の（ア）に入る、スマートメータと家庭内のHEMSを結ぶ経路の名称はどれか。',
+['Bルート','Aルート','Cルート','Dルート','HAN'],
+'スマートメータから電力会社へがAルート、宅内のHEMSへがBルート（標準はWi-SUN）、電力会社から他事業者へがCルート。',['f414',{b:'ア'}]);
+Q('4-1','IoT向けの無線LAN規格で、1GHz以下の周波数を使い最大1km程度の長距離通信ができるものはどれか。',
+['IEEE802.11ah（Wi-Fi HaLow）','IEEE802.11ac','IEEE802.11ad','IEEE802.11g','IEEE802.11b'],
+'802.11ah（Wi-Fi HaLow）はSub-GHz帯で約1kmまで届く。11acを1/10にクロックダウンした規格で、LPWAに分類されることもある。');
+Q('4-1','図の(a)の状況、すなわち互いの電波が届かない端末同士がCSMA/CAで送信を控えられずAPで衝突する問題を何というか。また、その回避策はどれか。',
+['隠れ端末問題 ― RTS/CTSで送信の優先権を得る','晒し端末問題 ― RTS/CTSで送信の優先権を得る','隠れ端末問題 ― 隣接APのチャネルを同じにする','晒し端末問題 ― 送信電力を上げる','フェージング ― ダイバーシティを使う'],
+'隠れ端末問題はRTS（送信要求）とCTS（送信許可）で回避する。晒し端末問題は隣接APで適切なチャネルを設定して回避する。',['f415',{}]);
+Q('4-1','2.4GHz帯の無線LANで、互いに干渉しないように複数のアクセスポイントのチャネルを設定する考え方として正しいものはどれか。',
+['5ch以上離す（1・6・11・14chなど）','隣り合うチャネルを使う','すべて同じチャネルにする','2ch間隔で並べる','14chだけを使う'],
+'2.4GHz帯は5MHz間隔だが帯域は約22MHzあるので、5ch以上離す。1・6・11・14chの組合せで最大4ch使える。');
+Q('4-1','図の（ア）に入る、5GHz帯のW53の利用条件として正しいものはどれか。',
+['屋内のみ','屋外のみ','屋内・屋外とも利用可','2018年6月から条件付きで屋外可','日本国外のみ'],
+'W53（52〜64ch）は国内では屋内限定。W52は2018年6月から条件付きで屋外可、W56は屋内・屋外とも利用できる。',['f416',{u2:'ア'}]);
+Q('4-1','RFIDタグのうち、リーダ側の電波をエネルギー源とし、非常に安価でほぼ恒久的に使えるものはどれか。',
+['パッシブタグ','アクティブタグ','セミアクティブタグ','ICチップ型SIM','ビーコン'],
+'パッシブタグはリーダの電波で動作するため電池が不要。アクティブタグは内蔵電池、セミアクティブタグは起動がパッシブで送信に電池を使う。');
+Q('4-1','EnOceanの説明として正しいものはどれか。',
+['エナジーハーベスティングの微小電力で動き、ACKを待たずにランダムな間隔で3回送信する','デンマークZensys社がホームオートメーション向けに開発した','TSMP（時間同期メッシュ）を使う工業向けの無線である','送信前にCSMA/CAで空きを確認し、必ずACKを受け取る','2.4GHz帯でIEEE802.15.4と互換である'],
+'EnOceanはドイツSiemens社がビルオートメーション向けに開発。スイッチを押す力の発電でも動くよう、ACKを待たず3回送信してすぐスリープする。',['f418',{}]);
+/* ---------- 4-2 (14) ---------- */
+Q('4-2','ISDNの説明として正しいものはどれか。',
+['回線交換方式のBチャネルは64kbps×2で、PSTN移行によりデジタル通信モードは終了した','光ファイバで最大10Gbpsの通信ができる','LPWAの一種である','IoT向けに新しく整備された無線規格である','パケット通信方式のみを提供する'],
+'ISDNはBチャネル（回線交換、64kbps×2）とDチャネル（パケット）を持つ。2024年1月からのPSTN移行でデジタル通信モードは終了し、補完策も2028年に終了予定。');
+Q('4-2','LTEについて正しいものはどれか。',
+['3.9Gと位置付けられたが、2010年12月にITUが4Gと呼ぶことを認めた','国内の方式はW-CDMAとCDMA2000の2つに分かれている','2026年にサービスが終了する','IEEE 802.16シリーズの規格である','IoTでは使われていない'],
+'LTEは3Gを発展させた3.9Gで、2010年12月にITUが4Gと呼ぶことを認めた。国内の方式は統一されている。');
+Q('4-2','複数の周波数の電波を同時に束ねて高速化・安定化する技術はどれか。',
+['キャリアアグリゲーション','ネットワーク・スライシング','フェージング','ハンドオーバー','マルチホップ'],
+'LTE-Advancedではキャリアアグリゲーションで一部下り最大1.7Gbpsを実現している。');
+Q('4-2','セルラー系LPWAのうち、帯域幅200kHzと狭くHalf duplexのみに対応し、低価格・低消費電力に特化したものはどれか。',
+['NB-IoT','LTE-M（Cat.M1）','LoRaWAN','Sigfox','ELTRES'],
+'NB-IoTは帯域200kHz、Half duplexのみで、下り26kbps・上り62kbps。LTE-Mは最大1Mbpsでハンドオーバーにも対応する。');
+Q('4-2','LTE-M（Cat.M1）の特徴として正しいものはどれか。',
+['ハンドオーバーに対応し、無線でファームウェアを更新するFOTAが使える','帯域幅は200kHzでHalf duplexのみ','アンライセンスバンドの920MHz帯を使う','1国につき1事業者が運営する','上り一方向のみの通信である'],
+'LTE-MはLPWAの中では高速（最大1Mbps）で、ハンドオーバーやFOTAに対応する。');
+Q('4-2','1国につき1事業者と契約してネットワークを運営し、最大12バイトのペイロードを周波数を変えながら3回送信するLPWAはどれか。',
+['Sigfox','LoRaWAN','ZETA','ELTRES','NB-IoT'],
+'Sigfoxはフランス発で1国1事業者。帯域100Hzで周波数をランダムに変えて3回送信するのでノイズに強い。');
+Q('4-2','LoRaWANの特徴として正しいものはどれか。',
+['オープンな規格で、ゲートウェイやネットワークサーバを自営で構築できる','1国1事業者としか契約できない','見通し100km以上、時速100kmの移動中でも使える','上り一方向のみの通信である','2kHzの超狭帯域でメッシュ接続する'],
+'LoRaWANは非営利団体LoRa Allianceのオープン規格で、自営構築もサービス利用もできる。100km以上はELTRES、2kHzのメッシュはZETA。');
+Q('4-2','ソニーが開発したLPWAで、見通し100km以上、コイン電池1個で動作し、端末からの上り一方向のみ通信するものはどれか。',
+['ELTRES','ZETA','Sigfox','LoRaWAN','LTE-M'],
+'ELTRESはGNSSの時刻で同期する高精度な通信で、主に屋外で使われる。');
+Q('4-2','図の（ア）について、公衆網（インターネット）経由でIoTデバイスを接続する場合の注意点として正しいものはどれか。',
+['インターネットに直接接続されるため、DoS攻撃などのサイバー攻撃を受ける可能性がある','インターネットから隔離されているため攻撃は受けない','必ず固定のプライベートIPアドレスが割り当てられる','帯域保証型サービスしかない','VPNは使えない'],
+'公衆網経由ではDoS攻撃などの可能性があるため、IPsecやSSLのインターネットVPNが必要になる。閉域網はインターネットから隔離されている。',['f421',{a1:'ア'}]);
+Q('4-2','5Gの要求条件のうち、伝送遅延1ミリ秒・信頼性99.999%以上を目標とするものはどれか。',
+['URLLC（超高信頼・低遅延通信）','eMBB（超高速大容量通信）','mMTC（超大量デバイス接続）','MEC','NSA'],
+'URLLCは自動運転や遠隔医療に向けた要求条件。eMBBは下り最大20Gbps、mMTCは1km²あたり100万台を目標とする。');
+Q('4-2','5Gの要求条件mMTCの目標値として正しいものはどれか。',
+['1km²あたり100万台の接続','下り最大20Gbps','伝送遅延1ミリ秒','信頼性99.999%','上り最大10Gbps'],
+'mMTC（超大量デバイス接続）は1km²あたり百万台の接続を目標にしている。');
+Q('4-2','図の（ア）に入る技術名はどれか。',
+['ネットワーク・スライシング','キャリアアグリゲーション','MEC','ビームフォーミング','ダイバーシティ'],
+'コアネットワークや無線アクセスネットワークを仮想的に分離（スライス）し、要求条件ごとに通信を分けるのがネットワーク・スライシング。',['f427',{}]);
+Q('4-2','図の（ア）に入る、5Gでサーバを基地局の近くに置き遅延を小さくする仕組みはどれか。',
+['MEC（マルチアクセス・エッジ・コンピューティング）','NSA','FOTA','CSMA/CA','PLC'],
+'MECはサーバを基地局の近く（5Gコアネットワーク内）に置き、クラウドまで行くより遅延を小さくする。',['f428',{b2:'ア'}]);
+Q('4-2','ローカル5Gの説明として正しいものはどれか。',
+['企業や自治体が自分の建物や敷地内で構築する免許制の5Gで、4.5GHz帯と28GHz帯の一部を使う','通信事業者だけが構築できる5Gである','免許なしで誰でも使える','3.7GHz帯のみを使う','NSA構成では4Gのネットワークは不要である'],
+'ローカル5Gは免許制の自営5G。4.6〜4.9GHzと28.2〜29.1GHzを使う。NSA構成では4Gが必要なので自営等BWAを使う。',['f4210',{}]);
+/* ---------- 4-3 (10) ---------- */
+Q('4-3','HTTPの性質で、サーバがクライアントとの通信履歴や状態を保持しないことを何というか。',
+['ステートレス','ステートフル','セッションレス','コネクションレス','トランザクション'],
+'HTTPはステートレスなのでプログラムは単純だが、通信のたびに大量のヘッダを送受信するため少量データのIoTには不向きな面がある。');
+Q('4-3','RESTの説明として誤っているものはどれか。',
+['HTTPのタイムアウトの制約がないので、長時間の接続維持に向いている','特定のURLにHTTPでアクセスするとXMLやJSONでメッセージが返る','テキストで記述されるので可読性が良い','HTTPSで暗号化できる','HTTPプロキシでファイアウォールを越えられる'],
+'RESTはHTTPのタイムアウト制約のため長時間の接続維持が難しい。これはデメリットとして挙げられている。');
+Q('4-3','CoAPの説明として正しいものはどれか。',
+['UDPベースで、HTTPヘッダを4バイトに圧縮し通信量を約60%削減する','TCPベースで、3-wayハンドシェイクを必ず行う','IBM社とEurotech社が考案した','パブリッシュ／サブスクライブ型である','OMA SpecWorksが規定するデバイス管理プロトコルである'],
+'CoAPはIETFでM2M向けに標準化されたWeb転送プロトコル。UDPベースで再送制御などを省略して軽量化している。');
+Q('4-3','図の（ア）に入る、CoAPで確認を求めるメッセージの種類はどれか。',
+['CON（確認メッセージ）','ACK（応答メッセージ）','SYN','FIN','RST'],
+'クライアントがCON（Confirmable）でGETし、サーバがACK（Acknowledgement）で結果（例：22.5℃）を返す。',['f432',{con:'ア'}]);
+Q('4-3','MQTTの説明として正しいものはどれか。',
+['ブローカーを介して1対多で配信するPub/Subモデルで、OASISで標準化された','HTTPをベースにしたリクエスト／レスポンス型である','ヘッダは数百バイトと大きい','IETFのRFC2616で規定されている','UDPで再送制御を省略している'],
+'MQTTは1999年にIBM社とEurotech社のメンバーが考案し、OASISで標準化された。ヘッダは固定2バイト＋可変最大12バイト。');
+Q('4-3','図で、メッセージY（トピック news/biz/IoT）を受け取るサブスクライバーの組み合わせとして正しいものはどれか。',
+['BとC','Aのみ','AとB','AとC','A・B・Cすべて'],
+'「+」は1階層、「#」は複数階層のワイルドカード。news/+/IoT（B）と#/IoT（C）がnews/biz/IoTに一致する。news/life（A）はXだけを受け取る。',['f433',{}]);
+Q('4-3','MQTTのQoSのうち「確実に1回（exactly once）」届けるレベルはどれか。',
+['QoS2','QoS0','QoS1','QoS3','Retain'],
+'QoS0は最高1回（届かないこともある）、QoS1は少なくとも1回、QoS2は確実に1回。');
+Q('4-3','MQTTで、クライアントとの接続が切れて生存確認ができなくなったときに送信される「遺言」メッセージの機能はどれか。',
+['Will','Retain','QoS','Topic','Keep alive'],
+'Willは接続時にブローカーに登録しておき、生存確認ができなくなったら送信して異常を知らせる。Retainは最新メッセージをブローカーに保持させる機能。');
+Q('4-3','図の（ア）に入る、WebSocketで最初に行う処理はどれか。',
+['HTTPによるハンドシェイク','クロージングハンドシェイク','データフレーミング','DNSによる名前解決','SMSによるウェイクアップ'],
+'WebSocketは最初にHTTPでハンドシェイクしてセッションを確立し、データフレーミングで双方向に送受信し、最後にクロージングハンドシェイクを行う。',['f434',{h:'ア'}]);
+Q('4-3','LwM2Mの説明として正しいものはどれか。',
+['OMA SpecWorksが規定する軽量なIoTデバイス管理プロトコルで、メッセージ伝送にCoAPを使う','IETFが規定する暗号化プロトコルである','MQTTのブローカーを置き換えるための規格である','高機能な携帯端末向けのOMA-DMそのものである','パブリッシュ／サブスクライブ型のメッセージ配信規格である'],
+'LwM2MはOMA-DMを低スペックなIoTデバイス向けに軽量化したもの。CoAPを使うRESTベースで、設定管理やファームウェア更新を行う。',['f436',{}]);
+/* ---------- 4-4 (6) ---------- */
+Q('4-4','教科書の例で、30バイトのデータを送るIoTデバイスを20台収容したゲートウェイが、デリミタ（;）を1バイト付けてまとめて送信する場合、送信データサイズはいくらか。',
+['620バイト','600バイト','630バイト','650バイト','820バイト'],
+'(30＋1)×20＝620バイトになる。デリミタを付けない受信量は30×20＝600バイト。');
+Q('4-4','図の（ア）の段階、すなわちWANでの伝送量を計算するときに必ず加味すべきものはどれか。',
+['TCP/IPなどのプロトコルのオーバーヘッド','センサの出力間隔だけ','サーバのストレージ容量','デバイスの設置場所','IoTエリアネットワークの周波数'],
+'WANでは一般にTCP/IPが使われ、必ずオーバーヘッドが発生する。少量データではヘッダの方が大きくなることもある。',['f441',{q3:'ア'}]);
+Q('4-4','820バイトのデータを1秒で送るときに必要な帯域（bps）はいくらか。',
+['6,560bps','820bps','1,640bps','8,200bps','65,600bps'],
+'使用帯域（bps）＝データサイズ（バイト）×8÷伝送時間（秒）＝820×8÷1＝6,560bps。');
+Q('4-4','図の（ア）に入る、データ再送の工夫として正しいものはどれか。',
+['再送間隔を徐々に広げ、再送回数に上限を決める','再送を無制限に短い間隔で繰り返す','再送は一切行わない','サーバ障害時は再送間隔を短くする','再送のたびにデータを大きくする'],
+'際限なく再送すると想定外の課金につながる。再送回数の上限を決め、間隔を1・2・4・8…と広げる実装が望ましい。',['f448',{n:'ア'}]);
+Q('4-4','3G・LTEの無線WANの通信速度について正しいものはどれか。',
+['ベストエフォート型なので、最低限保証される速度はない','常に最大速度が保証される','規定容量を使っても速度制限はかからない','基地局のユーザ数に影響されない','レイテンシーは10ミリ秒を必ず下回る'],
+'3G・LTEはベストエフォート型で、電波環境や同じ基地局の利用者数で速度が下がる。リアルタイム性が不要ならタイムアウトを長めに設定する。');
+Q('4-4','図の（ア）について、少量のデータを送るときにレイテンシーを小さくする方法として正しいものはどれか。',
+['データをまとめて送り、パケットの往復回数を減らす','データを1件ずつ細かく分けて送る','再送回数を増やす','キープアライブを止める','HTTPのヘッダを増やす'],
+'LTEでも1往復に50〜200ミリ秒程度のRTTがかかる。まとめて送って往復回数を減らすと遅延が小さくなる。',['f449',{t2:'ア'}]);
+
+/* ---------- 5-1 (5) ---------- */
+Q('5-1','図の（ア）に入る、機器そのものにネットワーク接続機能を実装したIoTデバイスの分類はどれか。',
+['組込み型','独立型','分散型','集中型','外付け型'],
+'組込み型は監視・制御対象の機器自体にネットワーク接続機能を持たせたもの（スマホ、Webカメラ、ATM、スマートメータなど）。仕様や信頼性はベンダが保証する。',['f511',{emb:'ア'}]);
+Q('5-1','独立型IoTデバイスの説明として正しいものはどれか。',
+['センサやアクチュエータを用途に合わせて選び、シリアル通信などで接続して構成する','機器のベンダが仕様と信頼性を保証する','スマートフォンやATMが代表例である','ネットワーク接続機能を持たない','センサを接続できない'],
+'独立型はアプリケーションに合わせてセンサなどを選び接続できるので、システムに合ったIoTアプリケーションを構築できる。');
+Q('5-1','図の（ア）に入る、IoTデバイスの構成要素はどれか。',
+['入出力部（デジタル入出力・A/D変換・シリアル通信）','電源管理部','ネットワーク通信部','信号・データ処理部','センサ部'],
+'入出力部はセンサやアクチュエータを信号・データ処理部につなぐ部分で、デジタル入出力、A/D変換、シリアル通信を持つ。',['f512',{io:'ア'}]);
+Q('5-1','一定電圧の入力にオンとオフのパルス列を作り、オンの時間幅を変えて電力を制御する方式はどれか。',
+['PWM（パルス幅変調）','A/D変換','UART','GPIO','PLC'],
+'PWM（Pulse Width Modulation）はオンの時間幅を変えて電力を制御し、アクチュエータの駆動などに使われる。');
+Q('5-1','山間部やウェアラブルで使うIoTデバイスの電源管理として、教科書が効果的としているものはどれか。',
+['通信時やセンサ稼働時以外はスリープさせる間欠動作','常に最大の電力で動かし続ける','商用電源だけを使う','電池を使わない設計にする','センサを常時通電させる'],
+'自立電源で動かすため、スリープ機能による間欠動作で消費電力を減らすのが効果的。');
+/* ---------- 5-2 (7) ---------- */
+Q('5-2','物質に光を照射すると起電力が生じる効果で、フォトダイオードや太陽電池に利用されるものはどれか。',
+['光起電力効果','光導電効果','焦電効果','ゼーベック効果','ホール効果'],
+'フォトダイオードは光起電力効果で光電流を生じる。CdSセルは光で電流が流れやすくなる光導電効果を利用する。');
+Q('5-2','物質の両端に温度差を与えると電位差が生じる効果で、熱電対に利用されるものはどれか。',
+['ゼーベック効果','ペルチエ効果','焦電効果','圧電効果','ピエゾ抵抗効果'],
+'熱電対やサーモパイルはゼーベック効果を利用する。焦電効果は温度変化で誘電体に電荷が生じる効果。');
+Q('5-2','温度変化によって誘電体結晶の電気分極に電荷が生じる効果で、人感センサなどに使われるものはどれか。',
+['焦電効果','ゼーベック効果','光起電力効果','磁気抵抗効果','ホール効果'],
+'焦電効果を使う焦電型赤外線センサは、人の動きによる赤外線の変化を検知する。');
+Q('5-2','物質に圧力を加えると電気抵抗が変化する効果で、圧力センサや加速度センサに利用されるものはどれか。',
+['ピエゾ抵抗効果','圧電効果','焦電効果','光導電効果','ホール効果'],
+'ピエゾ抵抗式のセンサは、ダイアフラムや梁の応力変化を抵抗値の変化に変えて測る。');
+Q('5-2','図の（ア）に入る、入力がゼロでも出力が発生してしまう値を何というか。',
+['オフセット','感度','直線性','カットオフ周波数','分解能'],
+'入力ゼロで出てしまう出力をオフセットという。感度は出力÷入力で、理論より低いと感度のずれになる。',['f521',{l3:'ア'}]);
+Q('5-2','図の（ア）に入る、センサのゲインが−3dB（約70%）に下がる周波数を何というか。',
+['カットオフ周波数','共振周波数','サンプリング周波数','搬送波周波数','クロック周波数'],
+'振動の周波数が高くなるとセンサが追従できず感度が下がる。ゲインが−3dBになる周波数をカットオフ周波数という。',['f521',{cut:'ア'}]);
+Q('5-2','電源電圧の変化に比例して出力電圧も変化する回路構成を何というか。',
+['レシオメトリック','フィードバック','ダイバーシティ','マルチプレクシング','スケーリング'],
+'ピエゾ抵抗ブリッジ回路やホール素子は出力が電源電圧に比例するレシオメトリックな回路構成をとる。');
+/* ---------- 5-3 (17) ---------- */
+Q('5-3','光が当たると抵抗が小さくなり、照度の測定などに使われる光センサはどれか。',
+['CdSセル','フォトトランジスタ','PSD','アバランシェフォトダイオード','ホール素子'],
+'CdSセルは光導電効果で抵抗が変わる。10luxで10〜30kΩ、暗いと1MΩ程度になる。');
+Q('5-3','受光面上の光スポットの位置を検出し、三角測量の原理で物体までの距離を測るのに使われる光センサはどれか。',
+['PSD（Position Sensitive Detector）','CdSセル','カラーセンサ','フォトトランジスタ','焦電型赤外線センサ'],
+'PSDはフォトダイオードの一種で、二つの電極の光電流の差から光スポットの位置を求め、三角形の相似で距離を計算する。');
+Q('5-3','図の（ア）に入る、サーミスタの温度特性として正しいものはどれか。',
+['温度上昇で抵抗が大きく減少する','温度上昇で抵抗がほぼ比例して増加する','温度に関係なく抵抗は一定','温度上昇で電圧が発生する','温度上昇で抵抗が急に無限大になる'],
+'サーミスタは金属酸化物を焼結したもので、温度が上がると抵抗が大きく下がる。感度が良く体温計や家電に使われる。',['f533',{a:'ア'}]);
+Q('5-3','白金測温体の説明として正しいものはどれか。',
+['抵抗が温度にほぼ比例して増加し、0℃で100Ωのものは100℃で138.51Ωになる','温度上昇で抵抗が大きく減少する','異種金属の温度差で起電力が発生する','pn接合の温度特性を利用する','−200℃以下専用のセンサである'],
+'白金測温体は抵抗が温度にほぼ比例する。−200〜600℃程度で使え、薄く細くすると応答時間を短くできる。');
+Q('5-3','熱電対が工業計測で使われる理由として正しいものはどれか。',
+['熱起電力が途中の温度に関係なく両端の温度差だけで決まるから','温度上昇で抵抗が大きく減少し感度が良いから','光を当てると電流が流れるから','磁界で電圧が発生するから','ICチップ自身の温度を測れるから'],
+'熱電対は異種金属の両端の温度差でゼーベック効果による熱起電力が生じ、途中の温度の影響を受けない。');
+Q('5-3','湿度センサの説明として正しいものはどれか。',
+['静電容量型は測定範囲0〜100%で応答も数秒と速く、クリーンルームなどに使われる','抵抗変化型の測定範囲は0〜100%である','湿度は空気中の二酸化炭素の割合である','静電容量型は電子レンジだけに使われる','湿度センサは化学センサではなく磁気センサである'],
+'抵抗変化型の測定範囲は10〜90%程度。高分子やセラミックスを電極で挟んだ静電容量型は0〜100%で工業計測に使われる。');
+Q('5-3','図の（ア）に入る、ひずみゲージの微小な抵抗変化を検出するのに使われる回路の名称はどれか。',
+['ホイートストンブリッジ回路','差動増幅回路','逐次比較型A/D変換回路','ローパスフィルタ回路','PWM回路'],
+'4つの抵抗をブリッジ状に並べ、中間点の電位差から未知の抵抗を求めるのがホイートストンブリッジ回路。',['f534',{n:'ア'}]);
+Q('5-3','ひずみゲージを測定物に貼り付けて引っ張ったとき、抵抗値はどうなるか。',
+['金属箔が引き伸ばされて細くなるので抵抗が増加する','金属箔が太くなるので抵抗が減少する','抵抗は変化せず電圧が発生する','抵抗は変化せず静電容量が変化する','抵抗がゼロになる'],
+'引き伸ばされると細く（薄く）なって抵抗が増え、圧縮されると抵抗は減る。');
+Q('5-3','ダイアフラムを可動電極として固定電極との間のキャパシタの容量変化を測る圧力センサはどれか。',
+['静電型圧力センサ','ピエゾ抵抗型圧力センサ','ひずみゲージ式圧力センサ','共振型圧力センサ','光ファイバ圧力センサ'],
+'静電型はダイアフラムと固定電極で作るキャパシタ（コンデンサ）の容量変化を測る。ピエゾ抵抗型はシリコンのピエゾ抵抗の抵抗変化を測る。');
+Q('5-3','加速度センサの基本構造として正しいものはどれか。',
+['おもり（慣性質量）を板ばね（梁）で支えた構造','2枚の電極で高分子を挟んだ構造','金属酸化物を焼結した構造','異種金属の両端を接続した構造','円状に巻いた光ファイバの構造'],
+'加速度センサはおもりを梁で支え、おもりの動きを梁のひずみゲージや電極間の静電容量の変化で検出する。');
+Q('5-3','振動ジャイロセンサが利用する、回転する振動物体に振動方向と垂直な方向に働く力はどれか。',
+['コリオリ力','遠心力','ローレンツ力','クーロン力','慣性モーメント'],
+'振動ジャイロは回転速度に比例するコリオリ力を検出する。角速度を時間で積分して角度を求めるため、誤差も積分される（ドリフト）。');
+Q('5-3','ジャイロセンサのうち、ドリフト精度が最も高い（誤差が小さい）ものはどれか。',
+['リングレーザジャイロ','振動ジャイロ','光ファイバジャイロ','圧電ジャイロ','機械式のこまジャイロ'],
+'ドリフト精度は振動ジャイロが1°/時間〜1°/分、光ファイバジャイロが1°/日〜1°/時間、リングレーザジャイロが1°/年〜1°/日。');
+Q('5-3','GPSで受信機の位置を求めるのに少なくとも4個の衛星が必要な理由として正しいものはどれか。',
+['3次元の位置に加え、受信機の時計の誤差を修正する必要があるから','衛星の位置がわからないから','電波が光速より遅いから','4個ないと高度が求められないから','衛星の時計が不正確だから'],
+'位置は3個で決まるが、到達時間には受信機側の時計の誤差が含まれるため、それを修正する分を含め少なくとも4個必要になる。');
+Q('5-3','超音波の伝搬速度について正しい組み合わせはどれか。',
+['空気中 約340m/s ・ 水中 約1,500m/s','空気中 約1,500m/s ・ 水中 約340m/s','空気中 約30万km/s ・ 水中 約1,500m/s','空気中 約4,500m/s ・ 水中 約340m/s','空気中と水中は同じ速さ'],
+'空気中は約340m/s（減衰が大きく測定距離は約10m）、水中は約1,500m/s、鋳鉄は約4,500m/s。');
+Q('5-3','図の（ア）に入る、ホール素子に磁界をかけたときに起こる現象として正しいものはどれか。',
+['電流と直角方向に電圧が発生する','電流が完全に止まる','抵抗がゼロになる','温度が急に上がる','光が発生する'],
+'電流が流れている半導体に磁界をかけると、電流が曲げられ横方向に電圧が生じる（ホール効果）。',['f539',{v:'ア'}]);
+Q('5-3','MR（磁気抵抗）素子の特徴として正しいものはどれか。',
+['磁界で抵抗が大きくなる効果を使い、ホール素子の約10倍の感度がある','電流と直角方向に電圧が発生する効果を使う','温度差で起電力が発生する','光が当たると抵抗が小さくなる','感度はホール素子の約1/10である'],
+'MR素子は磁界で電流が曲げられ抵抗が大きくなる効果を使い、短い素子を直列につないで約10倍の感度を得ている。');
+Q('5-3','バイオセンサの構成として正しいものはどれか。',
+['酵素や抗体などの分子識別機能と、反応を電気信号に変える信号変換素子の組合せ','おもりと板ばねの組合せ','ホール素子と増幅回路の組合せ','フォトダイオードとカラーフィルタの組合せ','異種金属と電圧計の組合せ'],
+'バイオセンサは生体関連物質の分子識別機能と信号変換素子を組み合わせたもの。尿糖計（グルコースオキシダーゼ）などがある。');
+/* ---------- 5-4 (5) ---------- */
+Q('5-4','モータの中で最も多く使われ、大きな起動トルクや入力電圧に対する回転数の直線性などを特長とするモータはどれか。',
+['DCモータ','ステッピングモータ','インダクションモータ','超音波モータ','リニアモータ'],
+'DCモータは起動トルクが大きく、電圧に比例して回転数が上がり、効率が高く安価なので最も多く使われる。');
+Q('5-4','ブラシレスDCモータの説明として正しいものはどれか。',
+['ホール素子で回転子の位置を検出し、外部の制御回路で電流の向きを切り替える','整流子とブラシで電流の向きを切り替える','一定の角度ずつ回転する','コイル内の可動鉄心を直線的に動かす','交流で回転する'],
+'ブラシなど機械的接点がないため、騒音や電気ノイズが出ず信頼性が高い。');
+Q('5-4','図の（ア）に入る、DCサーボモータが実際の角度を目標角度に合わせる制御方法はどれか。',
+['フィードバック制御','フィードフォワード制御','オープンループ制御','シーケンス制御','ファジィ制御'],
+'内蔵のポテンショメータなどで角度を検出し、パルス幅で指定された値になるようフィードバック制御する。',['f542',{fb:'ア'}]);
+Q('5-4','モータの軸が時計の秒針のように一定の角度ずつ動き、パルス信号で高精度な位置決めが簡単にできるモータはどれか。',
+['ステッピングモータ','一般DCモータ','ブラシレスDCモータ','シンクロナスモータ','超音波モータ'],
+'ステッピングモータは角度が内部の機械構造で決まり、パルス信号で回転位置を決められる。',['f541',{st:'ア'}]);
+Q('5-4','ソレノイドアクチュエータの説明として正しいものはどれか。',
+['コイル内の可動鉄心（プランジャ）を電磁力で直線的に動かし、電磁弁などに使われる','回転子と固定子で一定角度ずつ回る','ホール素子で位置を検出して回る','圧電素子の振動で動く','油圧だけで動く'],
+'ソレノイドは電磁力が強く応答も速いので、電磁弁やAT車のシフトロック解除、燃料噴射に使われる。');
+/* ---------- 5-5 (7) ---------- */
+Q('5-5','図の（ア）に入る、検出素子の微小な信号を増幅し、感度やオフセットを調整する回路の部品はどれか。',
+['OPアンプ','A/D変換器','マイコン','無線通信回路','表示回路'],
+'汎用センサ部では、信号前処理回路のOPアンプ（オペアンプ）で増幅し、感度やオフセットを調整する。',['f551',{pre:'ア'}]);
+Q('5-5','図の（ア）に入る、ブリッジ回路の40mVを100℃で5Vにするための増幅率はどれか。',
+['125倍','40倍','100倍','140倍','5倍'],
+'5V÷40mV＝125倍。これで50℃では2.5V、100℃では5Vになる。',['f552',{gain:'ア'}]);
+Q('5-5','8ビットA/D変換器の分解能として正しいものはどれか。',
+['フルスケール電圧の1/255','フルスケール電圧の1/8','フルスケール電圧の1/16','フルスケール電圧の1/1024','フルスケール電圧の1/100'],
+'分解能はデジタル化したときの最小アナログ量で、8ビットではフルスケールの1/255になる。');
+Q('5-5','A/D変換器の性能のうち「1秒間にA/D変換する回数」を何というか。',
+['サンプリング周波数','分解能','精度','変換時間','デューティ比'],
+'A/D変換器の性能は分解能・精度・変換時間・サンプリング周波数で表す。');
+Q('5-5','図の（ア）に入るデューティ比はどれか。',
+['50%','25%','75%','100%','10%'],
+'1周期のうちオンの時間が半分なのでデューティ比50%。PWMの信号をコンデンサで平滑するとD/A変換になる。',['f554',{d2:'ア'}]);
+Q('5-5','図の（ア）に入る、フィリップス社が提案した2線式の同期シリアル通信で、データを送受信する信号線はどれか。',
+['SDA（Serial Data）','SCL（Serial Clock）','SDO（Serial Data Output）','SCK','SS（Slave Select）'],
+'I2CはSCLでクロック、SDAでデータを送受信する。SDO・SDI・SCK・SSはモトローラ社が提案した3線式のSPIの信号線。',['f555',{sda:'ア'}]);
+Q('5-5','エナジーハーベスティングの説明として正しいものはどれか。',
+['周辺環境の微弱なエネルギーで発電し、得られる電力は数十μW〜数mW程度なので主にセンサモジュールの駆動に使う','IoTデバイス全体を安定して動かせる大電力を得られる','屋内では利用できない','蓄電池と組み合わせることはない','商用電源の電力を節約するための制御方法である'],
+'振動・温度差・室内光・電波などから発電するが微小電力なので、主にセンサモジュールの駆動に使い、蓄電池と組み合わせることも多い。');
+/* ---------- 5-6 (4) ---------- */
+Q('5-6','焦点距離50mm、レンズ口径25mmのレンズのF値はいくらか。',
+['2','0.5','25','50','1250'],
+'F値＝焦点距離f÷レンズ口径D＝50÷25＝2。');
+Q('5-6','画像センサで、同じ素子サイズのまま画素数を増やしたときに起こることとして正しいものはどれか。',
+['画素1つの受光面積が小さくなり感度が下がるので、マイクロレンズアレイで集光する','感度が上がる','画角が必ず広がる','カラー画像が得られなくなる','画像が粗くなる'],
+'画素数が多いと滑らかになるが、画素サイズが小さくなり感度が下がる。そのため画素ごとにマイクロレンズアレイを置いて集光率を上げる。');
+Q('5-6','光の移動時間を計測して対象物までの距離を求め、距離画像を得る方式はどれか。',
+['TOF（Time Of Flight）方式','パターンマッチング','光切断法','HOG特徴','テレセントリック方式'],
+'TOF方式は光が往復する時間から距離を求める。ステレオカメラでも距離画像が得られる。');
+Q('5-6','画像データの処理のうち、画像を入力して計測結果や認識結果などの記述データを出力する例として正しいものはどれか。',
+['OCR（光学式文字読み取り）や検査装置','画像の圧縮','CGやアニメの生成','カメラの画質改善','CTによる画像の可視化'],
+'入力が画像で出力が記述（メタデータ）になるのは計測、パターン認識、OCR、検査装置、ロボットなど。CGは記述から画像を作る。');
+/* ---------- 5-7 (3) ---------- */
+Q('5-7','MEMSの説明として正しいものはどれか。',
+['半導体製造技術（マイクロマシニング）で作られ、機械構造体を持つ微小電子機械システム','機械構造体を持たない大規模集積回路','金属加工で作った空洞の円筒にひずみゲージを貼ったセンサ','IoT向けの無線通信規格','セキュリティ評価基準'],
+'MEMS（Micro Electro Mechanical Systems）は半導体（LSI）と違い機械構造体を持つ。スマホの圧力・加速度センサの多くがMEMS。');
+Q('5-7','図の（ア）に入る、CMOS回路との集積化に適し、IoT向けで主流になりつつあるMEMSの製造方法はどれか。',
+['表面マイクロマシニング','バルクマイクロマシニング','フォトリソグラフィーのみ','3Dプリンティング','鋳造'],
+'表面マイクロマシニングは基板上の膜を選択的にエッチングして空間を作るので、同じ平面に回路を集積しやすい。バルクは基板自体を3次元に加工する。',['f571',{surf:'ア'}]);
+Q('5-7','MEMSセンサが静電容量を検出に使う際、高感度化のために小さくする、設計者が意図せず発生する容量成分を何というか。',
+['浮遊容量（寄生容量）','静電容量','熱容量','記憶容量','伝送容量'],
+'浮遊容量を小さくして検出回路を集積することで高感度化できる。物理MEMSセンサは多軸化も容易。');
+
+/* ---------- 6-1 (8) ---------- */
+Q('6-1','プロトタイピング開発とPoC開発の違いとして教科書の説明に合うものはどれか。',
+['PoCは本開発の前に機能や技術の一部に焦点を当て、プロトタイピングは本開発の前段階でプロジェクトの一部を先行開発する','PoCは量産品を作ること、プロトタイピングは設計図だけを作ること','PoCは本開発の後に行う品質検査である','両者はまったく同じ意味である','プロトタイピングは実働しないモデルを作る'],
+'PoC（概念実証）は新技術やアイデアの実現可能性を検証する。どちらも作りながら考えるトライアンドエラーの点は共通する。');
+Q('6-1','プロトタイピング開発の目的・効果として教科書が挙げていないものはどれか。',
+['製品の量産コストを必ずゼロにする','設計方法の妥当性の検証','一部機能の先行検証','後工程での手戻り削減','開発工数の削減'],
+'目的・効果は、モデルの作成と検証、設計方法の妥当性の検証、一部機能の先行検証、後工程での手戻り削減、開発工数の削減。');
+Q('6-1','中国上海のEspressif Systems社が開発した、Wi-FiとBluetooth（BLE）を内蔵する低コスト・低消費電力のマイクロコントローラはどれか。',
+['ESP32','Arduino','Raspberry Pi','Leafony','mbed'],
+'ESP32はM5スタックなどに使われ、Arduino IDEでも開発できる。');
+Q('6-1','3Dプリンタなどを使って、文字どおり高速に試作することを目指した製品開発の手法を何というか。',
+['ラピッドプロトタイピング','ウォーターフォール','クラウドファンディング','ハッカソン','PMBOK'],
+'ラピッドプロトタイピング（rapid prototyping）で筐体や歯車などの機構品も短時間で試作できる。');
+Q('6-1','屋内（工場・オフィス・住宅）に固定設置するIoTデバイスで、主に使われるゲートウェイの接続として教科書の表に合うものはどれか。',
+['主にLAN・Wi-Fi接続','スマートデバイスのみ','LPWAのみ','衛星通信のみ','PLCのみ'],
+'屋内の固定設置（FEMS・BEMS・HEMSなど）は主にLAN・Wi-Fi接続で、その他3G・LTE・5G・LPWA。ウェアラブルはスマートデバイスが一般的。');
+Q('6-1','センサデータのフォーマットのうち、データがコンパクトで処理が速いが、構造化データに弱いものはどれか。',
+['CSV','XML','JSON','HTML','YAML'],
+'CSVはシンプルなセンサ値のアップロードには十分。XMLやJSONは構造化データに対応し、データ保管にも向く。');
+Q('6-1','XMLの特徴として教科書の表に合うものはどれか。',
+['構造化データに対応し、トランザクション処理向きだが、処理時間がかかりレコードサイズが大きい','データがコンパクトで処理時間が速いが、構造化データに弱い','エスケープ処理に対応し、CSVよりレコードが小さい','構造化データには対応していない','長期保存には向かない'],
+'XMLは構造化データ・長期保存・トランザクション処理向き。JSONは構造化データ・長期保存・エスケープ処理に対応。');
+Q('6-1','3Dプリンタやカッティングマシンなどを備え、マサチューセッツ工科大学のメディアラボから生まれた市民工房のネットワークはどれか。',
+['FabLab（ファブラボ）','クラウドファンディング','ハッカソン','トリリオンノード研究会','Wi-Fi Alliance'],
+'FabLabの「Fab」はFabrication（ものづくり）とFabulous（すばらしい）の二つの意味を持つ。');
+/* ---------- 6-2 (6) ---------- */
+Q('6-2','オープンソースハードウェアのデファクトスタンダードとされるArduinoの説明として正しいものはどれか。',
+['2005年にイタリアのマッシモ・バンジらが開発し、PICマイコンやH8マイコンより簡単にセンサなどを接続できる','2012年に英国の財団が開発したOSを持つコンピュータボード','中国の企業が開発したWi-Fi内蔵マイコン','Linuxが標準で動作する','NEDOの委託事業で東京大学が開発した'],
+'Arduinoは電気・電子が専門でない人でも手軽に使え、世界中で普及した。2012年からのOS付きボードはRaspberry Pi。');
+Q('6-2','IoTエリアネットワーク無線通信機器と広域通信網（WAN）通信機器の通信費の違いとして、教科書の表に合うものはどれか。',
+['IoTエリアネットワークは無料、WANは有料（ビジネスモデルによって無償の場合もある）','どちらも有料','どちらも無料','IoTエリアネットワークは有料、WANは無料','WANは必ず無料'],
+'Wi-Fi・ZigBee・BLEなどのIoTエリアネットワークは通信費が無料。3G・LTE・5GなどのWANは通信事業者に料金を払う。');
+Q('6-2','図の（ア）に入る、ワイヤレス通信によって他の通信機器やIoTサーバ、インターネットと接続する構成要素はどれか。',
+['⑥ ワイヤレス通信部','① 入力部','② 出力部','③ 処理部','⑤ データ通信部'],
+'IoTデバイス・ノードは入力部・出力部・処理部・通信部・データ通信部・ワイヤレス通信部から成る。',['f622',{wl:'ア'}]);
+Q('6-2','図の（ア）に入る、入力部と処理部の間でGPIOやシリアル通信によってデータをやりとりする部分はどれか。',
+['⑤ データ通信部','④ 通信部','⑥ ワイヤレス通信部','② 出力部','電源管理部'],
+'入力部と処理部、処理部と出力部の間のハードウェア接続をデータ通信部と呼び、GPIOやシリアル通信（UART・I2C・SPI）を使う。',['f622',{dc1:'ア'}]);
+Q('6-2','処理部としてマイコンボードとコンピュータを比べたとき、マイコンボードの説明として正しいものはどれか。',
+['OS非対応で入門者を含むメイカーレベル向けだが、インターネット接続には別モジュールが必要','LinuxなどのOSを持ちPythonで開発する','インターネット接続は容易だがセンサの接続は難しい','情報技術者レベルの知識が必要','スマートフォンやPCが代表例である'],
+'マイコンボード（Arduinoなど）はセンサ接続が容易だがネット接続には拡張キットが必要。コンピュータ（Raspberry Piなど）はその逆。');
+Q('6-2','ワイヤレス通信機器を使う際、電波強度に関する注意点として教科書が挙げているものはどれか。',
+['電波は水分で減衰するので、樹木が茂る季節には届かないことがある','電波は遮蔽物の影響を受けない','アンテナの向きは関係ない','RSSIは電池の残量を表す','秋冬の方が電波は届きにくい'],
+'電波は水分で減衰するので、秋冬に届いても春夏に届かないことがある。RSSI（受信信号強度）を見ながらアンテナの向きを調整する。');
+/* ---------- 6-3 (10) ---------- */
+Q('6-3','教科書の人感センサ（HC-SR501）について正しいものはどれか。',
+['焦電型赤外線センサで、生体を検知するとデジタル出力がHIGH（1）になる','生体を検知するとアナログ電圧が比例して上がる','I2Cで温度と湿度を同時に読み取る','カメラ画像から人を認識する','超音波の反射で人を検知する'],
+'焦電型赤外線（PIR）センサは数百円と安く、出力をGPIO（入力）で読み取るだけで使える。感度は半固定抵抗で調整する。');
+Q('6-3','Arduinoのプログラムで、電源投入後に一度だけ呼ばれる関数はどれか。',
+['setup()','loop()','main()','begin()','delay()'],
+'setup()は初期化関数で一度だけ呼ばれ、loop()は何度も繰り返し呼ばれる。');
+Q('6-3','温度センサLM61BIZの出力電圧がVo＝850mVのとき、t＝(Vo−600)/10 で求めた温度はいくらか。',
+['25℃','85℃','60℃','35℃','8.5℃'],
+'t＝(850−600)/10＝25℃。LM61BIZは温度に比例した電圧を出し、マイコンのADCで読み取る。');
+Q('6-3','温湿度センサSHT-21の説明として正しいものはどれか。',
+['多数のセンサを接続できるI2Cで読み取る3.3V系のデジタルセンサで、長期間の電池駆動に向く','5V系のアナログセンサで、GPIOで読み取る','カメラと同じUARTで画像を送る','消費電流が大きく電池駆動には向かない','温度だけを測れる'],
+'SHT-21はスタンバイ時最大0.15μAと消費電流が小さく、ボタン電池で数か月〜数年動かせる。');
+Q('6-3','LEDを出力用GPIOピンに接続するときに必要な部品と、その理由として正しいものはどれか。',
+['電流制限用の抵抗を直列に入れる。ないと過電流でLEDが壊れる','コンデンサを並列に入れる。ないと点滅しない','ダイオードを逆向きに入れる。ないと光らない','トランジスタを入れる。ないと電圧が足りない','何も要らない'],
+'3.3Vなら330Ω、5Vなら1kΩ程度の抵抗を直列に入れる。');
+Q('6-3','カメラのように情報量の多いセンサを扱う場合に、教科書が簡便とするボードはどれか。',
+['高速なMCUとファイルシステムを持つLinux搭載のコンピュータボード','OSのないマイコンボード','I2C専用のLCDモジュール','ZigBeeモジュール単体','人感センサ'],
+'カメラは情報量が膨大なので、Raspberry PiなどLinux搭載ボードが簡便。ftp・scp・rsyncで転送でき、OpenCVで画像認識もできる。');
+Q('6-3','I2CのLCDなどで、信号線を抵抗でVccに接続し、入力がないときの電位をHiにして回路動作を安定させることを何というか。',
+['プルアップ','プルダウン','ブートストラップ','キャリブレーション','チャタリング'],
+'I2CのSCLとSDAの2本は抵抗でVccにプルアップする。');
+Q('6-3','通信機器の制御や設定を行うための簡易な命令で、もともとアナログモデムなどの制御に使われてきたものはどれか。',
+['ATコマンド','SQL','MQTT','HTTPメソッド','APIモード'],
+'以前のワイヤレス通信制御はATコマンドで難しかったが、簡易化したファームウェアの登場で入門者でも扱えるようになった。');
+Q('6-3','XBee（ZigBeeモジュール）でセンサネットワークを構築するときに使うインタフェースのモードはどれか。',
+['APIモード','AT（透過）モード','スリープモード','ブリッジモード','ステルスモード'],
+'XBeeにはデータをそのまま伝送するATモードと、APIコマンドで操作するAPIモードがあり、センサネットワークではAPIモードを使う。');
+Q('6-3','TWE-Lite（モノワイヤレス社）の特徴として正しいものはどれか。',
+['購入時のファームウェアで、プログラムを作らなくても配線を変えるだけでセンサネットワークを構築できる','920MHz帯の長距離通信専用である','3G回線でクラウドに直接つながる','メッシュ型のトポロジしか使えない','UARTを持たない'],
+'TWE-Liteは2.4GHzの超小型無線モジュール。GPIOやシリアル通信を使え、PtoP・スター・ツリー型を構成できる。受け取るデータは文字列なので数値化が必要。');
+/* ---------- 6-4 (6) ---------- */
+Q('6-4','ARM Cortex-Mベースで、PC上に開発環境を置かなくてもWebサイト上で編集・ビルドできるマイコンはどれか。',
+['mbed','Arduino','Raspberry Pi','ESP32','XBee'],
+'mbedはArduinoとRaspberry Piの中間のスペックで、C++に慣れていれば簡単に使える。');
+Q('6-4','LAMPと呼ばれる、Webサービス開発の定番のオープンソース構成の組み合わせはどれか。',
+['Linux＋Apache＋MySQL＋PHP','Linux＋Arduino＋MQTT＋Python','Lua＋Apache＋MongoDB＋Perl','Linux＋AWS＋MySQL＋PHP','LoRa＋Apache＋MQTT＋PHP'],
+'PHPは最も広く使われているWebサービスの開発言語で、LAMPが定番構成。');
+Q('6-4','サーバサイドでnode.jsを使うJavaScriptの特徴として正しいものはどれか。',
+['1台のサーバで多数のクライアントと同時に通信でき、ブラウザ側も含めJavaScriptだけで開発できる','日本で開発された純粋なオブジェクト指向言語である','ブラウザ側は別の言語で書く必要がある','LAMP構成の一部である','クラスの概念が中心の言語である'],
+'node.jsはイベント駆動のコールバック型。大規模開発では書き方のルールを決める必要がある。日本で開発されたのはRuby。');
+Q('6-4','図の（ア）について、サブスクライバー2が受け取るメッセージとして正しいものはどれか。',
+['メッセージ1・2・3','メッセージ1・2','メッセージ3','メッセージ1のみ','何も受け取らない'],
+'サブスクライバー2はトピック1と2を購読しているので、パブリッシャー1・2（トピック1）と3（トピック2）のすべてを受け取る。',['f642',{m2:'ア'}]);
+Q('6-4','MQTTがHTTPに比べて通信量を劇的に減らせる理由として教科書が挙げているものはどれか。',
+['常にコネクションを張っておくことで、ヘッダなど余分な部分を毎回送る必要がないから','通信をすべて暗号化しないから','UDPで再送制御を省略するから','データを圧縮して画像にするから','1対1でしか通信しないから'],
+'MQTTは常時接続によりヘッダの送信を減らせる。データを秘匿したい場合はTLSで暗号化する。');
+Q('6-4','多くのWebサービスと連携し、条件に応じてアクションを起こせるツールで、「センサ値が閾値を超えたらスマホへ通知」などに使われるものはどれか。',
+['IFTTT','Ambient','OpenCV','Apache','Servo.h'],
+'IFTTT（イフト）はLINEやメールなど多くのWebサービスと連携できる。Ambientはデータの蓄積・可視化サービス。');
+/* ---------- 6-5 (5) ---------- */
+Q('6-5','センサの値の誤差や誤動作への対策として教科書が挙げていないものはどれか。',
+['1回だけ取得した値をそのまま採用する','前後のデータ値と比較して判断する','数回取得して平均値をとる','最大値と最小値を除いた平均値をとる','ソートした後の中間値を使う'],
+'誤差対策としては、前後との比較、複数回の平均、最大最小を除いた平均、中間値などを使う。');
+Q('6-5','二酸化炭素センサやGPSなど消費電力の大きいセンサへの対策として、教科書が挙げているものはどれか。',
+['他の電源消費の大きい部品との併用を避け、スリープ機能で測りたいときだけ電源を供給する','常に電源を入れておく','電源電圧を上げ続ける','複数台を同時に動かす','バッテリを使わない'],
+'消費電力の大きいセンサは他の部品と同時に動かすと正しい値が取れないことがあるので、スリープ機能を使う。');
+Q('6-5','センサの初期設定（初期調整）で、特にジャイロセンサや二酸化炭素センサで重要とされるものはどれか。',
+['キャリブレーション','フェージング','ファジング','プルアップ','マルチホップ'],
+'長期間の利用ではずれが生じるので、電源投入時や定期的にキャリブレーションを行う。');
+Q('6-5','遠隔地に設置したIoTデバイスのトラブル対策として教科書が挙げているものはどれか。',
+['ソフトウェア・リセットやハードウェア・リセット（自動で電源On/Off）、遠隔からのプログラム書換え','毎日現地に行って点検する','リセット機能は付けない','通信を止めて内部にだけ記録する','電池を使わずに動かす'],
+'遠隔地は点検・対応のコストが高いので、リセット機能や遠隔書換え、異常をメールで知らせる仕組みが必要。');
+Q('6-5','温度・湿度・二酸化炭素センサの設置場所として教科書が推奨しているものはどれか。',
+['ある程度風が流れる場所（推奨風速5m/秒）','密閉された箱の中','直射日光が当たる場所','雨ざらしの場所','振動が大きい場所'],
+'温湿度やCO₂を正しく測るには空気が流れる場所に置く。');
+
+/* ---------- 7-1 (10) ---------- */
+Q('7-1','教科書によると、2025年に世界のIoTデバイスはどの程度になるとされているか。',
+['440億台超','4.4億台','44万台','4,400万台','4.4兆台'],
+'IoTデバイスは2025年には世界で440億台を超えるとされている。');
+Q('7-1','HPE（2015年）の調査結果として教科書が紹介しているものはどれか。',
+['IoTデバイスの90%が少なくとも一つ以上のパーソナルデータを保有している','IoTデバイスの10%だけが暗号化されていないネットワークを使っている','すべてのデバイスが十分な強度のパスワードを使っている','脆弱なWebインタフェースを持つのは10台中1台だけ','個人情報を持つデバイスはほとんどない'],
+'90%が個人データを保有、10台中6台が脆弱なWebインタフェース、80%が不十分なパスワード、70%が暗号化されていないネットワークを使っている。');
+Q('7-1','図の（ア）に入る、人や環境に被害を与えないことを目的に「人」の側から守る考え方はどれか。',
+['セーフティ','セキュリティ','プライバシー','可用性','ゼロトラスト'],
+'セーフティ（機能安全）は誤動作や事故で人に被害を与えない設計で、セキュリティは情報の側から不正アクセスなどに備える。',['f712',{saf:'ア'}]);
+Q('7-1','図の（ア）に入る、情報セキュリティの分類はどれか。',
+['物理セキュリティ','人的セキュリティ','システムセキュリティ','ネットワークセキュリティ','アプリケーションセキュリティ'],
+'情報セキュリティは物理セキュリティ（防災・防犯・データ保存・電源・通信回線）と論理セキュリティ（システム・人的）に分かれる。',['f713',{ph:'ア'}]);
+Q('7-1','情報セキュリティの3大要件のうち「破壊・改ざんされておらず正しい値を保持していること」を表すものはどれか。',
+['完全性（Integrity）','機密性（Confidentiality）','可用性（Availability）','真正性（Authenticity）','責任追跡性（Accountability）'],
+'完全性はハッシュ関数やデジタル署名による改ざん検知で確保する。');
+Q('7-1','電力・プラント・工場などの制御システムで、情報システムと比べて重視する要件の順番として正しいものはどれか。',
+['可用性→完全性→機密性（AIC）','機密性→完全性→可用性（CIA）','完全性→機密性→可用性','機密性だけを重視する','3つとも重視しない'],
+'情報システムは機密性重視の「CIA」だが、制御システムは稼働停止が収益や人命に関わるため可用性最優先の「AIC」。');
+Q('7-1','図の（ア）に入る、発生しにくいが被害が大きいリスクへの対処はどれか。',
+['リスクの移転（他社の製品・サービスへ置き換える）','リスクの回避','リスクの保有','リスクの低減','リスクの拡大'],
+'発生しやすく被害が大きければ回避、発生しにくく被害が小さければ保有、発生しにくく被害が大きければ移転、その中間は低減。',['f714',{tr:'ア'}]);
+Q('7-1','知識や経験が不足した人が誤った操作をしても事故につながらないようにする考え方はどれか。',
+['フールプルーフ','フォールトトレランス','ゼロトラスト','フェールセーフ','セキュアブート'],
+'フールプルーフの例はユーザ権限を最小限にすること。フォールトトレランスは一部に障害が出ても全体を止めずに稼働を続ける考え方。');
+Q('7-1','システムの一部に障害が発生しても、機能を縮小してでも全体を停止させず稼働を続ける考え方はどれか。',
+['フォールトトレランス','フールプルーフ','リスクの回避','ゼロデイ','バックドア'],
+'フォールトトレランスはリスク低減の例として紹介されている。');
+Q('7-1','ゼロトラストの説明として正しいものはどれか。',
+['ネットワークの通信は信頼できない前提で、すべてのアクセスを検証しログを残す。Forrester Research社が2010年に提唱した','社内ネットワークの通信はすべて信頼してよいとする考え方','ファイアウォールで境界を守れば十分とする考え方','ゼロデイ攻撃だけに対処する考え方','パスワードを使わない認証方式'],
+'クラウド利用やテレワークで社内外の境界があいまいになり、内部不正もあるため、すべての通信を検証する。');
+/* ---------- 7-2 (7) ---------- */
+Q('7-2','通信可能なポートを探索し、稼働中のアプリケーションの種類やバージョンを調べる行為はどれか。',
+['ポートスキャン','ブルートフォース攻撃','辞書攻撃','ファジング','バッファオーバーフロー'],
+'ポートスキャンで得たバナー情報からセキュリティホールを探される。対策はファイアウォールのフィルタリング。');
+Q('7-2','警察庁が増加を指摘している、ルータやネットワークカメラなどLinux組込み機器を狙った不正アクセスの対象として正しいものはどれか。',
+['Telnet（ポート番号23/TCP）','HTTP（ポート番号80）','HTTPS（ポート番号443）','DNS（ポート番号53）','SMTP（ポート番号25）'],
+'Telnet（23/TCP）への不正アクセスが増えている。');
+Q('7-2','2009年に登場した、インターネットに接続された機器を検索できるサービスはどれか。',
+['SHODAN','nmap','NICTER','Stuxnet','FIDO'],
+'SHODANはネットワークスキャンで応答メッセージを集めてデータベース化している。管理者の確認にも使えるが、悪用も懸念される。');
+Q('7-2','バッファオーバーフローの対策として正しいものはどれか。',
+['getsやstrcpyなどバッファサイズをチェックしない関数を使わず、入力データの長さをチェックする','C言語の配列を大きくするだけでよい','セキュリティパッチは適用しない','ポートをすべて開放する','パスワードを短くする'],
+'開発者は危険な関数を避け長さをチェックし、利用者・運用者はパッチを適用する。試験工程ではファジングも有効。');
+Q('7-2','問題を引き起こすおそれのある文字列を片っ端から送り込み、出荷前に脆弱性を見つけるテスト手法はどれか。',
+['ファジング','ポートスキャン','ガーベジコレクション','ブルートフォース','キャリブレーション'],
+'ファジングでバッファオーバーフローなどの脆弱性を力ずくで発見する。');
+Q('7-2','マルウェアのうち、他のファイルに感染せず単体で増殖するものはどれか。',
+['ワーム','ウイルス','トロイの木馬','スパイウェア','ボット'],
+'ウイルスは他のファイルに感染して増殖し、ワームは単体で増殖する。ボットは遠隔操作、トロイの木馬は正常なプログラムを装う。');
+Q('7-2','図の（ア）について、攻撃者がマルウェアに指令を送り制御するためのサーバを何というか。',
+['C&C（Command & Control）サーバ','DNSサーバ','プロキシサーバ','ネームノード','ブローカー'],
+'標的型攻撃では、感染した端末にバックドアを作り、C&Cサーバから遠隔操作して情報を盗む。',['f722',{cc:'ア'}]);
+/* ---------- 7-3 (8) ---------- */
+Q('7-3','インシデント発生時に情報を集約し、対応の指示や報告を行う専門組織はどれか。',
+['CSIRT','NISC','FIDO','IPA','OASIS'],
+'CSIRT（Computer Security Incident Response Team）は組織内のインシデント対応チーム。');
+Q('7-3','生体認証のうち、年齢を重ねても変化しないとされるものはどれか。',
+['虹彩','声紋','顔','体重','筆跡'],
+'虹彩は加齢による変化がない。生体認証の誤りには「他人受入れ」と「本人拒否」がある。');
+Q('7-3','公開鍵暗号化方式と生体認証を組み合わせ、パスワードレスのオンライン認証を実現する標準はどれか。',
+['FIDO','WPA3','TLS','IPsec','ISMS'],
+'FIDOではデバイスに生体情報を登録し、ログイン時にデバイス上で生体認証する。');
+Q('7-3','共通鍵暗号化方式で、n人が互いに暗号通信するのに必要な鍵の数はどれか。',
+['n(n−1)/2個','n個','2n個','n²個','1個'],
+'共通鍵は相手ごとに必要なので、n(n−1)/2個になり、鍵の配布が課題になる。');
+Q('7-3','図の（ア）に入る、Bさんが受け取った暗号文を復号するときに使う鍵はどれか。',
+['Bさんの秘密鍵','Bさんの公開鍵','Aさんの秘密鍵','Aさんの公開鍵','共通鍵'],
+'公開鍵暗号では受信者（Bさん）の公開鍵で暗号化し、Bさん自身の秘密鍵で復号する。代表はRSA。',['f732',{sk:'ア'}]);
+Q('7-3','ハッシュ関数の性質として正しいものはどれか。',
+['任意の長さの入力から固定長の値を出力し、ハッシュ値から入力値を求めるのは困難（一方向性）','入力と同じ長さの値を出力する','ハッシュ値から入力値を簡単に復元できる','同じハッシュ値を持つ異なる入力を簡単に作れる','秘密鍵がないと計算できない'],
+'ハッシュ関数には一方向性、第2原像計算困難性、衝突困難性がある。');
+Q('7-3','図の（ア）に入る、送信者がハッシュ値からデジタル署名を作るときに使う鍵はどれか。',
+['送信者の秘密鍵','送信者の公開鍵','受信者の公開鍵','受信者の秘密鍵','共通鍵'],
+'送信者は自分の秘密鍵で署名し、受信者は送信者の公開鍵で復号してハッシュ値を照合する。一致すれば改ざんがなく本人から送られたとわかる。',['f733',{k1:'ア'}]);
+Q('7-3','修正不能な脆弱性が見つかり事実上使用禁止となったSSLの後継のセキュリティプロトコルはどれか。',
+['TLS','IPsec','WEP','SSH','RC4'],
+'SSLの後継はTLS（Transport Layer Security）で、SSL/TLSと併記されることが多い。');
+/* ---------- 7-4 (9) ---------- */
+Q('7-4','物理的に盗まれたり不正アクセスされたりしたときの、データやソフトウェアの解析されにくさを何というか。',
+['耐タンパー性','可用性','セキュアブート','冗長性','可搬性'],
+'筐体を樹脂で充填したり、想定外の信号でメモリを自動消去したりする。暗号鍵の処理を行う専用ハードウェアHSMやTPMもある。');
+Q('7-4','電源投入時にソフトウェアが正規品かを検証し、問題がなければ起動する仕組みはどれか。',
+['セキュアブート','ホワイトリスト','ゼロトラスト','ファジング','フールプルーフ'],
+'セキュアブートはもともとBIOSに代わる標準UEFIの一機能。デジタル署名を持つソフトだけを実行する。');
+Q('7-4','図の（ア）に入る、クロスサイトスクリプティングやSQLインジェクションなどWebアプリケーションの脆弱性を狙う攻撃を防ぐ仕組みはどれか。',
+['WAF（Web Application Firewall）','ファイアウォール','IDS','VPN','HSM'],
+'ファイアウォールやIDS/IPSではアプリの脆弱性を狙う攻撃に対処できない。WAFはHTTP通信を分析して防ぐ。',['f741',{waf:'ア'}]);
+Q('7-4','IDSとIPSの違いとして正しいものはどれか。',
+['IDSは侵入を検知し、IPSは検知したパケットをリアルタイムに遮断まで行う','IDSは遮断し、IPSは検知だけ行う','どちらも暗号化を行う','IDSは無線LAN専用である','IPSはウイルス対策ソフトのことである'],
+'IDSにはネットワーク上を監視するNIDSと、サーバに直接入れるHIDSがある。');
+Q('7-4','インターネットVPNのうち、SSL/TLSを使い、アプリがHTTPS対応なら簡単に導入できるものはどれか。',
+['SSL-VPN','IPsec-VPN','IP-VPN','広域イーサネット','専用線'],
+'IPsec-VPNはIPパケットを暗号化しネットワーク層より上位のプロトコルに依存しない。SSL-VPNは上位層で暗号化する。');
+Q('7-4','脆弱性が発見される前や、最新のパターンファイルが適用される前に行われる攻撃を何というか。',
+['ゼロデイ攻撃','標的型攻撃','辞書攻撃','DRDoS攻撃','ブルートフォース攻撃'],
+'パターンマッチング方式では防げないので、アプリが限定されるIoTでは登録したアプリだけを実行するホワイトリスト方式が有効。');
+Q('7-4','無線LANの暗号化方式の説明として正しいものはどれか。',
+['WPA2（2004年）は暗号にAESを採用した','WEPは現在も最も安全な方式である','WPAはAESを採用し、WEPより格段に強度が高い','WPA3は2002年に策定された','SSIDを隠すだけで暗号化は不要である'],
+'WEPはRC4で脆弱。WPA（2002年）はTKIPで鍵を更新するがRC4なので強度はWEPと大差ない。WPA2（2004年）でAES、WPA3は2018年。');
+Q('7-4','企画・設計の段階から事前にセキュリティ対策を組み込む考え方を何というか。',
+['セキュリティ・バイ・デザイン','プライバシー・バイ・デザイン','ゼロトラスト','フールプルーフ','DevOps'],
+'後付けの対策は本質的な対処にならず費用も増える。IoTデバイスはライフサイクルが5〜10年と長いので更新の仕組みも必要。');
+Q('7-4','IoT推進コンソーシアム（総務省・経産省）の「IoTセキュリティガイドラインVer1.0」が一般利用者向けに示すルールとして正しいものはどれか。',
+['使用しなくなった機器は電源を切り、手放すときはデータを消す','初期設定のパスワードはそのまま使う','問合せ窓口やサポートがない機器を優先して買う','使っていない機器もつなぎっぱなしにする','機器を手放すときもデータは残す'],
+'一般利用者向けには、サポートのない機器を控える、初期設定に気をつける、使わない機器は電源を切る、手放すときはデータを消す、が示されている。');
+/* ---------- 7-5 (6) ---------- */
+Q('7-5','情報セキュリティマネジメントシステム（ISMS）の国際規格はどれか。',
+['ISO/IEC 27001','IEC 61508','IEC 62443-2-1','ISO/IEC 15408','MISRA C'],
+'ISMSは英国規格BS 7799をもとに2005年にISO/IEC 27001となり、2006年にJIS Q 27001が制定された。PDCAサイクルで運用する。');
+Q('7-5','産業用制御システム向けのCSMSについて正しいものはどれか。',
+['IEC 62443-2-1を基準とし、2014年7月に日本が世界に先駆けて認証を開始した','ISO/IEC 27017を基準とする','機密性を最優先する「C-I-A」で考える','クラウドサービスのアドオン認証である','自動車のC言語コーディング規約である'],
+'CSMSはサービス中断の回避を最優先する「A-I-C」で考える。');
+Q('7-5','1998年に英国の団体が自動車分野向けに作成した、C言語のコーディングガイドラインはどれか。',
+['MISRA C','ISO/IEC 27001','IEC 61508','JIS Q 27001','PMBOK'],
+'MISRA Cは航空・宇宙・鉄道・医療機器などにも広がっている。最新は2023年版。');
+Q('7-5','個人情報保護法の2020年改正の内容として正しいものはどれか。',
+['漏えい等が発生したときの個人情報保護委員会への報告と本人通知の義務化','個人情報保護委員会の新設','匿名加工情報制度の創設','5,000人分以下の小規模事業者を対象にすること','法律の制定'],
+'2015年改正：小規模事業者の対象化・匿名加工情報・個人情報保護委員会。2020年改正：請求権の拡充・漏えい時の報告義務化・仮名加工情報。2021年：ルールの統合。');
+Q('7-5','サイバーセキュリティ基本法に基づき、2015年1月に内閣官房に設置された組織はどれか。',
+['NISC（内閣サイバーセキュリティセンター）','CSIRT','IPA','JIPDEC','NICT'],
+'サイバーセキュリティ基本法は2014年11月に制定され、内閣にサイバーセキュリティ戦略本部、内閣官房にNISCが置かれた。');
+Q('7-5','IoT製品に対するセキュリティ適合性評価制度について正しいものはどれか。',
+['☆1・☆2は自己適合宣言、☆3以上は独立した第三者による評価（第三者認証）','すべての段階で第三者認証が必要','パソコンやスマートフォンも対象','法律で義務付けられた強制制度','☆1が最も高いレベル'],
+'任意の制度で、PC・スマホは対象外。政府機関や重要インフラ事業者の調達に活用される。');
+
+/* ---------- 8-1 (9) ---------- */
+Q('8-1','最初に開発計画をしっかり立て、各工程を順番に完了し前の工程に戻らないことを前提とする開発手法はどれか。',
+['ウォーターフォール型','アジャイル型','プロトタイプ型','スパイラル型','ハイブリッド型'],
+'ウォーターフォール型は計画駆動型の代表。仕様変更の可能性が少ない大規模システムに向く。');
+Q('8-1','アジャイル型とプロトタイプ型の双方を取り入れ、小さな単位で開発とテストを繰り返す手法はどれか。',
+['スパイラル型','ウォーターフォール型','V字モデル','PMBOK','リーン'],
+'スパイラル型は開発完了前に動くものを見られ、想定していなかった機能要件の明確化や不要機能の削除ができる。');
+Q('8-1','ウォーターフォール型とアジャイル型を選ぶ判断基準として教科書が挙げているものはどれか。',
+['仕様変更の有無（可能性）','開発者の人数だけ','使うプログラミング言語','サーバの台数','開発場所'],
+'仕様変更がなければウォーターフォール、変更が考えられるならアジャイルを選ぶ。');
+Q('8-1','アジャイル型の適用事例として教科書の表に合うものはどれか。',
+['Webサービスやスマホアプリ','発電所システム','ダム関連システム','要件が明確な金融システム','定型業種パッケージ'],
+'アジャイルは市場動向や顧客要求で変更が起きやすいWebサービス・スマホアプリ・スタートアップなどに向く。');
+Q('8-1','図の（ア）に入る、ウォーターフォール型の工程はどれか。',
+['単体テスト','要件定義','基本設計','システムテスト','結合テスト'],
+'工程は①要件定義→②基本設計→③詳細設計→④プログラミング→⑤単体テスト→⑥結合テスト→⑦システムテストの順。',['f811',{w5:'ア'}]);
+Q('8-1','PMBOKの第7版（2021年）で、プロジェクトの目標として変更された内容はどれか。',
+['QCD（品質・費用・納期）の達成から「価値の提供」へ','「価値の提供」からQCDの達成へ','コスト削減のみに変更','納期の厳守のみに変更','ドキュメントの完成へ'],
+'PMBOKは米国PMIが1986年に初版を出したプロジェクトマネジメントの世界標準。第7版にはアジャイルソフトウェア開発宣言の価値観も反映されている。');
+Q('8-1','アジャイルソフトウェア開発宣言（2001年）の内容として正しいものはどれか。',
+['計画に従うことよりも変化への対応を','変化への対応よりも計画に従うことを','動くソフトウェアよりも包括的なドキュメントを','顧客との協調よりも契約交渉を','個人と対話よりもプロセスやツールを'],
+'宣言は「プロセスやツールよりも個人と対話を」「包括的なドキュメントよりも動くソフトウェアを」「契約交渉よりも顧客との協調を」「計画に従うことよりも変化への対応を」の4つ。');
+Q('8-1','図の（ア）に入る、新しいアイデアや仮説の実効性・実現可能性を開発着手前に検証する工程はどれか。',
+['PoC（概念実証）','エコシステム','デプロイ','CI/CD','BCP'],
+'PoCで投資対効果を見極め、途中頓挫のリスクを減らしてから、エコシステムの形で本開発・事業展開に進む。',['f814',{poc:'ア'}]);
+Q('8-1','産業界での「エコシステム」の意味として教科書の説明に合うものはどれか。',
+['様々な業態の企業が連携し、技術やノウハウを共有してビジネスを効果的・効率的に進める組織・仕組み','省エネルギーのための環境保護活動','単一企業がすべてを自社開発する体制','ソフトウェアの自動テストの仕組み','データのバックアップ方式'],
+'もとは生態系を構成する生物間の依存関係を表す生態学の言葉。');
+/* ---------- 8-2 (6) ---------- */
+Q('8-2','開発チームと運用チームが連携してシステムを開発・運用する考え方はどれか。',
+['DevOps','DevSecOps','MLOps','PMBOK','BCP'],
+'DevOpsはDevelopment（開発）とOperation（運用）の合成語で、デブオプスと読む。');
+Q('8-2','継続的インテグレーション（CI）の説明として正しいものはどれか。',
+['開発者向けの自動化プロセスで、コードの変更が自動的にビルド・テストされ共通のリポジトリに統合される','変更をリポジトリから本番環境へ自動的にリリースすることだけを指す','運用チームが手作業でテストする','セキュリティ対策を運用に組み込むこと','機械学習モデルを再学習すること'],
+'CIは開発者向け、CD（継続的デリバリー／デプロイメント）はテスト後のリポジトリへのアップや本番環境へのリリースを自動化する。');
+Q('8-2','継続的デプロイメントの説明として正しいものはどれか。',
+['変更をリポジトリから本番環境へ自動的にリリースする','運用チームが本番環境に手動で反映する','コードを書く前に設計書を作る','開発と運用を別々の会社が行う','テストを省略する'],
+'継続的デリバリーでは運用チームが本番環境へ反映し、継続的デプロイメントでは自動でリリースされる。');
+Q('8-2','機械学習モデルを使うシステムで、本稼働後の精度劣化に備えてモニタリングや再学習を開発段階から組み込む手法はどれか。',
+['MLOps','DevSecOps','ウォーターフォール','PoC','スクラム'],
+'機械学習モデルは環境の変化で精度が落ちるので、精度監視・更新通知・特徴量の見直し・再学習・再デプロイを仕組み化する。');
+Q('8-2','セキュリティ対策を開発から運用まで組み込み、継続的な監視やパッチの迅速な適用を行う考え方はどれか。',
+['DevSecOps','MLOps','CI','ハイブリッド開発','フールプルーフ'],
+'DevSecOpsは対策機能の適用自動化なども含む。');
+Q('8-2','ハイブリッド開発の説明として正しいものはどれか。',
+['基本設計や総合テストが得意なウォーターフォールと、詳細設計やユーザニーズ抽出が得意なアジャイルを組み合わせる','クラウドとオンプレミスを組み合わせる','有線と無線を組み合わせる','人間とAIで開発を分担する','DevOpsとBCPを組み合わせる'],
+'それぞれの得意な工程を組み合わせるのがハイブリッド開発。');
+/* ---------- 8-3 (4) ---------- */
+Q('8-3','BCPの説明として正しいものはどれか。',
+['災害や事故などで通常業務ができなくなったとき、事業を継続するため業務を短期間で復旧させる計画をあらかじめ策定するもの','建物の防災設備を整える防災計画そのもの','新規事業の売上計画','システムの開発計画','個人情報の保護方針'],
+'BCP（Business Continuity Plan）は「事業継続計画」であり、防災計画ではない。');
+Q('8-3','BCPで想定される事態として教科書が挙げていないものはどれか。',
+['新製品の発売','地震や豪雨などの大災害','大規模停電や大規模火災','サイバー攻撃を含むテロ','パンデミック'],
+'ほかに、大規模な個人情報漏えいなど自社内の事故も想定される。');
+Q('8-3','IoTビジネスのBCPが従来のICT産業と違った視点を必要とする理由として教科書が挙げているものはどれか。',
+['センサやデバイスの数が膨大で、農林業や鉱業などでは所在が広範囲に点在するから','IoTではデータのバックアップが不要だから','IoTシステムは災害の影響を受けないから','IoTでは二重化ができないから','ヘルスケアのデータは重要でないから'],
+'ヘルスケアは生命に直結し、エネルギーや運輸は社会インフラなので、優先度付けと日常の準備も重要になる。');
+Q('8-3','IoTのBCPにおける日常の準備として教科書が挙げているものはどれか。',
+['データのバックアップやシステムの二重化','センサの台数を減らすこと','通信をすべて止めること','防災訓練だけを行うこと','データを削除すること'],
+'被害を受けても速やかに復旧できるよう、バックアップや二重化を日頃から準備しておく。');
+/* ---------- 8-4 (6) ---------- */
+Q('8-4','著作権の説明として正しいものはどれか。',
+['著作物を創作した時点で自動的に発生する、著作物を独占的に利用できる権利','登録しないと発生しない権利','インターネット上の作品には発生しない','"All rights reserved"は「すべての権利を放棄する」という意味','私的使用のための複製も一切認められない'],
+'著作権は創作と同時に発生する。私的使用の複製や公正な引用などは例外として認められている。');
+Q('8-4','CCライセンスの「改変禁止」を表す記号はどれか。',
+['ND','NC','SA','BY','CC0'],
+'BY＝表示、NC＝非営利、ND＝改変禁止、SA＝継承。');
+Q('8-4','CCライセンスの「継承（SA）」の意味として正しいものはどれか。',
+['改変した場合、元の作品と同じライセンスで公開する','原作者のクレジットを表示する','営利目的で利用しない','元の作品を改変しない','著作権を放棄する'],
+'SA（Share Alike）は改変した作品も同じ条件で公開することを求める。');
+Q('8-4','図の（ア）に入る、商用利用を許可しないが改変は許可するCCライセンスはどれか。',
+['CC BY-NC','CC BY','CC BY-ND','CC BY-NC-ND','CC BY-SA'],
+'商用不可（NC）で改変可ならCC BY-NC（継承ならCC BY-NC-SA）。商用可で改変不可ならCC BY-ND。',['f842',{c:'ア'}]);
+Q('8-4','CCライセンスの組合せは全部で何種類か。',
+['6種類','4種類','8種類','10種類','16種類'],
+'すべて表示（BY）を含み、BY／BY-SA／BY-ND／BY-NC／BY-NC-SA／BY-NC-NDの6種類。');
+Q('8-4','CCライセンスを中心となって発表した人物と年の組み合わせとして正しいものはどれか。',
+['2002年・ローレンス・レッシグ','2001年・クリス・アンダーソン','2005年・マッシモ・バンジ','2010年・ティム・バーナーズ＝リー','2012年・ジェフリー・ヒントン'],
+'CCライセンスは2002年に米国の法学者ローレンス・レッシグを中心に発表されたオープンライセンス。');
+
+/* ===== データ整形 ===== */
+const SEC_TITLE={};BOOK.forEach(ch=>ch.sections.forEach(s=>SEC_TITLE[s.id]=s.title));
+(function numberQs(){const cnt={};QS.forEach((q,i)=>{cnt[q.sec]=(cnt[q.sec]||0)+1;q.no=q.sec+'-'+String(cnt[q.sec]).padStart(2,'0');q.idx=i;
+ if(q.fig&&Object.keys(q.fig[1]).length&&!q.q.includes('（ア）'))q.q+='（図の（ア）にあたるものを選ぶ）';});})();
+const QBY={};QS.forEach(q=>QBY[q.no]=q);
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function shuffle(a,r){r=r||Math.random;a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function hash(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+const LETTERS=['1','2','3','4','5'];
+
+/* ===== 記録の保存（db優先、なければブラウザ） ===== */
+const store={stats:{},history:[]};let dbRef=null;let saving=Promise.resolve();let dirty=false;
+function lsGet(){try{return JSON.parse(localStorage.getItem('iot48-quiz-v1')||'null');}catch(e){return null;}}
+function lsSet(){try{localStorage.setItem('iot48-quiz-v1',JSON.stringify(store));}catch(e){}}
+function setSync(t){const el=document.getElementById('sync');if(el)el.textContent=t;}
+function merge(src){if(!src)return;store.stats=src.stats||{};store.history=src.history||[];}
+function initStore(){merge(lsGet());setSync('このブラウザに保存');}
+function persist(){lsSet();setSync('このブラウザに保存済み');if(!dbRef)return;dirty=true;
+ saving=saving.then(async()=>{if(!dirty)return;dirty=false;try{await dbRef.set(JSON.parse(JSON.stringify(store)));setSync('アカウントに保存済み');}catch(e){setSync('保存に失敗（この端末には保存済み）');}});}
+function rec(no,ok){const s=store.stats[no]||{c:0,n:0};s.n++;if(ok)s.c++;store.stats[no]=s;}
+
+/* ===== 画面切替 ===== */
+let view='book';
+function go(v){view=v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));rerender();window.scrollTo(0,0);}
+function rerender(){const m=document.getElementById('main');
+ if(view==='book')m.innerHTML=renderBook();else if(view==='quiz')renderQuiz(m);else renderList(m);}
+
+/* ===== 教科書 ===== */
+function renderBook(){
+ let opts='<option value="">目次から節を選ぶ</option>';let body='<div>';
+ BOOK.forEach(ch=>{opts+=`<optgroup label="第${ch.ch}章 ${ch.title}">`;
+  body+=`<div class="chapter-head"><div class="eyebrow">Chapter ${ch.ch}</div><h2>第${ch.ch}章 ${ch.title}</h2></div>`;
+  ch.sections.forEach(s=>{opts+=`<option value="s${s.id}">${s.id} ${s.title}</option>`;
+   const html=s.html.replace(/\{\{fig:(\w+)\}\}/g,(m,id)=>figBlock(id,{}));
+   const n=QS.filter(q=>q.sec===s.id).length;
+   body+=`<section class="sec" id="s${s.id}"><header><span class="num">${s.id}</span><h3>${s.title}</h3><span class="pg">${s.pages}・問題${n}問</span></header>${html}</section>`;});opts+='</optgroup>';});
+ body+='</div>';
+ return `<div class="book"><div class="mtoc"><select id="tocsel" aria-label="目次">${opts}</select></div>${body}</div>`;
+}
+document.addEventListener('change',e=>{if(e.target.id!=='tocsel'||!e.target.value)return;const t=document.getElementById(e.target.value);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});e.target.value='';});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jump]');if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+
+/* ===== 図の拡大 ===== */
+document.addEventListener('click',e=>{const f=e.target.closest('.fig');if(!f||e.target.closest('.zoomer'))return;
+ const svg=f.querySelector('svg');if(!svg)return;const cap=f.querySelector('figcaption');
+ const z=document.createElement('div');z.className='zoomer';z.setAttribute('role','dialog');
+ z.innerHTML=`<div class="zbar"><span>${cap?cap.textContent:''}（指で動かせます）</span><button class="btn" id="zclose" style="padding:8px 16px;font-size:14px">閉じる</button></div><div class="zbody">${svg.outerHTML}</div>`;
+ document.body.appendChild(z);document.body.style.overflow='hidden';
+ z.querySelector('#zclose').onclick=()=>{z.remove();document.body.style.overflow='';};});
+const _figBlock=figBlock;figBlock=function(id,b,c){return _figBlock(id,b,c).replace('<figure class="fig">','<figure class="fig"><span class="zoom">タップで拡大</span>');};
+/* ===== 問題演習 ===== */
+let S=null; // {items:[{no,order,pick}],i,phase:'q'|'a'|'done',tab}
+const SET_SIZE=50;
+function newSet(){const picks=shuffle(QS).slice(0,SET_SIZE);
+ S={items:picks.map(q=>({no:q.no,order:shuffle([0,1,2,3,4]),pick:null})),i:0,phase:'q',tab:'ng',saved:false};saveSession();}
+function saveSession(){try{sessionStorage.setItem('iot48-cur',JSON.stringify(S));}catch(e){}}
+function loadSession(){try{const s=JSON.parse(sessionStorage.getItem('iot48-cur')||'null');if(s&&s.items&&s.items.every(it=>QBY[it.no]))S=s;}catch(e){}}
+function qFigure(q){return q.fig?figBlock(q.fig[0],q.fig[1],FIG[q.fig[0]].title):'';}
+function totals(){let n=0,c=0,seen=0;for(const k in store.stats){if(!QBY[k])continue;n+=store.stats[k].n;c+=store.stats[k].c;seen++;}return{n,c,seen};}
+function renderQuiz(m){
+ if(!S||S.phase==='idle'){const t=totals();
+  const hist=store.history.slice(-6).reverse().map(h=>`<li><span>${h.d}</span><span class="s">${h.s} / ${h.t}</span></li>`).join('')||'<li><span>まだ記録がありません</span></li>';
+  m.innerHTML=`<div class="hero-row"><div class="panel"><div class="eyebrow">Practice</div><div class="big">50問ランダム演習</div>
+  <p class="lede">全200問の中から50問を毎回ランダムに出題します。本番と同じく1問ずつ5択で答え、答えるとすぐに正誤と解説が出ます。1セット終わると、正解した問題と間違えた問題を見直せます。</p>
+  <div class="chips"><span class="chip">全200問</span><span class="chip">図の穴埋め ${QS.filter(q=>q.fig&&Object.keys(q.fig[1]).length).length}問</span><span class="chip">第4〜8章</span></div>
+  <div class="btn-row"><button class="btn" id="start">問題演習を開始</button>${S&&S.phase!=='idle'?'':''}</div></div>
+  <div class="panel"><div class="eyebrow">My record</div><div class="stats-grid">
+  <div class="stat"><div class="v">${t.seen}</div><div class="l">解いた問題（/200）</div></div>
+  <div class="stat"><div class="v">${t.n}</div><div class="l">延べ解答数</div></div>
+  <div class="stat"><div class="v">${t.n?Math.round(t.c/t.n*100):0}%</div><div class="l">通算正答率</div></div></div>
+  <h4 style="margin:16px 0 0;font-size:14px">最近のセット</h4><ul class="hist">${hist}</ul></div></div>`;
+  m.querySelector('#start').onclick=()=>{newSet();rerender();};return;}
+ if(S.phase==='done'){renderResult(m);return;}
+ const it=S.items[S.i];const q=QBY[it.no];
+ const answered=it.pick!==null;
+ let ch='';it.order.forEach((ci,k)=>{let cls='';if(answered){if(ci===0)cls='correct';else if(ci===it.pick)cls='wrong';}
+  ch+=`<li><button class="choice ${cls}" data-ci="${ci}" ${answered?'disabled':''}><span class="mk">${LETTERS[k]}</span><span>${esc(q.c[ci])}</span></button></li>`;});
+ const fb=answered?`<div class="fb ${it.pick===0?'ok':'ng'}"><strong>${it.pick===0?'正解':'不正解'}</strong>${esc(q.e)}</div>`:'';
+ m.innerHTML=`<div class="panel"><div class="qhead"><span class="qno">${q.no}</span><span class="qsec">${q.sec} ${SEC_TITLE[q.sec]}</span><div class="prog"><i style="width:${(S.i+(answered?1:0))/S.items.length*100}%"></i></div><span class="count">${S.i+1} / ${S.items.length}</span></div>
+ <div class="qtext">${esc(q.q)}</div>${qFigure(q)}<ul class="choices">${ch}</ul>${fb}
+ ${answered?`<div class="actbar"><button class="btn" id="next">${S.i+1<S.items.length?'次の問題へ':'結果を見る'}</button></div>`:''}<button class="quitlink" id="quit">中断してトップへ</button></div>`;
+ if(answered&&S._just){S._just=false;const fbEl=m.querySelector('.fb');if(fbEl)setTimeout(()=>fbEl.scrollIntoView({behavior:'smooth',block:'center'}),30);}
+ m.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{if(it.pick!==null)return;it.pick=+b.dataset.ci;S._just=true;rec(q.no,it.pick===0);persist();saveSession();rerender();});
+ const nx=m.querySelector('#next');if(nx)nx.onclick=()=>{if(S.i+1<S.items.length){S.i++;}else{finish();}saveSession();rerender();window.scrollTo(0,0);};
+ m.querySelector('#quit').onclick=()=>{S={phase:'idle'};saveSession();rerender();};
+}
+function finish(){S.phase='done';const ok=S.items.filter(x=>x.pick===0).length;
+ if(!S.saved){const d=new Date();const p=n=>String(n).padStart(2,'0');
+  store.history.push({d:`${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`,s:ok,t:S.items.length});
+  store.history=store.history.slice(-50);S.saved=true;persist();}
+ S.tab=ok===S.items.length?'ok':'ng';}
+function renderResult(m){
+ const ok=S.items.filter(x=>x.pick===0),ng=S.items.filter(x=>x.pick!==0);
+ const list=(S.tab==='ok'?ok:ng);
+ const cards=list.map(it=>{const q=QBY[it.no];const good=it.pick===0;
+  return `<div class="rv ${good?'ok':'ng'}"><div class="qhead"><span class="qno">${q.no}</span><span class="qsec">${q.sec} ${SEC_TITLE[q.sec]}</span></div>
+  <div class="qtext" style="font-size:15.5px">${esc(q.q)}</div>${qFigure(q)}
+  <div class="ans">${good?'':`<span class="you">あなたの解答：${esc(it.pick===null?'未解答':q.c[it.pick])}</span>`}<span class="cor">正解：${esc(q.c[0])}</span></div>
+  <div class="ex">${esc(q.e)}</div></div>`;}).join('')||`<p class="empty">${S.tab==='ok'?'正解した問題はありません':'間違えた問題はありません。全問正解です'}</p>`;
+ m.innerHTML=`<div class="panel"><div class="eyebrow">Result</div><div class="score-big">${ok.length}<small> / ${S.items.length}問 正解（${Math.round(ok.length/S.items.length*100)}%）</small></div>
+ <div class="btn-row"><button class="btn" id="again">新しい50問で演習</button>${ng.length?`<button class="btn ghost" id="retry">間違えた${ng.length}問だけ解き直す</button>`:''}<button class="btn ghost" id="home">トップへ</button></div>
+ <div class="seg" role="group" aria-label="見直す問題"><button data-t="ng" aria-pressed="${S.tab==='ng'}">間違えた問題 ${ng.length}</button><button data-t="ok" aria-pressed="${S.tab==='ok'}">正解した問題 ${ok.length}</button></div>
+ ${cards}</div>`;
+ m.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;saveSession();rerender();});
+ m.querySelector('#again').onclick=()=>{newSet();rerender();window.scrollTo(0,0);};
+ m.querySelector('#home').onclick=()=>{S={phase:'idle'};saveSession();rerender();};
+ const r=m.querySelector('#retry');if(r)r.onclick=()=>{S={items:shuffle(ng).map(it=>({no:it.no,order:shuffle([0,1,2,3,4]),pick:null})),i:0,phase:'q',tab:'ng',saved:false};saveSession();rerender();window.scrollTo(0,0);};
+}
+
+/* ===== 問題一覧 ===== */
+let L={sort:'num',ch:'all',open:new Set()};
+function renderList(m){
+ let qs=QS.slice();if(L.ch!=='all')qs=qs.filter(q=>q.sec.startsWith(L.ch+'-'));
+ const st=no=>store.stats[no]||{c:0,n:0};
+ if(L.sort==='hi')qs.sort((a,b)=>st(b.no).c-st(a.no).c||a.idx-b.idx);
+ if(L.sort==='lo')qs.sort((a,b)=>st(a.no).c-st(b.no).c||a.idx-b.idx);
+ const rows=qs.map(q=>{const s=st(q.no);const ord=shuffle([0,1,2,3,4],rng(hash(q.no)));const isOpen=L.open.has(q.no);
+  const hasBlank=q.fig&&Object.keys(q.fig[1]).length;
+  return `<details class="li" data-no="${q.no}" ${isOpen?'open':''}><summary><span class="qn">${q.no}</span><span class="qt">${hasBlank?'<span class="figtag">図</span>':''}${esc(q.q)}</span><span class="cnt ${s.c?'':'zero'}"><b>${s.c}</b><span>正答 / ${s.n}回出題</span></span></summary>
+  <div class="body">${isOpen?qFigure(q):''}<ol>${ord.map(ci=>`<li class="${ci===0?'cor':''}">${esc(q.c[ci])}${ci===0?'　← 正解':''}</li>`).join('')}</ol><div class="ex">${esc(q.e)}</div></div></details>`;}).join('');
+ m.innerHTML=`<div class="toolbar"><div><div class="eyebrow">All questions</div><div style="font-weight:900;font-size:22px">問題一覧（${qs.length}問）</div></div>
+ <label style="margin-left:auto">章<select id="fch"><option value="all">すべて</option><option value="4">第4章</option><option value="5">第5章</option><option value="6">第6章</option><option value="7">第7章</option><option value="8">第8章</option></select></label>
+ <label>並び順<select id="fsort"><option value="num">番号順</option><option value="hi">正答数が多い順</option><option value="lo">正答数が少ない順</option></select></label></div>
+ <p class="lede" style="margin-top:0;font-size:13.5px">番号は「章-節-通し番号」です（例：5-3-07＝第5章5-3節の7問目）。問題をタップすると選択肢・正解・解説が開きます。</p>${rows}`;
+ m.querySelector('#fch').value=L.ch;m.querySelector('#fsort').value=L.sort;
+ m.querySelector('#fch').onchange=e=>{L.ch=e.target.value;rerender();};
+ m.querySelector('#fsort').onchange=e=>{L.sort=e.target.value;rerender();};
+ m.querySelectorAll('details.li').forEach(d=>d.addEventListener('toggle',()=>{const no=d.dataset.no;const q=QBY[no];
+  if(d.open){L.open.add(no);const b=d.querySelector('.body');if(q.fig&&!b.querySelector('.fig'))b.insertAdjacentHTML('afterbegin',qFigure(q));}else L.open.delete(no);}));
+}
+
+/* ===== 起動 ===== */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+loadSession();
+if(S&&S.phase&&S.phase!=='idle'){view='quiz';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==='quiz'));}
+rerender();initStore();
+</script>
+</body>
+</html>
