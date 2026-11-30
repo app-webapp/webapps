@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>統計モデル 期末対策 練習問題</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#1d1d1f,#ececf0);--sub:light-dark(#5b5b60,#a4a4ad);--line:light-dark(#d9d9de,#3a3a42);--bg:light-dark(#f7f7f5,#141418);--card:light-dark(#fff,#1f1f25);--soft:light-dark(#f1f1ee,#26262d);--ok:light-dark(#1f7a4d,#5ccf93);--okbg:light-dark(#e7f5ee,#17362a);--ng:light-dark(#b3261e,#ff8a80);--ngbg:light-dark(#fbeaea,#3d1b1b);--acc:light-dark(#2b4c7e,#8fb3ff);--accbg:light-dark(#2b4c7e,#3d5f99)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px}
+header h1{font-size:15px;margin:0;font-weight:700;flex:1}
+.hbtn{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:36px}
+main{max-width:720px;margin:0 auto;padding:14px 14px 60px}
+h2{font-size:20px;margin:6px 0 4px;line-height:1.3}
+.lead{font-size:14px;color:var(--sub);margin:2px 0 12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.chap{display:grid;gap:9px}
+.cbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;min-height:56px}
+.cbtn:hover{border-color:var(--acc)}
+.cbtn .t{flex:1;font-weight:600}
+.cbtn .m{font-size:13px;color:var(--sub);white-space:nowrap;text-align:right}
+.cbtn.all{background:var(--accbg);color:#fff;border-color:var(--accbg)}
+.cbtn.all .m{color:#dfe6f5}
+.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--ngbg);color:var(--ng);font-weight:700;margin-left:6px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.qt{font-weight:600;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ng{background:var(--ngbg);border-color:var(--ng)}
+.exp{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14.5px}
+.verdict{font-weight:700;margin-right:4px}
+.verdict.ok{color:var(--ok)}.verdict.ng{color:var(--ng)}
+.f{font-family:"Times New Roman","Noto Serif JP",serif}
+.calc{font-size:14px;margin:4px 0 0}
+.next{display:block;width:100%;margin-top:12px;font:inherit;font-weight:700;font-size:16px;padding:12px;border:0;border-radius:10px;background:var(--accbg);color:#fff;cursor:pointer;min-height:48px}
+.next.sec{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.big{font-size:44px;font-weight:800;line-height:1.1;margin:8px 0 2px}
+.wl{margin:10px 0;padding:0;list-style:none;display:grid;gap:6px}
+.wl li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ng);border-radius:8px;padding:7px 10px;font-size:14px}
+.opt label{font-weight:700;margin-right:4px}
+.set{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);margin:12px 0}
+.set input{width:20px;height:20px}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>期末対策 練習問題</h1><button class="hbtn" id="home" hidden>章の選択へ</button></header>
+<main id="app"></main>
+<template id="sumtpl"><details>
+<summary>まとめ表：3例題の原因・結果の整理</summary>
+<table>
+<tr><th>3つの表現</th><th>原因側</th><th>結果側</th></tr>
+<tr><td>表現1</td><td>原因</td><td>結果</td></tr>
+<tr><td>表現2</td><td>前提</td><td>リアル情報（起きたこと）</td></tr>
+<tr><td>表現3</td><td>パラメータ θ</td><td>データ D</td></tr>
+</table>
+<table>
+<tr><th>例題</th><th>原因（前提・パラメータ）</th><th>結果（リアル情報・データ）</th></tr>
+<tr><td>天気・遅刻</td><td>天気（雨／晴れ）</td><td>遅刻した／しなかった</td></tr>
+<tr><td>病気・検査</td><td>病気である／ない</td><td>検査が陽性／陰性</td></tr>
+<tr><td>モンティ・ホール</td><td>アタリがどのドアにあるか</td><td>司会者がどのドアを開けたか</td></tr>
+</table>
+<table>
+<tr><th>用語</th><th>記号</th><th>意味</th></tr>
+<tr><td>事前確率</td><td class="f">P(θ)</td><td>結果を見る前の原因の確率</td></tr>
+<tr><td>尤度</td><td class="f">P(D | θ)</td><td>原因を前提としたとき、その結果が起きる確率</td></tr>
+<tr><td>周辺尤度</td><td class="f">P(D) = Σ P(D | θ)P(θ)</td><td>原因によらず、その結果が起きる確率（全確率）</td></tr>
+<tr><td>事後確率</td><td class="f">P(θ | D)</td><td>結果を見た後の原因の確率</td></tr>
+</table>
+</details></template>
+<script>
+{
+const S = (t)=>`<span class="f">${t}</span>`;
+const sections = [
+{title:"1. 3表現の等価性と原因・結果の分類", lead:"原因＝前提＝パラメータ、結果＝リアル情報＝データ", qs:[
+{q:"ベイズの定理における「原因・結果」を「パラメータ・データ」で言い換えた組み合わせとして正しいものはどれか。",
+ o:["原因＝パラメータ、結果＝データ","原因＝データ、結果＝パラメータ","原因＝尤度、結果＝事後確率","原因＝周辺尤度、結果＝事前確率"],a:0,
+ e:"原因（前提）がパラメータ、結果（リアル情報＝実際に起きたこと）が観測データに対応する。"},
+{q:"「前提」と「リアル情報（起きたこと）」のうち、ベイズの定理で事後確率を求める対象（＝推定したいもの）はどちらか。",
+ o:["リアル情報（起きたこと）","前提","どちらでもない（周辺尤度）","両方を同時に"],a:1,
+ e:"起きたこと（リアル情報）を手がかりに、その前提（原因）の確率を逆算するのがベイズの定理。事後確率は P(前提 | リアル情報)。"},
+{q:"天気・遅刻問題で「原因（前提）」に当たるものはどれか。",
+ o:["遅刻したこと","天気（雨か晴れか）","遅刻する確率","通学時間"],a:1,
+ e:"天気が原因で、遅刻はその結果として観測されるリアル情報。"},
+{q:"病気・検査問題で「結果（リアル情報）」に当たるものはどれか。",
+ o:["病気であるかどうか","有病率","検査が陽性だったこと","検査の感度"],a:2,
+ e:"病気かどうかが原因（前提）、陽性／陰性という検査結果が観測された結果。"},
+{q:"モンティ・ホール問題で「原因（パラメータ）」に当たるものはどれか。",
+ o:["司会者が開けたドア","解答者が最初に選んだドア","アタリがどのドアにあるか","ドアを変えるかどうか"],a:2,
+ e:"アタリの位置が原因（隠れた前提）。司会者が開けたドアはアタリの位置に依存して決まる結果（リアル情報）。"},
+{q:"モンティ・ホール問題で「データ（リアル情報）」に当たるものはどれか。",
+ o:["アタリの位置","司会者がハズレのドアを開けたこと","アタリの事前確率 1/3","ドアの総数"],a:1,
+ e:"司会者がどのドアを開けたかが、解答者が実際に観測できる情報（データ）。"},
+]},
+{title:"2. 事後確率・尤度・周辺尤度の定義", lead:"記号と意味の対応を確認", qs:[
+{q:"尤度を表す式はどれか（θ：パラメータ、D：データ）。",
+ o:[S("P(θ | D)"),S("P(D | θ)"),S("P(θ)"),S("P(D)")],a:1,
+ e:"尤度は「パラメータ（原因）を前提としたとき、データ（結果）が得られる確率」"+S("P(D | θ)")+"。"},
+{q:"事後確率を表す式はどれか。",
+ o:[S("P(D | θ)"),S("P(θ)"),S("P(θ | D)"),S("P(D, θ)")],a:2,
+ e:"データ（起きたこと）を条件としたパラメータ（原因）の確率 "+S("P(θ | D)")+"。"},
+{q:"ベイズの定理として正しいものはどれか。",
+ o:[S("P(θ | D) = P(D | θ)P(θ) / P(D)"),S("P(θ | D) = P(D)P(θ) / P(D | θ)"),S("P(θ | D) = P(D | θ) / P(θ)"),S("P(θ | D) = P(D | θ)P(D) / P(θ)")],a:0,
+ e:"事後確率 ＝ 尤度 × 事前確率 ÷ 周辺尤度。"},
+{q:"周辺尤度 "+S("P(D)")+" を表す式はどれか（原因 θ<sub>k</sub> が K 通り）。",
+ o:[S("Σ<sub>k</sub> P(θ<sub>k</sub> | D)"),S("Σ<sub>k</sub> P(D | θ<sub>k</sub>)P(θ<sub>k</sub>)"),S("Π<sub>k</sub> P(D | θ<sub>k</sub>)"),S("max<sub>k</sub> P(D | θ<sub>k</sub>)")],a:1,
+ e:"すべての原因について「尤度×事前確率」を足し合わせたもの（全確率の公式）。原因によらず、そのデータが得られる確率。"},
+{q:"天気・遅刻問題で、"+S("P(遅刻 | 雨)")+" は何と呼ばれるか。",
+ o:["事前確率","尤度","周辺尤度","事後確率"],a:1,
+ e:"原因（雨）を前提として結果（遅刻）が起きる確率なので尤度。"},
+{q:"天気・遅刻問題で、"+S("P(雨 | 遅刻)")+" は何と呼ばれるか。",
+ o:["事前確率","尤度","周辺尤度","事後確率"],a:3,
+ e:"結果（遅刻した）を見た後で原因（雨）を推定した確率なので事後確率。"},
+{q:"病気・検査問題で、周辺尤度に当たるものはどれか。",
+ o:["病気の人が陽性になる確率","有病率","（病気かどうかによらず）検査で陽性になる確率","陽性の人が病気である確率"],a:2,
+ e:"周辺尤度は "+S("P(陽性) = P(陽性|病気)P(病気) + P(陽性|健康)P(健康)")+"。"},
+{q:"モンティ・ホール問題（①を選び、司会者が③を開けた）で、"+S("P(③を開ける | アタリが②)")+" の値はどれか。",
+ o:["0","1/3","1/2","1"],a:3,
+ e:"アタリが②なら、司会者は①（選択済み）も②（アタリ）も開けられないので、必ず③を開ける。よって尤度は 1。"},
+{q:"同じ状況で "+S("P(③を開ける | アタリが①)")+" の値はどれか。",
+ o:["0","1/3","1/2","1"],a:2,
+ e:"アタリが①なら、②③はどちらもハズレなので、司会者はどちらかを等確率で開ける。尤度は 1/2。"},
+]},
+{title:"3. ベイズの定理：計算問題", lead:"手順：① 尤度×事前を原因ごとに計算 → ② 合計（周辺尤度）で割る", qs:[
+{q:"【天気・遅刻】ある学生の通学路で雨が降る確率は 0.3 である。雨の日に遅刻する確率は 0.4、晴れの日に遅刻する確率は 0.1 である。この学生が遅刻する確率（周辺尤度）はいくらか。",
+ o:["0.12","0.19","0.40","0.50"],a:1,
+ e:"<div class='calc'>"+S("P(遅刻) = 0.4×0.3 + 0.1×0.7 = 0.12 + 0.07 = 0.19")+"</div>"},
+{q:"【天気・遅刻】前問の学生がある日遅刻した。その日が雨だった確率（事後確率）に最も近いものはどれか。",
+ o:["0.30","0.40","0.63","0.88"],a:2,
+ e:"<div class='calc'>"+S("P(雨 | 遅刻) = 0.12 / 0.19 = 12/19 ≒ 0.632")+"</div>事前確率 0.3 が、遅刻という情報で約 0.63 に更新された。"},
+{q:"【天気・遅刻（3通り）】晴れ 0.5、曇り 0.3、雨 0.2 の確率で天気が決まる。遅刻する確率は晴れ 0.05、曇り 0.1、雨 0.4。遅刻した日が雨だった確率に最も近いものはどれか。",
+ o:["0.20","0.40","0.59","0.80"],a:2,
+ e:"<div class='calc'>"+S("P(遅刻) = 0.05×0.5 + 0.1×0.3 + 0.4×0.2 = 0.025 + 0.03 + 0.08 = 0.135")+"<br>"+S("P(雨 | 遅刻) = 0.08 / 0.135 ≒ 0.593")+"</div>"},
+{q:"【病気・検査】ある病気の有病率は 2% である。この病気の人が検査で陽性になる確率は 95%、病気でない人が誤って陽性になる確率は 10% である。検査で陽性になる確率（周辺尤度）はいくらか。",
+ o:["0.019","0.098","0.117","0.950"],a:2,
+ e:"<div class='calc'>"+S("P(陽性) = 0.95×0.02 + 0.10×0.98 = 0.019 + 0.098 = 0.117")+"</div>"},
+{q:"【病気・検査】前問で陽性と判定された人が実際に病気である確率に最も近いものはどれか。",
+ o:["約 2%","約 16%","約 50%","約 95%"],a:1,
+ e:"<div class='calc'>"+S("P(病気 | 陽性) = 0.019 / 0.117 ≒ 0.162")+"</div>有病率（事前確率）が低いと、検査の精度が高くても事後確率は低くなる。"},
+{q:"【病気・検査（再検査）】前問で陽性だった人が、同じ検査をもう一度受けて再び陽性だった。1回目の事後確率 0.162 を新たな事前確率として計算すると、病気である確率に最も近いものはどれか。",
+ o:["約 16%","約 32%","約 65%","約 95%"],a:2,
+ e:"<div class='calc'>"+S("0.95×0.162 = 0.154、0.10×0.838 = 0.0838")+"<br>"+S("P = 0.154 / (0.154 + 0.0838) ≒ 0.648")+"</div>事後確率を次の事前確率として使う（逐次更新）。"},
+{q:"【モンティ・ホール】3つのドア①②③のどれか1つにアタリがある。解答者が①を選ぶと、答えを知る司会者は残りのドアからハズレの③を開けた。周辺尤度 "+S("P(③を開ける)")+" はいくらか。",
+ o:["1/3","1/2","2/3","1"],a:1,
+ e:"尤度：アタリ①→1/2、②→1、③→0。事前確率は各 1/3。<div class='calc'>"+S("P(③を開ける) = 1/2×1/3 + 1×1/3 + 0×1/3 = 1/2")+"</div>"},
+{q:"【モンティ・ホール】前問で、ドアを②に変えた場合にアタリとなる確率（事後確率）はいくらか。",
+ o:["1/3","1/2","2/3","1"],a:2,
+ e:"<div class='calc'>"+S("P(アタリ② | ③を開ける) = (1 × 1/3) / (1/2) = 2/3")+"<br>"+S("P(アタリ① | ③を開ける) = (1/2 × 1/3) / (1/2) = 1/3")+"</div>変えたほうがよい。"},
+{q:"【モンティ・ホール（ドア4つ）】4つのドアのどれか1つにアタリがある。解答者が①を選ぶと、司会者は残り3つのうちハズレの④を1つだけ開けた（ハズレが複数あれば等確率で選ぶ）。②に変えた場合のアタリの確率はいくらか。",
+ o:["1/4","1/3","3/8","1/2"],a:2,
+ e:"尤度：アタリ①→1/3、②→1/2、③→1/2、④→0。事前確率は各 1/4。<div class='calc'>"+S("P(④を開ける) = 1/4 × (1/3 + 1/2 + 1/2) = 1/3")+"<br>"+S("P(アタリ② | ④) = (1/2 × 1/4) / (1/3) = 3/8")+"</div>①のままなら "+S("(1/3×1/4)/(1/3) = 1/4")+" なので、変えたほうがよい。"},
+{q:"【モンティ・ホール（アタリ2つ）】3つのドアのうち2つがアタリ。解答者が①を選ぶと、司会者は残りのドアからアタリの③を開けた。①のままにした場合のアタリの確率はいくらか。",
+ o:["1/3","1/2","2/3","1"],a:2,
+ e:"ハズレの位置を原因とする（各 1/3）。尤度：ハズレ①→1/2（②③どちらもアタリ）、ハズレ②→1、ハズレ③→0。<div class='calc'>"+S("P(③を開ける) = 1/3 × (1/2 + 1) = 1/2")+"<br>"+S("P(ハズレ① | ③) = (1/2×1/3)/(1/2) = 1/3")+" → ①がアタリの確率は "+S("1 − 1/3 = 2/3")+"</div>②に変えると 1/3 なので、変えないほうがよい。"},
+]},
+{title:"4. ベイズの定理：パラメトリック推定", lead:"パラメータ＝コンピュータのリアル（頭の中）、データ＝人間が検知できるリアル", qs:[
+{q:"パラメトリック推定で「パラメータが原因」とされる理由として最も適切なものはどれか。",
+ o:["パラメータはデータから計算される要約値だから","パラメータが決まるとデータの生まれ方（確率分布）が決まり、データはその結果として観測されるから","パラメータは人間が直接観測できるから","パラメータはデータより数が多いから"],a:1,
+ e:"パラメータはモデル内部（コンピュータの頭の中）のリアルで、それがデータを生み出す原因。人間が検知できるのは結果としての観測データ。"},
+{q:"パラメータの事後分布を表す式はどれか。",
+ o:[S("p(D | θ)"),S("p(θ | D) ∝ p(D | θ) p(θ)"),S("p(D) = ∫ p(D | θ) dθ"),S("p(θ) ∝ p(D | θ)")],a:1,
+ e:"事後分布 ∝ 尤度 × 事前分布。"+S("p(D)")+" は θ を含まない定数なので、比例関係で書ける。"},
+{q:"MAP推定値 "+S("θ<sub>MAP</sub>")+" を表す式はどれか。",
+ o:[S("argmax<sub>θ</sub> p(D | θ)"),S("argmax<sub>θ</sub> p(D | θ) p(θ)"),S("argmax<sub>θ</sub> p(θ)"),S("argmin<sub>θ</sub> p(θ | D)")],a:1,
+ e:"MAP（Maximum A Posteriori）推定は事後確率を最大にする θ。"+S("p(D)")+" は定数なので、尤度×事前分布の最大化と同じ。"},
+{q:"MAP推定が「点推定」と呼ばれる理由として正しいものはどれか。",
+ o:["事後分布全体を求めるから","事後分布の最大値（最頻値）を与える1つのパラメータ値だけを求めるから","事前分布を使わないから","データを1点だけ使うから"],a:1,
+ e:"事後分布の山の頂上（最大値）にある1点を推定値とする。分布全体を扱うのがベイズ推定。"},
+{q:"最尤推定がMAP推定の特別なケースになるのはどのようなときか。",
+ o:["事前分布が一様分布（定数）のとき","事前分布がガウス分布のとき","尤度が一様分布のとき","周辺尤度が1のとき"],a:0,
+ e:"事前分布 "+S("p(θ)")+" が定数なら、事後確率の最大化 ＝ 尤度 "+S("p(D | θ)")+" の最大化となり、最尤推定と一致する。"},
+{q:"最尤推定値 "+S("θ<sub>ML</sub>")+" を表す式はどれか。",
+ o:[S("argmax<sub>θ</sub> p(θ | D)"),S("argmax<sub>θ</sub> p(D | θ)"),S("argmax<sub>θ</sub> p(θ)"),S("argmax<sub>D</sub> p(D | θ)")],a:1,
+ e:"尤度を最大にするパラメータ。最大化する変数は θ（データ D は固定）であることに注意。"},
+{q:"混合ガウス分布で、MAP推定（または最尤推定）によって絞り込むパラメータの組として正しいものはどれか。",
+ o:["混合比 π、平均 μ、共分散 Σ","残差 e、回帰係数 w","尤度と周辺尤度","データ点 x の座標"],a:0,
+ e:"混合ガウス分布のパラメータは、各分布の混合比 π<sub>k</sub>、平均 μ<sub>k</sub>、共分散 Σ<sub>k</sub>。"},
+{q:"線形回帰 "+S("y = w<sub>0</sub> + w<sub>1</sub>x + ε")+" で、推定するパラメータに当たるものはどれか。",
+ o:[S("x と y"),S("w<sub>0</sub>, w<sub>1</sub>（およびノイズの分散 σ²）"),S("ε のみ"),"データ数 n"],a:1,
+ e:"回帰係数 w（切片・傾き）とノイズの分散が、データ（x, y）の生まれ方を決めるパラメータ。"},
+{q:"「パラメータを絞り込む」とは、ベイズの定理の観点ではどういうことか。",
+ o:["事前分布を広げること","データを観測して、事後分布がある値の周りに集中していくこと","周辺尤度を大きくすること","尤度を一様にすること"],a:1,
+ e:"データが増えるほど事後分布は鋭くなり、もっともらしいパラメータの範囲が狭まる。"},
+{q:"【MAP推定の計算】コインを4回投げて4回とも表だった。表の出る確率 θ の事前分布を Beta(3, 3) とする。"+S("θ<sub>MAP</sub> = (k + a − 1)/(n + a + b − 2)")+" を用いると、MAP推定値はいくらか（最尤推定値は 1）。",
+ o:["0.5","0.67","0.75","1"],a:2,
+ e:"<div class='calc'>"+S("θ<sub>MAP</sub> = (4 + 3 − 1)/(4 + 3 + 3 − 2) = 6/8 = 0.75")+"</div>事前分布が極端な推定（θ = 1）を防いでいる。"},
+]},
+{title:"5. MAP推定から理解する線形回帰・リッジ回帰", lead:"対数表示：log 事後 ＝ log 尤度 ＋ log 事前 − log 周辺尤度", qs:[
+{q:"ベイズの定理の対数表示として正しいものはどれか。",
+ o:[S("log p(θ | D) = log p(D | θ) + log p(θ) − log p(D)"),S("log p(θ | D) = log p(D | θ) × log p(θ)"),S("log p(θ | D) = log p(D | θ) − log p(θ) + log p(D)"),S("log p(θ | D) = p(D | θ) + p(θ)")],a:0,
+ e:"積は対数をとると和、割り算は差になる。"},
+{q:"対数表示で比較すると、MAP推定と最尤推定の違いはどの項の有無か。",
+ o:[S("log p(D)"),S("log p(θ)"),S("log p(D | θ)"),"違いはない"],a:1,
+ e:"MAP推定は "+S("log p(D | θ) + log p(θ)")+" を、最尤推定は "+S("log p(D | θ)")+" のみを最大化する。違いは事前分布の項 "+S("log p(θ)")+"。"},
+{q:"線形回帰における残差 "+S("e<sub>i</sub>")+" を表す式はどれか。",
+ o:[S("e<sub>i</sub> = y<sub>i</sub> − (w<sub>0</sub> + w<sub>1</sub>x<sub>i</sub>)"),S("e<sub>i</sub> = x<sub>i</sub> − y<sub>i</sub>"),S("e<sub>i</sub> = (y<sub>i</sub> − ȳ)²"),S("e<sub>i</sub> = w<sub>0</sub> + w<sub>1</sub>x<sub>i</sub>")],a:0,
+ e:"残差 ＝ 実測値 − 予測値（回帰直線上の値）。"},
+{q:"残差がガウス分布 "+S("N(0, σ²)")+" に従うとき、尤度 "+S("p(D | w)")+" を表す式はどれか。",
+ o:[S("Π<sub>i</sub> N(e<sub>i</sub> | 0, σ²)"),S("Σ<sub>i</sub> e<sub>i</sub>"),S("Π<sub>i</sub> e<sub>i</sub>²"),S("N(w | 0, τ²)")],a:0,
+ e:"各データの残差がガウス分布に従う確率密度の積が尤度。"},
+{q:"前問の尤度について、負の対数尤度 "+S("−log p(D | w)")+" は何に比例するか（定数項を除く）。",
+ o:["残差の和","残差の二乗和","係数の二乗和","データ数"],a:1,
+ e:"<div class='calc'>"+S("−log p(D | w) = (1/2σ²) Σ e<sub>i</sub>² + 定数")+"</div>よって、尤度最大化 ＝ 残差二乗和の最小化（最小二乗法）。"},
+{q:"残差プロットと尤度の関係について正しいものはどれか。",
+ o:["残差が0の周りに小さく散らばるほど尤度は大きい","残差が大きいほど尤度は大きい","残差に規則的なパターンがあるほど尤度は大きい","残差プロットと尤度は無関係"],a:0,
+ e:"ガウス分布の確率密度は 0 付近で最大なので、残差が 0 に近いほど尤度が大きい。パターンや偏りがあれば、モデル（直線）や誤差の仮定が不適切。"},
+{q:"残差プロットで、残差が0の周りに一定の幅でランダムに散らばっているとき、何が確認できるか。",
+ o:["残差がガウス分布 "+S("N(0, σ²)")+" に従うという仮定が妥当であること","モデルが過学習していること","回帰係数が0であること","事前分布が一様であること"],a:0,
+ e:"平均0・分散一定・パターンなしは、ガウス誤差の仮定（尤度の形）が成り立っていることを示す。"},
+{q:"リッジ回帰で回帰係数 w に置く事前分布はどれか。",
+ o:["平均0のガウス分布 "+S("N(0, τ²)"),"一様分布","ポワソン分布","ベルヌーイ分布"],a:0,
+ e:"「係数は0の近くにあるはず」という事前知識を平均0のガウス分布で表す。"},
+{q:"リッジ回帰の目的関数として正しいものはどれか。",
+ o:[S("Σ e<sub>i</sub>² + λ Σ w<sub>j</sub>²"),S("Σ e<sub>i</sub>² − λ Σ w<sub>j</sub>²"),S("Σ |e<sub>i</sub>| + λ"),S("λ Σ e<sub>i</sub>²")],a:0,
+ e:"残差二乗和（尤度の項）＋ λ × 係数の二乗和（事前分布の項、L2正則化）を最小化する。"},
+{q:"リッジ回帰をMAP推定として見たとき、正則化パラメータ λ を表す式はどれか（σ²：ノイズの分散、τ²：事前分布の分散）。",
+ o:[S("λ = σ² / τ²"),S("λ = τ² / σ²"),S("λ = σ² τ²"),S("λ = σ + τ")],a:0,
+ e:"<div class='calc'>"+S("−log 事後 = (1/2σ²)Σe<sub>i</sub>² + (1/2τ²)Σw<sub>j</sub>² + 定数")+"</div>2σ² を掛けると "+S("Σe<sub>i</sub>² + (σ²/τ²)Σw<sub>j</sub>²")+"。"},
+{q:"σ² = 4、τ² = 2 のとき、リッジ回帰の λ はいくらか。",
+ o:["0.5","2","6","8"],a:1,
+ e:S("λ = σ²/τ² = 4/2 = 2")},
+{q:"λ → 0 のとき、リッジ回帰は何と一致するか。",
+ o:["最小二乗法（最尤推定）","すべての係数が0のモデル","混合ガウスモデル","ポワソン回帰"],a:0,
+ e:"λ → 0 は τ² → ∞（事前分布が無限に広い＝一様に近い）に当たり、事前分布の効果が消えて最尤推定（最小二乗法）になる。"},
+{q:"λ を大きくするとどうなるか。",
+ o:["係数が0に向かって縮み、過学習が抑えられる","係数が大きくなり、データへの当てはまりが良くなる","残差が必ず0になる","事前分布の影響が弱くなる"],a:0,
+ e:"λ が大きい ＝ τ² が小さい ＝「係数は0付近」という事前知識が強い。大きすぎると当てはまりが悪くなる（未学習）。"},
+{q:"「リッジ回帰はMAP推定である」という主張の説明として最も適切なものはどれか。",
+ o:["ガウス誤差の尤度と、係数の平均0ガウス事前分布の積（事後確率）を最大化することが、残差二乗和＋L2正則化項の最小化と等価だから","残差の和を0にするから","周辺尤度を最大化するから","事前分布を使わないから"],a:0,
+ e:"二乗誤差＝負の対数尤度、L2正則化項＝負の対数事前分布。"},
+]},
+];
+
+
+const K='アイウエ';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let best={};try{best=JSON.parse(localStorage.getItem('bayes-best')||'{}')}catch(e){}
+const saveBest=()=>{try{localStorage.setItem('bayes-best',JSON.stringify(best))}catch(e){}};
+let auto=true;try{auto=localStorage.getItem('bayes-auto')!=='0'}catch(e){}
+const app=document.getElementById('app'), home=document.getElementById('home');
+let st=null, timer=null;
+
+function menu(){
+  clearTimeout(timer); home.hidden=true; st=null;
+  const total=sections.reduce((s,x)=>s+x.qs.length,0);
+  app.innerHTML=`<h2>章を選んで演習</h2><p class="lead">1セット＝1章。終わると間違えた問題だけを復習でき、続けて次の章へ進めます。問題と選択肢の順番は毎回シャッフルされます。</p>
+  <div class="chap">${sections.map((s,i)=>`<button class="cbtn" data-i="${i}"><span class="t">${s.title}</span><span class="m">${s.qs.length}問${best[i]!=null?`<br>前回 ${best[i]}/${s.qs.length}`:''}</span></button>`).join('')}
+  <button class="cbtn all" data-i="all"><span class="t">全章ミックス</span><span class="m">${total}問</span></button></div>
+  <label class="set"><input type="checkbox" id="auto" ${auto?'checked':''}>正解したら自動で次の問題へ進む</label>`;
+  app.appendChild(document.getElementById('sumtpl').content.cloneNode(true));
+  app.querySelectorAll('.cbtn').forEach(b=>b.onclick=()=>{const i=b.dataset.i;start(i==='all'?'all':+i)});
+  document.getElementById('auto').onchange=e=>{auto=e.target.checked;try{localStorage.setItem('bayes-auto',auto?'1':'0')}catch(x){}};
+  window.scrollTo(0,0);
+}
+function pool(ch){return ch==='all'?sections.flatMap((s,si)=>s.qs.map((q,qi)=>({...q,si}))):sections[ch].qs.map(q=>({...q,si:ch}))}
+function start(ch,list,round){
+  const qs=shuffle(list||pool(ch)).map(q=>{const order=shuffle(q.o.map((_,i)=>i));return {...q,order}});
+  st={ch,qs,i:0,correct:0,wrong:[],round:round||0,first:!list};
+  home.hidden=false; show();
+}
+function title(){return st.ch==='all'?'全章ミックス':sections[st.ch].title}
+function show(){
+  clearTimeout(timer);
+  const q=st.qs[st.i], n=st.qs.length;
+  app.innerHTML=`<h2>${title()}${st.round?`<span class="tag">復習 ${st.round}回目</span>`:''}</h2>
+  <div class="meta"><span>${st.i+1} / ${n} 問</span><span>正解 ${st.correct}</span></div>
+  <div class="bar"><i style="width:${st.i/n*100}%"></i></div>
+  <div class="q">${st.ch==='all'?`<div class="lead" style="margin:0 0 4px">${sections[q.si].title}</div>`:''}<div class="qt">${q.q}</div><div class="opts">${q.order.map((oi,k)=>`<button class="opt" data-k="${k}"><label>${K[k]}．</label>${q.o[oi]}</button>`).join('')}</div><div id="fb"></div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  window.scrollTo(0,0);
+}
+function answer(k){
+  const q=st.qs[st.i], ck=q.order.indexOf(q.a), ok=k===ck;
+  const bs=app.querySelectorAll('.opt');
+  bs.forEach((b,j)=>{b.disabled=true;if(j===ck)b.classList.add('ok')});
+  if(!ok){bs[k].classList.add('ng');st.wrong.push(q)}else st.correct++;
+  const last=st.i===st.qs.length-1;
+  document.getElementById('fb').innerHTML=`<div class="exp"><span class="verdict ${ok?'ok':'ng'}">${ok?'正解':'不正解'}</span>正解は ${K[ck]}。${q.e}</div><button class="next" id="nx">${last?'結果を見る':'次へ'}</button>`;
+  const go=()=>{clearTimeout(timer);if(last)result();else{st.i++;show()}};
+  document.getElementById('nx').onclick=go;
+  if(ok&&auto) timer=setTimeout(go,1100);
+  else document.getElementById('nx').focus({preventScroll:true});
+}
+function result(){
+  clearTimeout(timer);
+  const n=st.qs.length, w=st.wrong;
+  if(st.first&&st.ch!=='all'){best[st.ch]=st.correct;saveBest()}
+  const nextCh=st.ch==='all'?null:(st.ch+1<sections.length?st.ch+1:null);
+  app.innerHTML=`<h2>${title()}${st.round?`<span class="tag">復習 ${st.round}回目</span>`:''}</h2>
+  <div class="big">${st.correct} / ${n}</div><p class="lead">${w.length?`間違えた問題が ${w.length} 問あります。`:'全問正解です。'}</p>
+  ${w.length?`<button class="next" id="rv">間違えた ${w.length} 問だけ復習する</button>`:''}
+  ${nextCh!=null?`<button class="next ${w.length?'sec':''}" id="nc">次の章へ：${sections[nextCh].title}</button>`:''}
+  <button class="next sec" id="again">この章を最初からもう一度</button>
+  <button class="next sec" id="mn">章の選択へ戻る</button>
+  ${w.length?`<p class="lead" style="margin-top:16px">間違えた問題</p><ul class="wl">${w.map(q=>`<li>${q.q}</li>`).join('')}</ul>`:''}`;
+  const rv=document.getElementById('rv'); if(rv) rv.onclick=()=>start(st.ch,w,st.round+1);
+  const nc=document.getElementById('nc'); if(nc) nc.onclick=()=>start(nextCh);
+  document.getElementById('again').onclick=()=>start(st.ch);
+  document.getElementById('mn').onclick=menu;
+  window.scrollTo(0,0);
+}
+home.onclick=menu;
+document.addEventListener('keydown',e=>{
+  if(!st)return;
+  const nx=document.getElementById('nx');
+  if((e.key==='Enter'||e.key===' ')&&nx&&document.activeElement!==nx){e.preventDefault();nx.click();return}
+  const k='1234'.indexOf(e.key); if(k>=0){const b=app.querySelectorAll('.opt')[k]; if(b&&!b.disabled)b.click()}
+});
+menu();
+}
+</script>
+</body>
+</html>
