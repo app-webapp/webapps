@@ -87,6 +87,7 @@
   .ghost.warn{color:var(--warn);border-color:var(--warn)}
   details.rules{margin-top:16px;font-size:14px;color:var(--mute);line-height:1.75}
   details.rules summary{cursor:pointer;color:var(--ink);min-height:32px}
+  .sfxtest{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
   .ver{margin-top:18px;font-size:12px;color:var(--mute);text-align:center}
 
   /* 確認シート */
@@ -186,7 +187,18 @@
     ・間違えて開けたマスは、もう一度タップすると閉じられます。<br>
     ・再読み込みしてもカードは変わりません。QRコードを読み直すと新しいカードになります。
   </details>
-  <p class="ver">ver. 2026-12-07a</p>
+  <details class="rules">
+    <summary>効果音を試す</summary>
+    <div class="sfxtest">
+      <button class="ghost" data-sfx="open">マスを開ける</button>
+      <button class="ghost" data-sfx="reach">リーチ</button>
+      <button class="ghost" data-sfx="bingo">ビンゴ</button>
+      <button class="ghost" data-sfx="crown">1位</button>
+      <button class="ghost" data-sfx="perfect">パーフェクト</button>
+    </div>
+    <div>iPhoneはマナーモード（消音スイッチ）中だと音が出ません。</div>
+  </details>
+  <p class="ver">ver. 2026-12-07b（効果音リニューアル）</p>
 </div>
 
 <div class="sheet" id="confirm" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
@@ -456,15 +468,38 @@ function tone(f,t,dur,type='square',vol=.08){
   g.gain.setValueAtTime(vol,s); g.gain.exponentialRampToValueAtTime(.0001,s+dur);
   o.connect(g).connect(a.destination); o.start(s); o.stop(s+dur+.02);
 }
-const SFX={
+// 予備の簡易音（音声ファイルが読み込めないときだけ使う）
+const SYN={
   tap(){tone(660,0,.06,'triangle',.06);},
-  open(){[523,659,784].forEach((f,k)=>tone(f,k*.07,.12));},
+  open(){[523,659,784].forEach((f,k)=>tone(f,k*.07,.12,'triangle'));},
   close(){tone(392,0,.1,'triangle');tone(262,.08,.14,'triangle');},
-  reach(){[440,554,659,880].forEach((f,k)=>tone(f,k*.09,.16,'sawtooth',.06));},
-  bingo(){[523,659,784,1047,784,1047].forEach((f,k)=>tone(f,k*.11,.22,'square',.08));tone(1319,.7,.5,'triangle',.08);},
+  reach(){[440,554,659,880].forEach((f,k)=>tone(f,k*.09,.16,'triangle',.07));},
+  bingo(){[523,659,784,1047].forEach((f,k)=>tone(f,k*.11,.22,'triangle',.08));},
   crown(){[784,988,1175,1568].forEach((f,k)=>tone(f,k*.1,.25,'triangle',.09));},
-  perfect(){[523,659,784,1047,1319,1568,2093].forEach((f,k)=>tone(f,k*.09,.3,'triangle',.08));}
+  perfect(){[523,659,784,1047,1319,1568].forEach((f,k)=>tone(f,k*.09,.3,'triangle',.08));}
 };
+// 効果音ファイル（このアプリ用にオリジナル合成した音。sfx/make_sfx.py で再生成できます）
+const SFX_NAMES=['tap','open','close','reach','bingo','crown','perfect'];
+const SFX_VOL={tap:.8,open:.9,close:.8,reach:1,bingo:1,crown:1,perfect:1};
+const sfxBuf={}; let sfxLoading=null, lastSrc=null;
+function loadSfx(){
+  const a=audio(); if(!a||sfxLoading) return;
+  sfxLoading=Promise.all(SFX_NAMES.map(n=>fetch('sfx/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
+    .then(buf=>new Promise((res,rej)=>a.decodeAudioData(buf,res,rej))).then(d=>{sfxBuf[n]=d;}).catch(()=>{})));
+}
+function play(n){
+  const a=audio(); if(!a) return;
+  const d=sfxBuf[n];
+  if(!d){ loadSfx(); SYN[n]&&SYN[n](); return; }
+  try{
+    if(n!=='tap'&&lastSrc&&['reach','bingo','crown','perfect'].includes(n)){ try{lastSrc.stop();}catch(e){} }
+    const src=a.createBufferSource(), g=a.createGain(); g.gain.value=SFX_VOL[n]||1;
+    src.buffer=d; src.connect(g).connect(a.destination); src.start(); if(n!=='tap') lastSrc=src;
+  }catch(e){ SYN[n]&&SYN[n](); }
+}
+const SFX={}; SFX_NAMES.forEach(n=>SFX[n]=()=>play(n));
+// 最初のタッチで音声を有効化して読み込み開始（スマホは操作後でないと音が出せないため）
+document.addEventListener('pointerdown',()=>{ if(state.sound){ audio(); loadSfx(); } },{once:true,capture:true});
 function buzz(p){ try{ if(state.sound && navigator.vibrate) navigator.vibrate(p); }catch(e){} }
 
 // ===== 演出 =====
@@ -573,6 +608,7 @@ $('showQR').onclick=()=>{const u=$('qrUrl');if(!u.value)u.value=baseUrl();drawQR
 $('qrUrl').addEventListener('input',e=>drawQR(e.target.value.trim()));
 $('closeQR').onclick=()=>$('overlay').classList.remove('show');
 
+document.querySelectorAll('[data-sfx]').forEach(b=>b.onclick=()=>{ if(!state.sound){setMsg('右上のスピーカーボタンで効果音をオンにしてください','ng');return;} play(b.dataset.sfx); });
 render();
 window.__bingo={get state(){return state;},set state(v){state=v;},render,lineInfo};
 }
