@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下一桁ビンゴ</title>
+<style>
+  /* VOICE: パーティーゲームのにぎやかさ。ただし目に優しい落ち着いた配色
+     IDEA: ゲーム機のスコア画面。要所でカットイン演出
+     PICTURE: 3×3の盤面そのもの
+     COLOUR: 濃いスレート地＋青（開いた）＋オレンジ（リーチ）＋金（ビンゴ・1位）。赤×緑は使わない
+     LAYOUT: タイトル → 状態 → 盤面 → 操作 */
+  :root{
+    --bg:#232a36; --panel:#2d3544; --line:#4a5468; --ink:#edf0f4; --mute:#b9c1cc;
+    --cell:#f1efe9; --cell-ink:#263040; --cell-sub:#5d6675;
+    --open:#3e6b98; --reach:#eaa64a; --gold:#f0cb6a; --focus:#9cc7f0;
+    --btn:#3f73b0; --ok:#a9d2f5; --warn:#f0c08a;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    -webkit-tap-highlight-color:transparent;overflow-x:clip}
+  .wrap{max-width:460px;margin:0 auto;padding:16px 16px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+  h1{margin:0;font-size:22px;letter-spacing:.04em}
+  h1 span{color:var(--reach)}
+  .hdr-r{display:flex;align-items:center;gap:8px}
+  .cardno{font-size:12px;color:var(--mute);text-align:right;line-height:1.3}
+  .cardno b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+  .snd{width:44px;height:44px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .snd svg{width:22px;height:22px}
+
+  .status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
+  .stat .k{font-size:12px;color:var(--mute)}
+  .stat .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+  .stat.reach.on{border:2px dashed var(--reach)} .stat.reach.on .v{color:var(--reach)}
+  .stat.bingo.on{border:3px solid var(--gold)} .stat.bingo.on .v{color:var(--gold)}
+  .banner{border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.6;background:var(--panel);border:1px solid var(--line)}
+  .banner.reach{border:2px dashed var(--reach)}
+  .banner.bingo{border:3px solid var(--gold)}
+  .banner .big{font-size:20px;font-weight:900;letter-spacing:.06em;display:block}
+  .banner.reach .big{color:var(--reach)} .banner.bingo .big{color:var(--gold)}
+  .waits{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--cell);color:var(--cell-ink);font-weight:800}
+
+  /* 盤面 */
+  .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;border-radius:18px;
+    background:repeating-linear-gradient(135deg,#2d3544 0 14px,#2a3240 14px 28px);border:1px solid var(--line);perspective:700px}
+  .cell{aspect-ratio:1;border:0;padding:0;font:inherit;width:100%;border-radius:14px;background:var(--cell);color:var(--cell-ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;user-select:none;
+    box-shadow:0 4px 0 #c9c5ba;transition:transform .12s}
+  .cell:active{transform:translateY(2px);box-shadow:0 2px 0 #c9c5ba}
+  .cell:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .cell .d{font-size:clamp(40px,14vw,58px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+  .cell .s{font-size:12px;font-weight:700;color:var(--cell-sub);margin-top:4px;letter-spacing:.08em}
+  .cell .tag{position:absolute;top:6px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:1px 8px;border-radius:999px;
+    font-size:11px;font-weight:800;letter-spacing:.06em}
+  .cell.tagged .d{margin-top:14px}
+  .cell.open{background:var(--open);color:#fff;box-shadow:0 4px 0 #284a6d}
+  .cell.open .s{color:#dce7f3}
+  .cell.open .tag{background:#fff;color:#2c4f74}
+  .cell.wait{outline:3px dashed var(--reach);outline-offset:2px}
+  .cell.wait .tag{background:var(--reach);color:#2b1d07}
+  .cell.inline{outline:4px solid var(--gold);outline-offset:1px}
+  .cell.inline .tag{background:var(--gold);color:#2e2408}
+  .cell.selected{outline:4px solid var(--focus);outline-offset:2px}
+  /* 中央：1位マス */
+  .cell.crown{background:#4a4f63;color:var(--gold);box-shadow:0 4px 0 #343849}
+  .cell.crown svg{width:46%;height:auto}
+  .cell.crown .s{color:#e6e0c8;font-size:13px;margin-top:2px}
+  .cell.crown.open{background:linear-gradient(160deg,#f3d27a,#d9a93f);color:#3a2a06;box-shadow:0 4px 0 #a8802b}
+  .cell.crown.open .s{color:#3a2a06}
+  .cell.flip{animation:flip .55s ease-out}
+  @keyframes flip{0%{transform:rotateY(90deg) scale(1.1)}60%{transform:rotateY(-12deg) scale(1.08)}100%{transform:none}}
+
+  .hint{margin:14px 0 0;font-size:13px;color:var(--mute);text-align:center;line-height:1.6}
+  .hint b{color:var(--ink)}
+  .msg{font-size:14px;margin-top:6px;min-height:1.5em;line-height:1.5;text-align:center}
+  .msg.ok{color:var(--ok)} .msg.ng{color:var(--warn)}
+  button{font:inherit;border:0;border-radius:10px;cursor:pointer}
+  .history{margin-top:10px;font-size:13px;color:var(--mute)}
+  .history ol{margin:6px 0 0;padding-left:20px}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .ghost{background:transparent;color:var(--mute);border:1px solid var(--line);padding:10px 12px;font-size:13px;min-height:44px}
+  .ghost.warn{color:var(--warn);border-color:var(--warn)}
+  details.rules{margin-top:16px;font-size:14px;color:var(--mute);line-height:1.75}
+  details.rules summary{cursor:pointer;color:var(--ink);min-height:32px}
+  .ver{margin-top:18px;font-size:12px;color:var(--mute);text-align:center}
+
+  /* 確認シート */
+  .sheet{position:fixed;inset:0;background:rgba(20,24,32,.72);display:none;align-items:flex-end;justify-content:center;z-index:45}
+  .sheet.show{display:flex}
+  .sheetbox{width:min(460px,100%);background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;
+    padding:18px 18px calc(18px + env(safe-area-inset-bottom));text-align:center;animation:up .18s ease-out}
+  @keyframes up{from{transform:translateY(40px);opacity:0}}
+  .cfbig{font-size:64px;font-weight:900;line-height:1;color:var(--ink)}
+  .cfbig svg{width:72px;height:auto;color:var(--gold)}
+  .cfsub{font-size:14px;color:var(--mute);margin-top:6px}
+  .sheetbox h2{font-size:19px;margin:12px 0 16px}
+  .cfbtns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+  .cfbtns button{height:52px;font-size:17px}
+  .primary{background:var(--btn);color:#fff;font-weight:800}
+  .primary.danger{background:#6a7383}
+  .cancel{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+  /* 演出：カットイン */
+  .fx{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;overflow:hidden;pointer-events:auto}
+  .fx.show{display:flex}
+  .fx .dim{position:absolute;inset:0;background:rgba(20,24,32,.55);animation:fade .2s}
+  .fx .band{position:relative;width:120%;padding:22px 0;text-align:center;transform:skewY(-6deg);animation:slide .45s cubic-bezier(.2,1.4,.4,1)}
+  .fx .band .t{font-size:clamp(44px,15vw,84px);font-weight:900;letter-spacing:.06em;line-height:1;transform:skewY(6deg)}
+  .fx .band .st{font-size:16px;font-weight:800;margin-top:10px;transform:skewY(6deg);letter-spacing:.08em}
+  .fx.reach .band{background:repeating-linear-gradient(90deg,#eaa64a 0 30px,#e39c3c 30px 60px);color:#2b1d07}
+  .fx.bingo .band{background:repeating-linear-gradient(90deg,#f0cb6a 0 30px,#e9c058 30px 60px);color:#2e2408;padding:34px 0}
+  .fx.crown .band{background:linear-gradient(90deg,#3e6b98,#4b7fbf,#3e6b98);color:#fff}
+  .fx.crown .band .t{color:var(--gold)}
+  .fx.perfect .band{background:linear-gradient(90deg,#f0cb6a,#f1efe9,#9cc7f0);color:#263040;padding:34px 0}
+  .fx.bingo .t,.fx.perfect .t{animation:pop .6s .25s both}
+  @keyframes slide{from{transform:skewY(-6deg) translateX(-110%)}}
+  @keyframes pop{0%{transform:skewY(6deg) scale(.4)}60%{transform:skewY(6deg) scale(1.18)}100%{transform:skewY(6deg) scale(1)}}
+  @keyframes fade{from{opacity:0}}
+  .shake{animation:shake .45s}
+  @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+  /* 粒子 */
+  .pt{position:fixed;width:10px;height:10px;border-radius:2px;pointer-events:none;z-index:70;animation:burst .7s ease-out forwards}
+  @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:65}
+  .confetti i{position:absolute;top:-12px;width:9px;height:15px;border-radius:2px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+  /* QR */
+  .overlay{position:fixed;inset:0;background:rgba(20,24,32,.92);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+  .overlay.show{display:flex}
+  .qrbox{background:#fff;color:#263040;border-radius:18px;padding:20px;width:min(440px,100%);text-align:center}
+  .qrbox h2{margin:0 0 4px;font-size:20px}
+  .qrbox p{margin:0 0 12px;font-size:13px;color:#555}
+  #qrCanvas{width:100%;max-width:340px;height:auto;image-rendering:pixelated}
+  .qrbox input{width:100%;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:8px}
+  .qrbox .err{color:#8a5a14;font-size:12px;min-height:1.2em}
+  .qrbox button{padding:10px 16px;background:#263040;color:#fff;font-size:14px;margin-top:10px}
+
+  @media (max-width:360px){.cell .tag{top:4px;font-size:10px;padding:0 6px}}
+  @media (prefers-reduced-motion:reduce){
+    .cell.flip,.fx .band,.fx .t,.shake,.sheetbox,.pt,.confetti i{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <header>
+    <h1>下一桁<span>ビンゴ</span></h1>
+    <div class="hdr-r">
+      <div class="cardno">カードNo.<br><b id="cardNo">----</b></div>
+      <button class="snd" id="snd" aria-label="効果音のオン・オフ"></button>
+    </div>
+  </header>
+
+  <div class="status">
+    <div class="stat"><div class="k">開いたマス</div><div class="v" id="stOpen">0/9</div></div>
+    <div class="stat reach" id="stReachBox"><div class="k">リーチ</div><div class="v" id="stReach">0</div></div>
+    <div class="stat bingo" id="stBingoBox"><div class="k">ビンゴ</div><div class="v" id="stBingo">0</div></div>
+  </div>
+  <div class="banner" id="banner"></div>
+
+  <div class="board" id="board"></div>
+
+  <p class="hint">点数の<b>下一桁</b>と同じ数字のマスをタップ！<br>ゲームで<b>1位</b>をとったら真ん中の王冠マスへ</p>
+  <div class="msg" id="msg"></div>
+  <div class="history" id="history"></div>
+
+  <div class="tools">
+    <button class="ghost" id="undo">ひとつ戻す</button>
+    <button class="ghost" id="newCard">新しいカードにする</button>
+    <button class="ghost" id="showQR">参加用QRコード（主催者用）</button>
+  </div>
+
+  <details class="rules">
+    <summary>ルール</summary>
+    ・カラオケでもミニゲームでも、出た点数の<b>下一桁（一の位）</b>と同じ数字のマスを1つ開けられます。<br>
+    ・小数点以下は見ません（例：87.654点 → 7、120点 → 0）。<br>
+    ・真ん中の王冠マスは、どれかのゲームで<b>1位</b>になったら開けられます。<br>
+    ・縦・横・斜めのどれか1列がそろえばビンゴ！ 全部開けたらパーフェクト！<br>
+    ・間違えて開けたマスは、もう一度タップすると閉じられます。<br>
+    ・再読み込みしてもカードは変わりません。QRコードを読み直すと新しいカードになります。
+  </details>
+  <p class="ver">ver. 2026-12-07a</p>
+</div>
+
+<div class="sheet" id="confirm" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+  <div class="sheetbox">
+    <div class="cfbig" id="cfBig"></div>
+    <div class="cfsub" id="cfSub"></div>
+    <h2 id="cfTitle"></h2>
+    <div class="cfbtns">
+      <button class="cancel" id="cfCancel">キャンセル</button>
+      <button class="primary" id="cfOk">開ける</button>
+    </div>
+  </div>
+</div>
+
+<div class="fx" id="fx" aria-live="assertive"><div class="dim"></div><div class="band"><div class="t" id="fxT"></div><div class="st" id="fxS"></div></div></div>
+<div class="confetti" id="confetti"></div>
+
+<div class="overlay" id="overlay">
+  <div class="qrbox">
+    <h2>スマホで読み取ってカードを入手</h2>
+    <p>読み取るたびに数字の配置がランダムなカードが配られます</p>
+    <canvas id="qrCanvas"></canvas>
+    <input id="qrUrl" type="url" aria-label="QRコードにするURL">
+    <div class="err" id="qrErr"></div>
+    <button id="closeQR">閉じる</button>
+  </div>
+</div>
+
+<script>
+/* Minimal QR Code encoder (byte mode, ECC level M, versions 1-15) */
+const QR = (() => {
+  // [ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data]
+  const EC = [null,
+    [10,1,16,0,0],[16,1,28,0,0],[26,1,44,0,0],[18,2,32,0,0],[24,2,43,0,0],
+    [16,4,27,0,0],[18,4,31,0,0],[22,2,38,2,39],[22,3,36,2,37],[26,4,43,1,44],
+    [30,1,50,4,51],[22,6,36,2,37],[22,8,37,1,38],[24,4,40,5,41],[24,5,41,5,42]];
+  const ALIGN = [null, [], [6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],
+    [6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70]];
+  const EXP = new Array(512), LOG = new Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const mul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+  function genPoly(n) {
+    let p = [1];
+    for (let i = 0; i < n; i++) {
+      const q = new Array(p.length + 1).fill(0);
+      for (let j = 0; j < p.length; j++) { q[j] ^= p[j]; q[j + 1] ^= mul(p[j], EXP[i]); }
+      p = q;
+    }
+    return p;
+  }
+  function rs(data, n) {
+    const g = genPoly(n), r = new Array(n).fill(0);
+    for (const d of data) {
+      const f = d ^ r[0]; r.shift(); r.push(0);
+      for (let i = 0; i < n; i++) r[i] ^= mul(g[i + 1], f);
+    }
+    return r;
+  }
+  const MASKS = [
+    (r,c)=>(r+c)%2===0, (r,c)=>r%2===0, (r,c)=>c%3===0, (r,c)=>(r+c)%3===0,
+    (r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0, (r,c)=>(r*c)%2+(r*c)%3===0,
+    (r,c)=>((r*c)%2+(r*c)%3)%2===0, (r,c)=>((r+c)%2+(r*c)%3)%2===0];
+
+  function encode(text) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let ver = 0, cap = 0;
+    for (let v = 1; v <= 15; v++) {
+      const e = EC[v]; const c = e[1]*e[2] + e[3]*e[4];
+      if (4 + (v < 10 ? 8 : 16) + 8 * bytes.length <= c * 8) { ver = v; cap = c; break; }
+    }
+    if (!ver) throw new Error('URLが長すぎます');
+    const bits = [];
+    const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    push(4, 4); push(bytes.length, ver < 10 ? 8 : 16);
+    bytes.forEach(b => push(b, 8));
+    push(0, Math.min(4, cap * 8 - bits.length));
+    while (bits.length % 8) bits.push(0);
+    for (let p = 0; bits.length < cap * 8; p++) push(p % 2 ? 0x11 : 0xEC, 8);
+    const cw = [];
+    for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; cw.push(b); }
+    const [ecn, b1, d1, b2, d2] = EC[ver];
+    const blocks = [], ecs = []; let k = 0;
+    for (let i = 0; i < b1 + b2; i++) {
+      const len = i < b1 ? d1 : d2; const blk = cw.slice(k, k + len); k += len;
+      blocks.push(blk); ecs.push(rs(blk, ecn));
+    }
+    const finalCw = [];
+    const maxD = Math.max(d1, d2);
+    for (let i = 0; i < maxD; i++) blocks.forEach(b => { if (i < b.length) finalCw.push(b[i]); });
+    for (let i = 0; i < ecn; i++) ecs.forEach(e => finalCw.push(e[i]));
+    const data = [];
+    finalCw.forEach(b => { for (let i = 7; i >= 0; i--) data.push((b >> i) & 1); });
+
+    const size = 17 + 4 * ver;
+    const m = Array.from({length: size}, () => new Array(size).fill(0));
+    const fn = Array.from({length: size}, () => new Array(size).fill(false));
+    const set = (col, row, v) => { m[row][col] = v ? 1 : 0; fn[row][col] = true; };
+    const finder = (cx, cy) => {
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+        const xx = cx + dx, yy = cy + dy;
+        if (xx < 0 || yy < 0 || xx >= size || yy >= size) continue;
+        const d = Math.max(Math.abs(dx), Math.abs(dy));
+        set(xx, yy, d !== 2 && d !== 4);
+      }
+    };
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    for (let i = 0; i < size; i++) { if (!fn[6][i]) set(i, 6, i % 2 === 0); if (!fn[i][6]) set(6, i, i % 2 === 0); }
+    const al = ALIGN[ver], last = al.length - 1;
+    for (let i = 0; i < al.length; i++) for (let j = 0; j < al.length; j++) {
+      if ((i === 0 && j === 0) || (i === 0 && j === last) || (i === last && j === 0)) continue;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++)
+        set(al[j] + dx, al[i] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }
+    const drawFormat = (mask) => {
+      const d = (0 << 3) | mask; // ECC M = 00
+      let rem = d; for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+      const b = ((d << 10) | rem) ^ 0x5412;
+      const bit = i => (b >> i) & 1;
+      for (let i = 0; i <= 5; i++) set(8, i, bit(i));
+      set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+      for (let i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i));
+      for (let i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
+      set(8, size - 8, 1);
+    };
+    drawFormat(0);
+    if (ver >= 7) {
+      let rem = ver; for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1F25);
+      const b = (ver << 12) | rem;
+      for (let i = 0; i < 18; i++) {
+        const bit = (b >> i) & 1, a = size - 11 + i % 3, c = Math.floor(i / 3);
+        set(a, c, bit); set(c, a, bit);
+      }
+    }
+    let idx = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
+        const xx = right - j, up = ((right + 1) & 2) === 0, yy = up ? size - 1 - vert : vert;
+        if (!fn[yy][xx]) { m[yy][xx] = idx < data.length ? data[idx] : 0; idx++; }
+      }
+    }
+    const penalty = (g) => {
+      let p = 0;
+      for (let pass = 0; pass < 2; pass++) for (let a = 0; a < size; a++) {
+        let run = 1;
+        const line = [];
+        for (let b = 0; b < size; b++) line.push(pass ? g[b][a] : g[a][b]);
+        for (let b = 1; b <= size; b++) {
+          if (b < size && line[b] === line[b - 1]) run++;
+          else { if (run >= 5) p += 3 + run - 5; run = 1; }
+        }
+        const s = line.join('');
+        for (const pat of ['10111010000', '00001011101']) {
+          let pos = s.indexOf(pat); while (pos >= 0) { p += 40; pos = s.indexOf(pat, pos + 1); }
+        }
+      }
+      let dark = 0;
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) {
+        dark += g[r][c];
+        if (r < size - 1 && c < size - 1) { const v = g[r][c]; if (v === g[r][c+1] && v === g[r+1][c] && v === g[r+1][c+1]) p += 3; }
+      }
+      p += 10 * Math.floor(Math.abs(dark * 100 / (size * size) - 50) / 5);
+      return p;
+    };
+    let best = null, bestP = Infinity;
+    for (let mk = 0; mk < 8; mk++) {
+      drawFormat(mk);
+      const g = m.map((row, r) => row.map((v, c) => fn[r][c] ? v : (v ^ (MASKS[mk](r, c) ? 1 : 0))));
+      const pv = penalty(g);
+      if (pv < bestP) { bestP = pv; best = g; }
+    }
+    return best;
+  }
+  return { encode };
+})();
+
+{
+const FREE = 4;
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const CROWN_SVG='<svg viewBox="0 0 64 48" aria-hidden="true"><path fill="currentColor" d="M4 14l14 12L32 4l14 22 14-12-6 30H10z"/><rect x="10" y="40" width="44" height="6" rx="2" fill="currentColor"/></svg>';
+const SND_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+const SND_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const $=id=>document.getElementById(id);
+
+function randInt(n){ try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;}catch(e){return Math.floor(Math.random()*n);} }
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=randInt(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function newState(){
+  const digits=shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,8);
+  const nums=[...digits.slice(0,4),null,...digits.slice(4)];
+  return {id:String(1000+randInt(9000)),nums,hits:[],sound:true};
+}
+function saveState(){
+  try{ const enc=btoa(JSON.stringify(state)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); history.replaceState(null,'','#c='+enc); }catch(e){}
+}
+function loadState(){
+  try{
+    const m=location.hash.match(/^#c=([A-Za-z0-9_-]+)/); if(!m) return null;
+    let s=m[1].replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='=';
+    const st=JSON.parse(atob(s));
+    if(Array.isArray(st.nums)&&st.nums.length===9&&Array.isArray(st.hits)) return st;
+  }catch(e){}
+  return null;
+}
+let state=loadState()||newState(); saveState();
+
+// ===== 判定 =====
+const openedSet=()=>new Set(state.hits.map(h=>h.i));
+function lineInfo(){
+  const op=openedSet(), bingo=[], reach=[], waits=new Set();
+  LINES.forEach(L=>{const c=L.filter(i=>op.has(i)).length;
+    if(c===3) bingo.push(L); else if(c===2){reach.push(L);L.forEach(i=>{if(!op.has(i))waits.add(i);});}});
+  return {bingo,reach,waits};
+}
+const label=i=>i===FREE?'王冠（1位）':`「${state.nums[i]}」`;
+
+// ===== 描画 =====
+function render(flipIdx){
+  $('cardNo').textContent=state.id;
+  $('snd').innerHTML=state.sound?SND_ON:SND_OFF;
+  $('snd').setAttribute('aria-pressed',state.sound?'true':'false');
+  const op=openedSet(), {bingo,reach,waits}=lineInfo(), inB=new Set(bingo.flat());
+  const board=$('board'); board.innerHTML='';
+  state.nums.forEach((n,i)=>{
+    const d=document.createElement('button'); d.type='button'; d.className='cell';
+    const isOpen=op.has(i);
+    if(isOpen) d.classList.add('open');
+    if(inB.has(i)) d.classList.add('inline');
+    if(waits.has(i)) d.classList.add('wait');
+    if(flipIdx===i) d.classList.add('flip');
+    const tag=isOpen?(inB.has(i)?'✓ BINGO':'✓ OPEN'):(waits.has(i)?'リーチ':'');
+    if(tag) d.classList.add('tagged');
+    if(i===FREE){
+      d.classList.add('crown');
+      d.innerHTML=(tag?`<div class="tag">${tag}</div>`:'')+CROWN_SVG+`<div class="s">1位で開く</div>`;
+      d.setAttribute('aria-label',`王冠マス：ゲームで1位になったら開く（${isOpen?'開いている':'未開封'}）`);
+    }else{
+      d.innerHTML=(tag?`<div class="tag">${tag}</div>`:'')+`<div class="d">${n}</div><div class="s">下一桁</div>`;
+      d.setAttribute('aria-label',`下一桁${n}のマス（${isOpen?'開いている':'未開封'}）`);
+    }
+    d.onclick=()=>askConfirm(i);
+    board.appendChild(d);
+  });
+  $('stOpen').textContent=`${op.size}/9`;
+  $('stReach').textContent=reach.length; $('stBingo').textContent=bingo.length;
+  $('stReachBox').classList.toggle('on',reach.length>0); $('stBingoBox').classList.toggle('on',bingo.length>0);
+  const chips=[...waits].map(i=>`<span class="chip">${i===FREE?'1位をとる':'下一桁 '+state.nums[i]}</span>`).join('');
+  const b=$('banner'); b.className='banner';
+  if(op.size===9){ b.classList.add('bingo'); b.innerHTML=`<span class="big">PERFECT!</span>全部のマスを開けました！`; }
+  else if(bingo.length){ b.classList.add('bingo');
+    b.innerHTML=`<span class="big">BINGO!${bingo.length>1?' ×'+bingo.length:''}</span>${bingo.length}ラインそろいました`+(reach.length?`<br>次のビンゴまであと1つ：<div class="waits">${chips}</div>`:''); }
+  else if(reach.length){ b.classList.add('reach'); b.innerHTML=`<span class="big">リーチ！${reach.length>1?' ×'+reach.length:''}</span>これが出ればビンゴ：<div class="waits">${chips}</div>`; }
+  else { b.innerHTML=state.hits.length?`まだリーチなし。あと <b>${needForReach()}</b> マスでリーチ`:'スタート！ 下一桁がそろったらマスを開けよう'; }
+  $('history').innerHTML=state.hits.length?`開けた順番<ol>${state.hits.map(x=>`<li>${label(x.i)}のマス</li>`).join('')}</ol>`:'';
+}
+function needForReach(){const op=openedSet();let best=9;LINES.forEach(L=>{const c=L.filter(i=>op.has(i)).length;best=Math.min(best,Math.max(0,2-c));});return best;}
+
+// ===== 効果音（Web Audio） =====
+let ac=null;
+function audio(){ if(!state.sound) return null; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); return ac; }catch(e){ return null; } }
+function tone(f,t,dur,type='square',vol=.08){
+  const a=audio(); if(!a) return;
+  const o=a.createOscillator(), g=a.createGain(), s=a.currentTime+t;
+  o.type=type; o.frequency.setValueAtTime(f,s);
+  g.gain.setValueAtTime(vol,s); g.gain.exponentialRampToValueAtTime(.0001,s+dur);
+  o.connect(g).connect(a.destination); o.start(s); o.stop(s+dur+.02);
+}
+const SFX={
+  tap(){tone(660,0,.06,'triangle',.06);},
+  open(){[523,659,784].forEach((f,k)=>tone(f,k*.07,.12));},
+  close(){tone(392,0,.1,'triangle');tone(262,.08,.14,'triangle');},
+  reach(){[440,554,659,880].forEach((f,k)=>tone(f,k*.09,.16,'sawtooth',.06));},
+  bingo(){[523,659,784,1047,784,1047].forEach((f,k)=>tone(f,k*.11,.22,'square',.08));tone(1319,.7,.5,'triangle',.08);},
+  crown(){[784,988,1175,1568].forEach((f,k)=>tone(f,k*.1,.25,'triangle',.09));},
+  perfect(){[523,659,784,1047,1319,1568,2093].forEach((f,k)=>tone(f,k*.09,.3,'triangle',.08));}
+};
+function buzz(p){ try{ if(state.sound && navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+
+// ===== 演出 =====
+const reduce=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+const fxQueue=[]; let fxBusy=false, fxTimer=null;
+function cutIn(kind,title,sub,ms){ fxQueue.push({kind,title,sub,ms}); if(!fxBusy) nextFx(); }
+function nextFx(){
+  const f=fxQueue.shift(); if(!f){fxBusy=false;return;}
+  fxBusy=true;
+  const el=$('fx'); el.className='fx show '+f.kind; $('fxT').textContent=f.title; $('fxS').textContent=f.sub||'';
+  const band=el.querySelector('.band'); band.style.animation='none'; void band.offsetWidth; band.style.animation='';
+  ({reach:SFX.reach,bingo:SFX.bingo,crown:SFX.crown,perfect:SFX.perfect}[f.kind]||(()=>{}))();
+  if(f.kind==='bingo'||f.kind==='perfect'){ confetti(f.kind==='perfect'?140:90); shake(); buzz([80,60,80,60,200]); }
+  else buzz([60,40,60]);
+  clearTimeout(fxTimer); fxTimer=setTimeout(endFx,f.ms||1600);
+}
+function endFx(){ clearTimeout(fxTimer); $('fx').className='fx'; setTimeout(nextFx,120); }
+$('fx').addEventListener('click',endFx);
+function shake(){ if(reduce())return; const w=$('wrap'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); }
+function burst(i,colors){
+  if(reduce())return;
+  const c=$('board').children[i]; if(!c)return; const r=c.getBoundingClientRect();
+  for(let k=0;k<14;k++){
+    const p=document.createElement('i'); p.className='pt';
+    const ang=k/14*Math.PI*2, dist=50+Math.random()*40;
+    p.style.left=(r.left+r.width/2-5)+'px'; p.style.top=(r.top+r.height/2-5)+'px';
+    p.style.background=colors[k%colors.length];
+    p.style.setProperty('--dx',Math.cos(ang)*dist+'px'); p.style.setProperty('--dy',Math.sin(ang)*dist+'px');
+    document.body.appendChild(p); setTimeout(()=>p.remove(),800);
+  }
+}
+function confetti(n){
+  if(reduce())return;
+  const box=$('confetti'), colors=['#f0cb6a','#eaa64a','#9cc7f0','#3f73b0','#f1efe9'];
+  for(let k=0;k<n;k++){const i=document.createElement('i');i.style.left=Math.random()*100+'vw';i.style.background=colors[k%colors.length];
+    i.style.animationDuration=(1.8+Math.random()*1.8)+'s';i.style.animationDelay=(Math.random()*.5)+'s';box.appendChild(i);}
+  setTimeout(()=>box.innerHTML='',4500);
+}
+
+// ===== マスのタップ → 確認 =====
+let target=null;
+function setMsg(t,cls){const m=$('msg');m.className='msg '+(cls||'');m.textContent=t;}
+function askConfirm(i){
+  SFX.tap(); target=i;
+  const isOpen=openedSet().has(i);
+  document.querySelectorAll('.cell').forEach((c,k)=>c.classList.toggle('selected',k===i));
+  if(i===FREE){
+    $('cfBig').innerHTML=CROWN_SVG; $('cfSub').textContent='どれかのゲームで1位になったら開けられます';
+    $('cfTitle').textContent=isOpen?'王冠マスを閉じますか？':'1位をとりましたか？';
+  }else{
+    $('cfBig').textContent=state.nums[i]; $('cfSub').textContent=`下一桁が ${state.nums[i]} の点数（例：8${state.nums[i]}点、${state.nums[i]===0?'100':'9'+state.nums[i]}点）`;
+    $('cfTitle').textContent=isOpen?'このマスを閉じますか？':'このマスを開けますか？';
+  }
+  $('cfOk').textContent=isOpen?'閉じる':'開ける';
+  $('cfOk').classList.toggle('danger',isOpen);
+  $('confirm').classList.add('show'); setTimeout(()=>$('cfOk').focus(),50);
+}
+function closeConfirm(){target=null;$('confirm').classList.remove('show');document.querySelectorAll('.cell.selected').forEach(c=>c.classList.remove('selected'));}
+$('cfOk').onclick=()=>{
+  if(target===null)return;
+  const i=target, before=lineInfo();
+  if(openedSet().has(i)){
+    state.hits=state.hits.filter(h=>h.i!==i); saveState(); closeConfirm(); render(); SFX.close();
+    setMsg(`${label(i)}のマスを閉じました`); return;
+  }
+  state.hits.push({i}); saveState(); closeConfirm(); render(i);
+  burst(i, i===FREE?['#f0cb6a','#fff3c9']:['#9cc7f0','#f1efe9','#3f73b0']);
+  const after=lineInfo(), op=openedSet();
+  setMsg(`${label(i)}のマスを開けました`,'ok');
+  if(i===FREE) cutIn('crown','1位ボーナス！','王冠マスOPEN',1500); else SFX.open();
+  if(op.size===9) cutIn('perfect','PERFECT!!','全マス制覇！',2600);
+  else if(after.bingo.length>before.bingo.length){
+    const k=after.bingo.length, names=['','BINGO!!','DOUBLE BINGO!!','TRIPLE BINGO!!'];
+    cutIn('bingo',names[k]||`${k} BINGO!!`,`${k}ライン達成`,2200);
+  }else if(after.reach.length>before.reach.length){
+    cutIn('reach','リーチ!!',after.reach.length>1?`${after.reach.length}ラインがリーチ`:'あと1マスでビンゴ',1400);
+  }
+};
+$('cfCancel').onclick=closeConfirm;
+$('confirm').addEventListener('click',e=>{if(e.target.id==='confirm')closeConfirm();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeConfirm();endFx();}});
+
+$('snd').onclick=()=>{state.sound=!state.sound;saveState();render();if(state.sound)SFX.open();setMsg(state.sound?'効果音・振動をオンにしました':'効果音・振動をオフにしました');};
+$('undo').onclick=()=>{ if(!state.hits.length){setMsg('戻せる操作がありません','ng');return;}
+  const h=state.hits.pop();saveState();render();SFX.close();setMsg(`${label(h.i)}のマスを閉じました`); };
+let confirmNew=false;
+$('newCard').onclick=()=>{
+  const btn=$('newCard');
+  if(!confirmNew){confirmNew=true;btn.textContent='本当に作り直す？（もう一度タップ）';btn.classList.add('warn');
+    setTimeout(()=>{confirmNew=false;btn.textContent='新しいカードにする';btn.classList.remove('warn');},4000);return;}
+  confirmNew=false;btn.textContent='新しいカードにする';btn.classList.remove('warn');
+  const snd=state.sound; state=newState(); state.sound=snd; saveState(); render(); SFX.open(); setMsg('新しいカードを配りました','ok');
+};
+
+// ===== QR =====
+function baseUrl(){ try{ if(window.self===window.top && /^https?:/.test(location.href)) return location.href.split('#')[0]; }catch(e){} return ''; }
+function drawQR(url){
+  const cv=$('qrCanvas'),err=$('qrErr');err.textContent='';
+  if(!url){cv.width=cv.height=0;err.textContent='公開したURL（https://〜）を入力するとQRコードが表示されます';return;}
+  let m;try{m=QR.encode(url);}catch(e){err.textContent=e.message;return;}
+  const n=m.length,q=4,s=10;cv.width=cv.height=(n+q*2)*s;const g=cv.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])g.fillRect((c+q)*s,(r+q)*s,s,s);
+}
+$('showQR').onclick=()=>{const u=$('qrUrl');if(!u.value)u.value=baseUrl();drawQR(u.value.trim());$('overlay').classList.add('show');};
+$('qrUrl').addEventListener('input',e=>drawQR(e.target.value.trim()));
+$('closeQR').onclick=()=>$('overlay').classList.remove('show');
+
+render();
+window.__bingo={get state(){return state;},set state(v){state=v;},render,lineInfo};
+}
+</script>
+</body>
+</html>
